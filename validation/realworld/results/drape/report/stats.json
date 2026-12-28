@@ -1,0 +1,1502 @@
+{
+  "status": "frozen_delta_kappa_and_new_fk_reference_analysis_complete",
+  "created": "2026-12-14 23:13:47 CST",
+  "script": "<LOCAL_ROOT>/synthetic_validation/e2e_validation/export_delta_kappa_fk_reference_review_20261214.py",
+  "script_sha256": "581c756c1f5373e82cbe746ac498faa2c9e9875e99745e6e898930895326f0c1",
+  "inputs": {
+    "main_dir": "<LOCAL_ROOT>/synthetic_validation/real_episode_outputs/dual1214_ep0001_all608_descriptor_fk_user_reviewed_pointset_fix_20261214_224648",
+    "main_csv": "<LOCAL_ROOT>/synthetic_validation/real_episode_outputs/dual1214_ep0001_all608_descriptor_fk_user_reviewed_pointset_fix_20261214_224648/descriptor_vs_fk.csv",
+    "main_csv_sha256": "53b8b5bc2a10cc2860a4274f36bc1e3ceba87843de90c5ebdedf3cc9dbb2e0a5",
+    "main_config": "<LOCAL_ROOT>/synthetic_validation/real_episode_outputs/dual1214_ep0001_all608_descriptor_fk_user_reviewed_pointset_fix_20261214_224648/analysis_config.json",
+    "main_config_sha256": "370050afac32577abb9b386c1f739a53bc7fc1d9e6ca155cb8e4b0e323461be1",
+    "kappa_dir": "<LOCAL_ROOT>/synthetic_validation/real_episode_outputs/dual1214_ep0001_kappa_arc_user_reviewed_pointset_fix_20261214_224648",
+    "kappa_timeseries": "<LOCAL_ROOT>/synthetic_validation/real_episode_outputs/dual1214_ep0001_kappa_arc_user_reviewed_pointset_fix_20261214_224648/kappa_timeseries.csv",
+    "kappa_timeseries_sha256": "7bc30529a8e96214b7e72de29d5099c2125cdcda65d6f16896c09cd542c5f56a",
+    "kappa_stats": "<LOCAL_ROOT>/synthetic_validation/real_episode_outputs/dual1214_ep0001_kappa_arc_user_reviewed_pointset_fix_20261214_224648/kappa_stats.json",
+    "kappa_stats_sha256": "d03e7422e3ff912df1ef70da12ec2a4c9a0ca91da3a9d8e0757e4e21a15500c7",
+    "fk_npz": "<LOCAL_ROOT>/synthetic_validation/real_episode_outputs/dual1214_ep0001_fk_hands_20261214_161847/fk_hand_poses.npz",
+    "fk_npz_sha256": "8a55bb840705431815db0d20b67a13d2d6eef48713666862e30be487bfd57c76",
+    "annotations": "<LOCAL_ROOT>/synthetic_validation/real_episode_annotations/dual1214_ep0001_all608_cloth_anchors_user_reviewed_20261214_174007.json",
+    "annotations_sha256": "86804792461aeb0c4763b9f682b1ad5830fba1e75b686981455472a4aeb68102",
+    "episode": "<LOCAL_ROOT>/dual1214/episode_0001"
+  },
+  "reference_idx": 158,
+  "exclusion": {
+    "start_record_idx": 500,
+    "end_record_idx": 607,
+    "inclusive": true,
+    "reason": "人工判定释放段（保守取 500，手部指令仍为非零）",
+    "excluded_frame_count": 108,
+    "merges_previous_idx516_531_exclusion": true
+  },
+  "beyond_active_anchor": {
+    "last_active_anchor_idx": 480,
+    "rule": "真实源时间上仅在首末活动锚点范围内线性插值；超出范围不外插",
+    "idx481_499": "未被500–607排除段覆盖，但超出锚点范围且不外插，无有效视觉描述子"
+  },
+  "groups": {
+    "all_valid": "未排除、相应点集fit_success且配对变量有限",
+    "droop_idx132_264": "all_valid & 132<=idx<=264",
+    "low_twist_abs_lt15deg": "all_valid & abs(old fk_relative_twist_delta_deg)<15；全时段，不与下垂段取交集"
+  },
+  "bootstrap": {
+    "resamples": 5000,
+    "seed": 20261214,
+    "generator": "numpy.random.default_rng(PCG64)",
+    "block": "floor(real source t/1s)，先筛选再抽非空块，有放回，块内所有配对保留",
+    "interval": "2.5%,97.5%百分位；线性percentile",
+    "rng_call_order": "κ：all_valid,droop,low_twist；随后θ/β同三组、每组band,all。每次抽样两种Δ或新旧参考共用。",
+    "ratio_rule_inside_bootstrap": "每个重采样内重新应用Δκ_ref>1；比值n可变化",
+    "regression_rule": "本组全部有效帧；不应用Δκ_ref>1",
+    "fixed": [
+      "L=0.30m",
+      "Δ",
+      "anchors",
+      "point sets",
+      "group windows",
+      "reference definitions"
+    ]
+  },
+  "fk_reference_definitions": {
+    "poses_order": "palm_poses_torso[:,0]=left_hand_palm_link；[:,1]=right_hand_palm_link",
+    "rotation_convention": "R为手掌局部坐标到torso_link；p_torso=R*p_local",
+    "a": "a(t)=normalize(p_L(t)-p_R(t))，torso_link",
+    "R_rel": "R_rel(t)=R_R(t)^T R_L(t)",
+    "delta_R": "ΔR(t)=R_rel(158)^T R_rel(t)",
+    "phi": "φ(t)=Log(ΔR(t))，NumPy四元数实现的主值旋转矢量，rad；逐帧Rodrigues反变换核对",
+    "log_rodrigues_reconstruction_max_absolute_matrix_error": 2.1094237467877974e-15,
+    "new_twist": "ψ(t)=[R_R(t)φ(t)]·a(t)；ψ(158)=0",
+    "new_theta_reference": "ψ(t)/d(t)，rad/m",
+    "q": "q(t)=R_R(t)^T[p_L(t)-p_R(t)]，右掌局部坐标，m",
+    "delta_q": "Δq(t)=q(t)-q(158)",
+    "lateral": "lateral=Δq-[Δq·q_hat]q_hat；q_hat=q(158)/||q(158)||",
+    "new_beta_unsigned_reference": "||lateral(t)||/d(t)，无量纲",
+    "e_y": [
+      0.032968650508598034,
+      0.8400623209469593,
+      -0.5414871789884317
+    ],
+    "e_z": [
+      -0.9981516228988516,
+      0.0,
+      -0.060772836896005655
+    ],
+    "new_beta_signed_reference": "(lateral·e_y)/d(t)，无量纲；计算前指定，未按相关结果选方向",
+    "new_beta_second_signed_component": "(lateral·e_z)/d(t)，无量纲，仅同时导出",
+    "old_theta_reference": "[relative_twist_rad(t)-relative_twist_rad(158)]/d(t)，rad/m；旧角使用固定idx158轴与R_R R_L^T",
+    "old_beta_reference": "offset_perpendicular_m/d(t)，无量纲；相对idx158固定轴的无符号模长",
+    "sign_choice_reason": "右掌局部+y是URDF固定横向轴；e_y保留其在q(158)垂面的方向，e_z只补全右手正交基。没有相机—机器人外参验证，不宣称与视觉β完成物理符号配准。",
+    "q_ref_right_palm_m": [
+      -0.01784910606663979,
+      0.18966496512049627,
+      0.29315916612872855
+    ],
+    "q_hat": [
+      -0.05105297041338951,
+      0.5424899049062646,
+      0.8385095689893834
+    ],
+    "basis_orthogonality_max_abs": 0.0
+  },
+  "kappa": {
+    "constant_offset_note": "从κ_ref减去同一常数不改变Pearson/Spearman；比值和OLS截距不是相关，因此按新Δκ_ref重算。",
+    "groups": {
+      "all_valid": {
+        "n": 444,
+        "n_nonempty_1s_blocks": 47,
+        "block_sizes": [
+          11,
+          7,
+          8,
+          7,
+          8,
+          10,
+          11,
+          10,
+          10,
+          11,
+          6,
+          10,
+          11,
+          10,
+          10,
+          11,
+          11,
+          10,
+          11,
+          10,
+          11,
+          10,
+          11,
+          7,
+          10,
+          11,
+          9,
+          11,
+          10,
+          10,
+          8,
+          9,
+          8,
+          11,
+          3,
+          9,
+          11,
+          10,
+          10,
+          11,
+          10,
+          10,
+          10,
+          11,
+          10,
+          8,
+          2
+        ],
+        "delta_variants": {
+          "reference_window_delta": {
+            "delta_m": 0.11940078801402171,
+            "ratio": {
+              "selection": "在本组band有效帧内仅保留Δκ_ref>1 m^-1；保留κ原始符号",
+              "n": 260,
+              "median": 2.220015908909399,
+              "q1": 1.8279014011306853,
+              "q3": 2.545294315173133,
+              "iqr": 0.7173929140424478,
+              "median_bootstrap": {
+                "ci95_low": 2.004844110983199,
+                "ci95_high": 2.4133956179371876,
+                "bootstrap_valid_replicates": 5000
+              },
+              "q1_bootstrap": {
+                "ci95_low": 1.6659874367066878,
+                "ci95_high": 2.1058855267696615,
+                "bootstrap_valid_replicates": 5000
+              },
+              "q3_bootstrap": {
+                "ci95_low": 2.3347692058093976,
+                "ci95_high": 2.9394819259456764,
+                "bootstrap_valid_replicates": 5000
+              },
+              "iqr_bootstrap": {
+                "ci95_low": 0.48921768145330197,
+                "ci95_high": 1.036146085978675,
+                "bootstrap_valid_replicates": 5000
+              }
+            },
+            "ols_band_kappa_on_delta_kappa_ref": {
+              "selection": "本组全部band有效帧；不使用Δκ_ref>1阈值",
+              "equation": "band_kappa = slope*Δκ_ref + intercept",
+              "n": 444,
+              "slope": 1.0781160632924596,
+              "intercept_m^-1": 2.1602857984735753,
+              "slope_bootstrap": {
+                "ci95_low": 0.7870875876847109,
+                "ci95_high": 1.510025541054873,
+                "bootstrap_valid_replicates": 5000
+              },
+              "intercept_bootstrap": {
+                "ci95_low": 1.2961995902795558,
+                "ci95_high": 2.8273316164185105,
+                "bootstrap_valid_replicates": 5000
+              }
+            },
+            "constant_offset_correlation_invariance_check": {
+              "pearson_absolute_kappa_ref": 0.6935067378155937,
+              "pearson_delta_kappa_ref": 0.6935067378155938,
+              "spearman_absolute_kappa_ref": 0.7548210548540272,
+              "spearman_delta_kappa_ref": 0.7548210548540272,
+              "matches_existing_absolute_pearson": true,
+              "matches_existing_absolute_spearman": true
+            }
+          },
+          "full_median_delta": {
+            "delta_m": 0.1199353382293895,
+            "ratio": {
+              "selection": "在本组band有效帧内仅保留Δκ_ref>1 m^-1；保留κ原始符号",
+              "n": 259,
+              "median": 2.2246649930591653,
+              "q1": 1.8346309253742799,
+              "q3": 2.5525768569432654,
+              "iqr": 0.7179459315689856,
+              "median_bootstrap": {
+                "ci95_low": 2.0088083770600242,
+                "ci95_high": 2.417994148448675,
+                "bootstrap_valid_replicates": 5000
+              },
+              "q1_bootstrap": {
+                "ci95_low": 1.6701658791464167,
+                "ci95_high": 2.114369062361971,
+                "bootstrap_valid_replicates": 5000
+              },
+              "q3_bootstrap": {
+                "ci95_low": 2.3396142592367024,
+                "ci95_high": 2.9450577629927026,
+                "bootstrap_valid_replicates": 5000
+              },
+              "iqr_bootstrap": {
+                "ci95_low": 0.4861606523310944,
+                "ci95_high": 1.0338130263877494,
+                "bootstrap_valid_replicates": 5000
+              }
+            },
+            "ols_band_kappa_on_delta_kappa_ref": {
+              "selection": "本组全部band有效帧；不使用Δκ_ref>1阈值",
+              "equation": "band_kappa = slope*Δκ_ref + intercept",
+              "n": 444,
+              "slope": 1.0807743303159179,
+              "intercept_m^-1": 2.1591886822356594,
+              "slope_bootstrap": {
+                "ci95_low": 0.7891220690942443,
+                "ci95_high": 1.5130311257848672,
+                "bootstrap_valid_replicates": 5000
+              },
+              "intercept_bootstrap": {
+                "ci95_low": 1.2959009849801952,
+                "ci95_high": 2.826260582895758,
+                "bootstrap_valid_replicates": 5000
+              }
+            },
+            "constant_offset_correlation_invariance_check": {
+              "pearson_absolute_kappa_ref": 0.693675052792066,
+              "pearson_delta_kappa_ref": 0.693675052792066,
+              "spearman_absolute_kappa_ref": 0.7548210548540272,
+              "spearman_delta_kappa_ref": 0.7548210548540272,
+              "matches_existing_absolute_pearson": true,
+              "matches_existing_absolute_spearman": true
+            }
+          }
+        }
+      },
+      "droop_idx132_264": {
+        "n": 130,
+        "n_nonempty_1s_blocks": 14,
+        "block_sizes": [
+          5,
+          10,
+          10,
+          11,
+          11,
+          10,
+          11,
+          10,
+          11,
+          10,
+          11,
+          7,
+          10,
+          3
+        ],
+        "delta_variants": {
+          "reference_window_delta": {
+            "delta_m": 0.11940078801402171,
+            "ratio": {
+              "selection": "在本组band有效帧内仅保留Δκ_ref>1 m^-1；保留κ原始符号",
+              "n": 73,
+              "median": 2.124580314432736,
+              "q1": 1.8326225737890538,
+              "q3": 2.429262695369525,
+              "iqr": 0.5966401215804713,
+              "median_bootstrap": {
+                "ci95_low": 1.8326225737890538,
+                "ci95_high": 2.4676176383527677,
+                "bootstrap_valid_replicates": 5000
+              },
+              "q1_bootstrap": {
+                "ci95_low": 1.6961219834592354,
+                "ci95_high": 2.186929292505969,
+                "bootstrap_valid_replicates": 5000
+              },
+              "q3_bootstrap": {
+                "ci95_low": 2.0183199419371713,
+                "ci95_high": 2.8590093706948014,
+                "bootstrap_valid_replicates": 5000
+              },
+              "iqr_bootstrap": {
+                "ci95_low": 0.26170773441237616,
+                "ci95_high": 0.938708818496628,
+                "bootstrap_valid_replicates": 5000
+              }
+            },
+            "ols_band_kappa_on_delta_kappa_ref": {
+              "selection": "本组全部band有效帧；不使用Δκ_ref>1阈值",
+              "equation": "band_kappa = slope*Δκ_ref + intercept",
+              "n": 130,
+              "slope": 1.7954833320908752,
+              "intercept_m^-1": 0.5138461458716481,
+              "slope_bootstrap": {
+                "ci95_low": 1.5607593912554358,
+                "ci95_high": 2.1711387645041773,
+                "bootstrap_valid_replicates": 5000
+              },
+              "intercept_bootstrap": {
+                "ci95_low": 0.18091616881694003,
+                "ci95_high": 1.0113883675439967,
+                "bootstrap_valid_replicates": 5000
+              }
+            },
+            "constant_offset_correlation_invariance_check": {
+              "pearson_absolute_kappa_ref": 0.9601787719990373,
+              "pearson_delta_kappa_ref": 0.9601787719990371,
+              "spearman_absolute_kappa_ref": 0.9654235343921124,
+              "spearman_delta_kappa_ref": 0.9654235343921124,
+              "matches_existing_absolute_pearson": true,
+              "matches_existing_absolute_spearman": true
+            }
+          },
+          "full_median_delta": {
+            "delta_m": 0.1199353382293895,
+            "ratio": {
+              "selection": "在本组band有效帧内仅保留Δκ_ref>1 m^-1；保留κ原始符号",
+              "n": 72,
+              "median": 2.133384937556934,
+              "q1": 1.8426774909187222,
+              "q3": 2.4438085590253045,
+              "iqr": 0.6011310681065822,
+              "median_bootstrap": {
+                "ci95_low": 1.8404499541559485,
+                "ci95_high": 2.472505833108408,
+                "bootstrap_valid_replicates": 5000
+              },
+              "q1_bootstrap": {
+                "ci95_low": 1.6990254047382134,
+                "ci95_high": 2.191402755421886,
+                "bootstrap_valid_replicates": 5000
+              },
+              "q3_bootstrap": {
+                "ci95_low": 2.022317683104046,
+                "ci95_high": 2.8708247069917587,
+                "bootstrap_valid_replicates": 5000
+              },
+              "iqr_bootstrap": {
+                "ci95_low": 0.2568817267260411,
+                "ci95_high": 0.9342319126363602,
+                "bootstrap_valid_replicates": 5000
+              }
+            },
+            "ols_band_kappa_on_delta_kappa_ref": {
+              "selection": "本组全部band有效帧；不使用Δκ_ref>1阈值",
+              "equation": "band_kappa = slope*Δκ_ref + intercept",
+              "n": 130,
+              "slope": 1.7985150248344546,
+              "intercept_m^-1": 0.5146132392046612,
+              "slope_bootstrap": {
+                "ci95_low": 1.5630908673559312,
+                "ci95_high": 2.175307943059436,
+                "bootstrap_valid_replicates": 5000
+              },
+              "intercept_bootstrap": {
+                "ci95_low": 0.1812604879207329,
+                "ci95_high": 1.0126263894681702,
+                "bootstrap_valid_replicates": 5000
+              }
+            },
+            "constant_offset_correlation_invariance_check": {
+              "pearson_absolute_kappa_ref": 0.9601251321270775,
+              "pearson_delta_kappa_ref": 0.9601251321270775,
+              "spearman_absolute_kappa_ref": 0.9654235343921124,
+              "spearman_delta_kappa_ref": 0.9654235343921124,
+              "matches_existing_absolute_pearson": true,
+              "matches_existing_absolute_spearman": true
+            }
+          }
+        }
+      },
+      "low_twist_abs_lt15deg": {
+        "n": 283,
+        "n_nonempty_1s_blocks": 32,
+        "block_sizes": [
+          11,
+          7,
+          3,
+          7,
+          10,
+          10,
+          11,
+          11,
+          10,
+          11,
+          10,
+          11,
+          10,
+          11,
+          7,
+          10,
+          11,
+          5,
+          8,
+          3,
+          3,
+          11,
+          10,
+          10,
+          11,
+          10,
+          10,
+          10,
+          11,
+          10,
+          8,
+          2
+        ],
+        "delta_variants": {
+          "reference_window_delta": {
+            "delta_m": 0.11940078801402171,
+            "ratio": {
+              "selection": "在本组band有效帧内仅保留Δκ_ref>1 m^-1；保留κ原始符号",
+              "n": 177,
+              "median": 2.1888566323214826,
+              "q1": 1.7788179010894687,
+              "q3": 2.4364813524494413,
+              "iqr": 0.6576634513599726,
+              "median_bootstrap": {
+                "ci95_low": 1.918532483300193,
+                "ci95_high": 2.343169217239789,
+                "bootstrap_valid_replicates": 5000
+              },
+              "q1_bootstrap": {
+                "ci95_low": 1.4762240969483784,
+                "ci95_high": 2.1428104443988825,
+                "bootstrap_valid_replicates": 5000
+              },
+              "q3_bootstrap": {
+                "ci95_low": 2.2290260500423664,
+                "ci95_high": 2.5596324019453336,
+                "bootstrap_valid_replicates": 5000
+              },
+              "iqr_bootstrap": {
+                "ci95_low": 0.3488547783064558,
+                "ci95_high": 0.8624069854059137,
+                "bootstrap_valid_replicates": 5000
+              }
+            },
+            "ols_band_kappa_on_delta_kappa_ref": {
+              "selection": "本组全部band有效帧；不使用Δκ_ref>1阈值",
+              "equation": "band_kappa = slope*Δκ_ref + intercept",
+              "n": 283,
+              "slope": 1.635451781656208,
+              "intercept_m^-1": 0.6026809922641334,
+              "slope_bootstrap": {
+                "ci95_low": 1.287890076973772,
+                "ci95_high": 1.990008029417373,
+                "bootstrap_valid_replicates": 5000
+              },
+              "intercept_bootstrap": {
+                "ci95_low": 0.2590896274059936,
+                "ci95_high": 1.090957863722689,
+                "bootstrap_valid_replicates": 5000
+              }
+            },
+            "constant_offset_correlation_invariance_check": {
+              "pearson_absolute_kappa_ref": 0.8726993352977434,
+              "pearson_delta_kappa_ref": 0.8726993352977436,
+              "spearman_absolute_kappa_ref": 0.8727878132640667,
+              "spearman_delta_kappa_ref": 0.8727878132640667,
+              "matches_existing_absolute_pearson": true,
+              "matches_existing_absolute_spearman": true
+            }
+          },
+          "full_median_delta": {
+            "delta_m": 0.1199353382293895,
+            "ratio": {
+              "selection": "在本组band有效帧内仅保留Δκ_ref>1 m^-1；保留κ原始符号",
+              "n": 176,
+              "median": 2.1932207440470046,
+              "q1": 1.7836027625387367,
+              "q3": 2.4418731840486836,
+              "iqr": 0.6582704215099469,
+              "median_bootstrap": {
+                "ci95_low": 1.9218585315130794,
+                "ci95_high": 2.349280023429104,
+                "bootstrap_valid_replicates": 5000
+              },
+              "q1_bootstrap": {
+                "ci95_low": 1.5106897022905041,
+                "ci95_high": 2.1557947015510877,
+                "bootstrap_valid_replicates": 5000
+              },
+              "q3_bootstrap": {
+                "ci95_low": 2.236523083770898,
+                "ci95_high": 2.566790885024395,
+                "bootstrap_valid_replicates": 5000
+              },
+              "iqr_bootstrap": {
+                "ci95_low": 0.3452850910660122,
+                "ci95_high": 0.8607696103080797,
+                "bootstrap_valid_replicates": 5000
+              }
+            },
+            "ols_band_kappa_on_delta_kappa_ref": {
+              "selection": "本组全部band有效帧；不使用Δκ_ref>1阈值",
+              "equation": "band_kappa = slope*Δκ_ref + intercept",
+              "n": 283,
+              "slope": 1.6381011945480548,
+              "intercept_m^-1": 0.6034046112707556,
+              "slope_bootstrap": {
+                "ci95_low": 1.2896886135633052,
+                "ci95_high": 1.9934801174570647,
+                "bootstrap_valid_replicates": 5000
+              },
+              "intercept_bootstrap": {
+                "ci95_low": 0.2596761186576611,
+                "ci95_high": 1.0922163471512527,
+                "bootstrap_valid_replicates": 5000
+              }
+            },
+            "constant_offset_correlation_invariance_check": {
+              "pearson_absolute_kappa_ref": 0.8726095010649711,
+              "pearson_delta_kappa_ref": 0.8726095010649713,
+              "spearman_absolute_kappa_ref": 0.8727878132640667,
+              "spearman_delta_kappa_ref": 0.8727878132640667,
+              "matches_existing_absolute_pearson": true,
+              "matches_existing_absolute_spearman": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "droop_kappa_vs_fk_relative_extension_crosscheck": {
+    "band": {
+      "n": 130,
+      "pearson": {
+        "r": -0.9547926573899983,
+        "ci95_low": -0.9812112721538795,
+        "ci95_high": -0.9263091788866317,
+        "bootstrap_valid_replicates": 5000
+      },
+      "spearman": {
+        "r": -0.9654235343921124,
+        "ci95_low": -0.975189357910311,
+        "ci95_high": -0.8994967260621477,
+        "bootstrap_valid_replicates": 5000
+      },
+      "source": "<LOCAL_ROOT>/synthetic_validation/real_episode_outputs/dual1214_ep0001_kappa_arc_user_reviewed_pointset_fix_20261214_224648/kappa_stats.json",
+      "point_estimates_recomputed_and_matched": true,
+      "ci_provenance": "原样保留既有5000次1秒块bootstrap区间"
+    },
+    "all": {
+      "n": 130,
+      "pearson": {
+        "r": -0.7395397355034159,
+        "ci95_low": -0.8918482226013892,
+        "ci95_high": -0.5198229201272233,
+        "bootstrap_valid_replicates": 5000
+      },
+      "spearman": {
+        "r": -0.792355487580057,
+        "ci95_low": -0.9289465660561561,
+        "ci95_high": -0.3634457962717185,
+        "bootstrap_valid_replicates": 5000
+      },
+      "source": "<LOCAL_ROOT>/synthetic_validation/real_episode_outputs/dual1214_ep0001_kappa_arc_user_reviewed_pointset_fix_20261214_224648/kappa_stats.json",
+      "point_estimates_recomputed_and_matched": true,
+      "ci_provenance": "原样保留既有5000次1秒块bootstrap区间"
+    }
+  },
+  "theta_beta_correlations": {
+    "groups": {
+      "all_valid": {
+        "band": {
+          "n": 444,
+          "n_nonempty_1s_blocks": 47,
+          "block_sizes": [
+            11,
+            7,
+            8,
+            7,
+            8,
+            10,
+            11,
+            10,
+            10,
+            11,
+            6,
+            10,
+            11,
+            10,
+            10,
+            11,
+            11,
+            10,
+            11,
+            10,
+            11,
+            10,
+            11,
+            7,
+            10,
+            11,
+            9,
+            11,
+            10,
+            10,
+            8,
+            9,
+            8,
+            11,
+            3,
+            9,
+            11,
+            10,
+            10,
+            11,
+            10,
+            10,
+            10,
+            11,
+            10,
+            8,
+            2
+          ],
+          "theta_new": {
+            "visual": "band_theta",
+            "fk_reference": "new_twist_over_d_rad_per_m",
+            "n": 444,
+            "pearson": {
+              "r": 0.08052203198097829,
+              "ci95_low": -0.32766934835733774,
+              "ci95_high": 0.39187055362331663,
+              "bootstrap_valid_replicates": 5000
+            },
+            "spearman": {
+              "rho": -0.06940832835777924,
+              "ci95_low": -0.39873023463079543,
+              "ci95_high": 0.24988936213431068,
+              "bootstrap_valid_replicates": 5000
+            }
+          },
+          "theta_old": {
+            "visual": "band_theta",
+            "fk_reference": "old_twist_delta_over_d_rad_per_m",
+            "n": 444,
+            "pearson": {
+              "r": -0.07225136360437759,
+              "ci95_low": -0.3690826627850889,
+              "ci95_high": 0.2973805443535269,
+              "bootstrap_valid_replicates": 5000
+            },
+            "spearman": {
+              "rho": 0.027714716009539352,
+              "ci95_low": -0.29195190105215524,
+              "ci95_high": 0.3522636428866096,
+              "bootstrap_valid_replicates": 5000
+            }
+          },
+          "beta_new_signed_y": {
+            "visual": "band_beta",
+            "fk_reference": "new_shear_y_over_d",
+            "n": 444,
+            "pearson": {
+              "r": 0.51611055745776,
+              "ci95_low": 0.2884248872747942,
+              "ci95_high": 0.6750452810125932,
+              "bootstrap_valid_replicates": 5000
+            },
+            "spearman": {
+              "rho": 0.43501894366530275,
+              "ci95_low": 0.19239788776659558,
+              "ci95_high": 0.6316277059136624,
+              "bootstrap_valid_replicates": 5000
+            }
+          },
+          "beta_old_unsigned": {
+            "visual": "band_beta",
+            "fk_reference": "old_shear_over_d",
+            "n": 444,
+            "pearson": {
+              "r": -0.08947184775271728,
+              "ci95_low": -0.32952111856227856,
+              "ci95_high": 0.15947640198741325,
+              "bootstrap_valid_replicates": 5000
+            },
+            "spearman": {
+              "rho": -0.030985488747935802,
+              "ci95_low": -0.284973624480657,
+              "ci95_high": 0.22740348237036714,
+              "bootstrap_valid_replicates": 5000
+            }
+          }
+        },
+        "all": {
+          "n": 444,
+          "n_nonempty_1s_blocks": 47,
+          "block_sizes": [
+            11,
+            7,
+            8,
+            7,
+            8,
+            10,
+            11,
+            10,
+            10,
+            11,
+            6,
+            10,
+            11,
+            10,
+            10,
+            11,
+            11,
+            10,
+            11,
+            10,
+            11,
+            10,
+            11,
+            7,
+            10,
+            11,
+            9,
+            11,
+            10,
+            10,
+            8,
+            9,
+            8,
+            11,
+            3,
+            9,
+            11,
+            10,
+            10,
+            11,
+            10,
+            10,
+            10,
+            11,
+            10,
+            8,
+            2
+          ],
+          "theta_new": {
+            "visual": "all_theta",
+            "fk_reference": "new_twist_over_d_rad_per_m",
+            "n": 444,
+            "pearson": {
+              "r": 0.25301628317752517,
+              "ci95_low": -0.06415423094572041,
+              "ci95_high": 0.48506326392133653,
+              "bootstrap_valid_replicates": 5000
+            },
+            "spearman": {
+              "rho": 0.20522895889015552,
+              "ci95_low": -0.12519018334016177,
+              "ci95_high": 0.49607902801784703,
+              "bootstrap_valid_replicates": 5000
+            }
+          },
+          "theta_old": {
+            "visual": "all_theta",
+            "fk_reference": "old_twist_delta_over_d_rad_per_m",
+            "n": 444,
+            "pearson": {
+              "r": -0.31334147030797715,
+              "ci95_low": -0.5677793166519015,
+              "ci95_high": 0.030395175556631765,
+              "bootstrap_valid_replicates": 5000
+            },
+            "spearman": {
+              "rho": -0.30187572105547095,
+              "ci95_low": -0.5732977732065634,
+              "ci95_high": -0.0003693029407308982,
+              "bootstrap_valid_replicates": 5000
+            }
+          },
+          "beta_new_signed_y": {
+            "visual": "all_beta",
+            "fk_reference": "new_shear_y_over_d",
+            "n": 444,
+            "pearson": {
+              "r": 0.3588014459061853,
+              "ci95_low": 0.08119615982292784,
+              "ci95_high": 0.5650732604765885,
+              "bootstrap_valid_replicates": 5000
+            },
+            "spearman": {
+              "rho": 0.17807895398886345,
+              "ci95_low": -0.096462696144003,
+              "ci95_high": 0.4345429636029908,
+              "bootstrap_valid_replicates": 5000
+            }
+          },
+          "beta_old_unsigned": {
+            "visual": "all_beta",
+            "fk_reference": "old_shear_over_d",
+            "n": 444,
+            "pearson": {
+              "r": -0.07440384663382638,
+              "ci95_low": -0.3267346902902791,
+              "ci95_high": 0.18166996915498054,
+              "bootstrap_valid_replicates": 5000
+            },
+            "spearman": {
+              "rho": -0.14771329017911308,
+              "ci95_low": -0.39250628059478715,
+              "ci95_high": 0.12838622387308318,
+              "bootstrap_valid_replicates": 5000
+            }
+          }
+        }
+      },
+      "droop_idx132_264": {
+        "band": {
+          "n": 130,
+          "n_nonempty_1s_blocks": 14,
+          "block_sizes": [
+            5,
+            10,
+            10,
+            11,
+            11,
+            10,
+            11,
+            10,
+            11,
+            10,
+            11,
+            7,
+            10,
+            3
+          ],
+          "theta_new": {
+            "visual": "band_theta",
+            "fk_reference": "new_twist_over_d_rad_per_m",
+            "n": 130,
+            "pearson": {
+              "r": 0.5703942313004811,
+              "ci95_low": 0.2796111227863114,
+              "ci95_high": 0.760031270301865,
+              "bootstrap_valid_replicates": 5000
+            },
+            "spearman": {
+              "rho": 0.5593549003809966,
+              "ci95_low": 0.14765622518094518,
+              "ci95_high": 0.757458983529838,
+              "bootstrap_valid_replicates": 5000
+            }
+          },
+          "theta_old": {
+            "visual": "band_theta",
+            "fk_reference": "old_twist_delta_over_d_rad_per_m",
+            "n": 130,
+            "pearson": {
+              "r": -0.3620610416259954,
+              "ci95_low": -0.6827467390540887,
+              "ci95_high": -0.04839522971293616,
+              "bootstrap_valid_replicates": 5000
+            },
+            "spearman": {
+              "rho": -0.44676016332327356,
+              "ci95_low": -0.6532982324357938,
+              "ci95_high": -0.07846844263364307,
+              "bootstrap_valid_replicates": 5000
+            }
+          },
+          "beta_new_signed_y": {
+            "visual": "band_beta",
+            "fk_reference": "new_shear_y_over_d",
+            "n": 130,
+            "pearson": {
+              "r": -0.2503810125990686,
+              "ci95_low": -0.5061368659147137,
+              "ci95_high": 0.03087372169416516,
+              "bootstrap_valid_replicates": 5000
+            },
+            "spearman": {
+              "rho": -0.2187958322522498,
+              "ci95_low": -0.5098897598819323,
+              "ci95_high": 0.16994477054301546,
+              "bootstrap_valid_replicates": 5000
+            }
+          },
+          "beta_old_unsigned": {
+            "visual": "band_beta",
+            "fk_reference": "old_shear_over_d",
+            "n": 130,
+            "pearson": {
+              "r": -0.3743254648327148,
+              "ci95_low": -0.6464647599715005,
+              "ci95_high": -0.011874209060205613,
+              "bootstrap_valid_replicates": 5000
+            },
+            "spearman": {
+              "rho": -0.3774379002854061,
+              "ci95_low": -0.6692300883909731,
+              "ci95_high": 0.028454010938812405,
+              "bootstrap_valid_replicates": 5000
+            }
+          }
+        },
+        "all": {
+          "n": 130,
+          "n_nonempty_1s_blocks": 14,
+          "block_sizes": [
+            5,
+            10,
+            10,
+            11,
+            11,
+            10,
+            11,
+            10,
+            11,
+            10,
+            11,
+            7,
+            10,
+            3
+          ],
+          "theta_new": {
+            "visual": "all_theta",
+            "fk_reference": "new_twist_over_d_rad_per_m",
+            "n": 130,
+            "pearson": {
+              "r": 0.23101595131184333,
+              "ci95_low": 0.02563210031413885,
+              "ci95_high": 0.5473964891867708,
+              "bootstrap_valid_replicates": 5000
+            },
+            "spearman": {
+              "rho": 0.4349233227273348,
+              "ci95_low": 0.09018339123650211,
+              "ci95_high": 0.5927676954018215,
+              "bootstrap_valid_replicates": 5000
+            }
+          },
+          "theta_old": {
+            "visual": "all_theta",
+            "fk_reference": "old_twist_delta_over_d_rad_per_m",
+            "n": 130,
+            "pearson": {
+              "r": -0.3894011088168743,
+              "ci95_low": -0.7820753387522561,
+              "ci95_high": -0.0630323550824642,
+              "bootstrap_valid_replicates": 5000
+            },
+            "spearman": {
+              "rho": -0.6055060153764219,
+              "ci95_low": -0.7962909380776663,
+              "ci95_high": -0.19378436706422775,
+              "bootstrap_valid_replicates": 5000
+            }
+          },
+          "beta_new_signed_y": {
+            "visual": "all_beta",
+            "fk_reference": "new_shear_y_over_d",
+            "n": 130,
+            "pearson": {
+              "r": -0.5428456097794243,
+              "ci95_low": -0.7107400687318733,
+              "ci95_high": -0.3553594555210091,
+              "bootstrap_valid_replicates": 5000
+            },
+            "spearman": {
+              "rho": -0.4984063690614374,
+              "ci95_low": -0.697977190449615,
+              "ci95_high": -0.15440236771006238,
+              "bootstrap_valid_replicates": 5000
+            }
+          },
+          "beta_old_unsigned": {
+            "visual": "all_beta",
+            "fk_reference": "old_shear_over_d",
+            "n": 130,
+            "pearson": {
+              "r": -0.25609103994988436,
+              "ci95_low": -0.5286278632369855,
+              "ci95_high": 0.12900685348930657,
+              "bootstrap_valid_replicates": 5000
+            },
+            "spearman": {
+              "rho": -0.2351882450941567,
+              "ci95_low": -0.5760094023292981,
+              "ci95_high": 0.20952135171191671,
+              "bootstrap_valid_replicates": 5000
+            }
+          }
+        }
+      },
+      "low_twist_abs_lt15deg": {
+        "band": {
+          "n": 283,
+          "n_nonempty_1s_blocks": 32,
+          "block_sizes": [
+            11,
+            7,
+            3,
+            7,
+            10,
+            10,
+            11,
+            11,
+            10,
+            11,
+            10,
+            11,
+            10,
+            11,
+            7,
+            10,
+            11,
+            5,
+            8,
+            3,
+            3,
+            11,
+            10,
+            10,
+            11,
+            10,
+            10,
+            10,
+            11,
+            10,
+            8,
+            2
+          ],
+          "theta_new": {
+            "visual": "band_theta",
+            "fk_reference": "new_twist_over_d_rad_per_m",
+            "n": 283,
+            "pearson": {
+              "r": -0.3025057615725814,
+              "ci95_low": -0.5436075291386261,
+              "ci95_high": -0.029663080796462366,
+              "bootstrap_valid_replicates": 5000
+            },
+            "spearman": {
+              "rho": -0.2981301840060739,
+              "ci95_low": -0.5516951636761283,
+              "ci95_high": 0.008504916027799842,
+              "bootstrap_valid_replicates": 5000
+            }
+          },
+          "theta_old": {
+            "visual": "band_theta",
+            "fk_reference": "old_twist_delta_over_d_rad_per_m",
+            "n": 283,
+            "pearson": {
+              "r": 0.19869540450713682,
+              "ci95_low": -0.14557066775146899,
+              "ci95_high": 0.45703046911711276,
+              "bootstrap_valid_replicates": 5000
+            },
+            "spearman": {
+              "rho": 0.1516681473700484,
+              "ci95_low": -0.21323827719922747,
+              "ci95_high": 0.45963145677172434,
+              "bootstrap_valid_replicates": 5000
+            }
+          },
+          "beta_new_signed_y": {
+            "visual": "band_beta",
+            "fk_reference": "new_shear_y_over_d",
+            "n": 283,
+            "pearson": {
+              "r": 0.4194150651145409,
+              "ci95_low": -0.007505512614368184,
+              "ci95_high": 0.6439993217178985,
+              "bootstrap_valid_replicates": 5000
+            },
+            "spearman": {
+              "rho": 0.2231146445623595,
+              "ci95_low": -0.08837408438188032,
+              "ci95_high": 0.511924347552021,
+              "bootstrap_valid_replicates": 5000
+            }
+          },
+          "beta_old_unsigned": {
+            "visual": "band_beta",
+            "fk_reference": "old_shear_over_d",
+            "n": 283,
+            "pearson": {
+              "r": -0.036803194005010406,
+              "ci95_low": -0.3227478865245934,
+              "ci95_high": 0.2042446942827496,
+              "bootstrap_valid_replicates": 5000
+            },
+            "spearman": {
+              "rho": -0.08561942287512006,
+              "ci95_low": -0.35237438023370266,
+              "ci95_high": 0.20147192942815742,
+              "bootstrap_valid_replicates": 5000
+            }
+          }
+        },
+        "all": {
+          "n": 283,
+          "n_nonempty_1s_blocks": 32,
+          "block_sizes": [
+            11,
+            7,
+            3,
+            7,
+            10,
+            10,
+            11,
+            11,
+            10,
+            11,
+            10,
+            11,
+            10,
+            11,
+            7,
+            10,
+            11,
+            5,
+            8,
+            3,
+            3,
+            11,
+            10,
+            10,
+            11,
+            10,
+            10,
+            10,
+            11,
+            10,
+            8,
+            2
+          ],
+          "theta_new": {
+            "visual": "all_theta",
+            "fk_reference": "new_twist_over_d_rad_per_m",
+            "n": 283,
+            "pearson": {
+              "r": -0.3528792088804332,
+              "ci95_low": -0.5870626740674694,
+              "ci95_high": -0.04128855669622841,
+              "bootstrap_valid_replicates": 5000
+            },
+            "spearman": {
+              "rho": -0.28083295653932616,
+              "ci95_low": -0.5684725354412151,
+              "ci95_high": 0.06758351199683439,
+              "bootstrap_valid_replicates": 5000
+            }
+          },
+          "theta_old": {
+            "visual": "all_theta",
+            "fk_reference": "old_twist_delta_over_d_rad_per_m",
+            "n": 283,
+            "pearson": {
+              "r": 0.0899357673850013,
+              "ci95_low": -0.23824848569170654,
+              "ci95_high": 0.34888900541788487,
+              "bootstrap_valid_replicates": 5000
+            },
+            "spearman": {
+              "rho": -0.042830095375652154,
+              "ci95_low": -0.4012066160297194,
+              "ci95_high": 0.2853031764273255,
+              "bootstrap_valid_replicates": 5000
+            }
+          },
+          "beta_new_signed_y": {
+            "visual": "all_beta",
+            "fk_reference": "new_shear_y_over_d",
+            "n": 283,
+            "pearson": {
+              "r": 0.2427717328002515,
+              "ci95_low": -0.3064393009523116,
+              "ci95_high": 0.5525838195500118,
+              "bootstrap_valid_replicates": 5000
+            },
+            "spearman": {
+              "rho": -0.09193738477780448,
+              "ci95_low": -0.4707483909361555,
+              "ci95_high": 0.28687838107151303,
+              "bootstrap_valid_replicates": 5000
+            }
+          },
+          "beta_old_unsigned": {
+            "visual": "all_beta",
+            "fk_reference": "old_shear_over_d",
+            "n": 283,
+            "pearson": {
+              "r": -0.11252788708289978,
+              "ci95_low": -0.4099306665700737,
+              "ci95_high": 0.19001928466314824,
+              "bootstrap_valid_replicates": 5000
+            },
+            "spearman": {
+              "rho": -0.17325817925370432,
+              "ci95_low": -0.46401428844490483,
+              "ci95_high": 0.1574661457065877,
+              "bootstrap_valid_replicates": 5000
+            }
+          }
+        }
+      }
+    }
+  },
+  "rotation_diagnostics": {
+    "jump_threshold_deg": 20.0,
+    "old_jump_count": 0,
+    "new_jump_count": 0,
+    "union_jump_pair_count": 0,
+    "old_jump_current_indices": [],
+    "new_jump_current_indices": [],
+    "union_current_indices": [],
+    "principal_branch_flip_signature_indices": [],
+    "old_max_abs_adjacent_change": {
+      "previous_idx": 367,
+      "current_idx": 368,
+      "signed_change_deg": 14.563140848669875
+    },
+    "new_max_abs_adjacent_change": {
+      "previous_idx": 30,
+      "current_idx": 31,
+      "signed_change_deg": -9.96361560719216
+    },
+    "principal_delta_R_angle_range_deg": [
+      0.0,
+      111.80255622341309
+    ],
+    "equivalent_unwrap_nonzero_k_frame_count": 0,
+    "equivalent_branch_change_count": 0,
+    "R_rel_max_adjacent_geodesic": {
+      "previous_idx": 367,
+      "current_idx": 368,
+      "angle_deg": 20.66119432762067
+    },
+    "angle_rgb_pair_count": 2,
+    "angle_rgb_selection": "阈值跳变并集；若为空，则旧扭转差与新ψ各自最大相邻变化各一对（去重）",
+    "equivalent_branch_unwrap": "仅诊断：从idx0主值φ开始，在φ+2πk axis (k=-3..3)中选与前一连续分支欧氏距离最近者；主统计始终使用主值φ",
+    "causal_note": "超过20°不自动等于卷绕；需结合R_rel测地步长、左右掌测地步长、主值分支与RGB对照。"
+  },
+  "annotation_provenance": {
+    "active_anchor_frame_count": 18,
+    "active_anchor_indices": [
+      0,
+      26,
+      52,
+      78,
+      103,
+      132,
+      158,
+      185,
+      211,
+      264,
+      285,
+      300,
+      340,
+      365,
+      390,
+      420,
+      450,
+      480
+    ],
+    "user_confirmed_frame_count": 15,
+    "user_confirmed_frame_indices": [
+      0,
+      26,
+      52,
+      78,
+      103,
+      132,
+      158,
+      185,
+      211,
+      264,
+      285,
+      390,
+      420,
+      450,
+      480
+    ],
+    "mixed_point_provenance_frame_indices": [
+      300,
+      340,
+      365
+    ],
+    "frame_origin_counts": {
+      "用户确认（此前助手视觉标注）": 10,
+      "此前用户确认锚点；由片段局部索引加132映射到全608帧索引": 5,
+      "用户复核；逐点来源见point_provenance": 3
+    },
+    "point_origin_counts": {
+      "用户确认（此前助手视觉标注）": 20,
+      "此前用户确认锚点；由片段局部索引加132映射到全608帧索引": 10,
+      "用户修正": 2,
+      "本次全段视觉补标；CoTracker候选仅作辅助，已逐帧目视修正": 2,
+      "用户确认（助手建议）": 2
+    },
+    "point_review_status_counts": {
+      "user_confirmed": 30,
+      "user_corrected": 2,
+      "assistant_visual_annotation_not_user_confirmed": 2,
+      "user_confirmed_assistant_suggested_candidate": 2
+    },
+    "assistant_visual_not_individually_user_confirmed_points": [
+      {
+        "record_idx": 300,
+        "side": "right"
+      },
+      {
+        "record_idx": 365,
+        "side": "left"
+      }
+    ],
+    "final_four_reviewed_point_records": [
+      {
+        "record_idx": 300,
+        "side": "left",
+        "xy": [
+          245,
+          181
+        ],
+        "origin": "用户修正",
+        "review_status": "user_corrected",
+        "previous_xy": [
+          235,
+          170
+        ],
+        "previous_origin": "本次全段视觉补标；CoTracker候选仅作辅助，已逐帧目视修正",
+        "user_original_correction_xy": [
+          245,
+          181
+        ],
+        "depth_review_manifest": "<LOCAL_ROOT>/synthetic_validation/real_episode_outputs/dual1214_ep0001_user4_newpoint_review_20261214_172620/review_manifest.json",
+        "confirmed_depth_raw_uint16_mm": 379
+      },
+      {
+        "record_idx": 340,
+        "side": "left",
+        "xy": [
+          203,
+          153
+        ],
+        "origin": "用户修正",
+        "review_status": "user_corrected",
+        "previous_xy": [
+          190,
+          145
+        ],
+        "previous_origin": "本次全段视觉补标；CoTracker候选仅作辅助，已逐帧目视修正",
+        "user_original_correction_xy": [
+          203,
+          153
+        ],
+        "depth_review_manifest": "<LOCAL_ROOT>/synthetic_validation/real_episode_outputs/dual1214_ep0001_user4_newpoint_review_20261214_172620/review_manifest.json",
+        "confirmed_depth_raw_uint16_mm": 357
+      },
+      {
+        "record_idx": 340,
+        "side": "right",
+        "xy": [
+          498,
+          144
+        ],
+        "origin": "用户确认（助手建议）",
+        "review_status": "user_confirmed_assistant_suggested_candidate",
+        "previous_xy": [
+          492,
+          130
+        ],
+        "previous_origin": "本次全段视觉补标；CoTracker候选仅作辅助，已逐帧目视修正",
+        "user_original_correction_xy": [
+          500,
+          147
+        ],
+        "depth_review_manifest": "<LOCAL_ROOT>/synthetic_validation/real_episode_outputs/dual1214_ep0001_user4_newpoint_review_20261214_172620/review_manifest.json",
+        "user_original_correction_depth_raw_uint16_mm": 0,
+        "assistant_suggested_candidate_xy": [
+          498,
+          144
+        ],
+        "candidate_rule": "助手按用户规则提出：原新点5像素欧氏距离内最近的有效红色布面像素；待用户确认",
+        "candidate_distance_from_user_original_px": 3.605551275463989,
+        "candidate_depth_raw_uint16_mm": 438
+      },
+      {
+        "record_idx": 365,
+        "side": "right",
+        "xy": [
+          470,
+          137
+        ],
+        "origin": "用户确认（助手建议）",
+        "review_status": "user_confirmed_assistant_suggested_candidate",
+        "previous_xy": [
+          480,
+          145
+        ],
+        "previous_origin": "本次全段视觉补标；CoTracker候选仅作辅助，已逐帧目视修正",
+        "user_original_correction_xy": [
+          469,
+          139
+        ],
+        "depth_review_manifest": "<LOCAL_ROOT>/synthetic_validation/real_episode_outputs/dual1214_ep0001_user4_newpoint_review_20261214_172620/review_manifest.json",
+        "user_original_correction_depth_raw_uint16_mm": 0,
+        "assistant_suggested_candidate_xy": [
+          470,
+          137
+        ],
+        "candidate_rule": "助手按用户规则提出：原新点5像素欧氏距离内最近的有效红色布面像素；待用户确认",
+        "candidate_distance_from_user_original_px": 2.23606797749979,
+        "candidate_depth_raw_uint16_mm": 407
+      }
+    ],
+    "unused_release_anchor_record_indices": [
+      500,
+      515,
+      532,
+      560,
+      607
+    ]
+  },
+  "keyframe_export": [
+    {
+      "record_idx": 103,
+      "source_time_s": 9.840486083984375,
+      "tracking_point_count": 100,
+      "sam_mask_available": false,
+      "files_sha256": {
+        "rgb.png": "dbec5d2a4877c939b83ea32e40adbe8cd679135c2fb52576334e93d0c5e56dfb",
+        "tracking_points.csv": "2cbd500b24f8c4f377e748b4d74fbaf91b10b5a36290e530fd6bd3da92a40f38",
+        "anchors.json": "db453ac6aa08a68df3431a4fcfe0521e71eb09057dbe9a24be5cd73e99585c49"
+      }
+    },
+    {
+      "record_idx": 158,
+      "source_time_s": 15.07765869140625,
+      "tracking_point_count": 100,
+      "sam_mask_available": true,
+      "files_sha256": {
+        "rgb.png": "48e4ed3ed17648ba4c2f72bd995b41a4fe7cf666863196844e64fa8361dd225c",
+        "tracking_points.csv": "0dd5af72785b841e1535e040bc389fd6f81bc7b8e4ed579bca874b3fa62ee889",
+        "anchors.json": "27fd54e2960aba3778112ad217a4de6dc9d43b175d83603e20ddd3ce9a859baf",
+        "sam_mask.png": "7be2084d50a7e47f2621862b6bc65a2e69e04807021b864c2a7227879d1e8924"
+      }
+    },
+    {
+      "record_idx": 185,
+      "source_time_s": 17.646199951171877,
+      "tracking_point_count": 100,
+      "sam_mask_available": false,
+      "files_sha256": {
+        "rgb.png": "86be677d7633613cf3fdb46d7dca3129ea532fb4d18c5bd2fba3f23c220bd0f1",
+        "tracking_points.csv": "d3cbde5bb5afe41237e9beb678ebf1c189bc1691ffdd0a69838a3f777b70c6ad",
+        "anchors.json": "261a962349f487ca976b1175b2647e806572d5efcfb06180b6de82762c0a77e4"
+      }
+    },
+    {
+      "record_idx": 211,
+      "source_time_s": 20.11468017578125,
+      "tracking_point_count": 100,
+      "sam_mask_available": false,
+      "files_sha256": {
+        "rgb.png": "3749fc2481b0487f8cb755cd821668a02a3fee7fbf9fe4291ac66e347fa26263",
+        "tracking_points.csv": "9b36f23aa5fedc11b76a9e649444ba4a059790dfea54ea5f608645e053b5d723",
+        "anchors.json": "08f80c495caaefa5bd40a16669152f0f212f6e4a64fda292c146375a3b5263af"
+      }
+    }
+  ],
+  "no_final_paper_figures": true,
+  "reporting_note": "只汇报结果和依据，不判定验证成功或失败。"
+}

@@ -1,0 +1,10 @@
+condition,failure,level,statistic,method,source_status,paper_visual_auc,visual_auc,visual_ci95_low,visual_ci95_high,visual_direction_free_auc,visual_n_positive,visual_n_negative,visual_bootstrap_replicates,visual_bootstrap_seed,mesh_auc,mesh_ci95_low,mesh_ci95_high,mesh_direction_free_auc,mesh_n_positive,mesh_n_negative,mesh_bootstrap_replicates,mesh_bootstrap_seed,matches_paper_visual_auc_at_2dp
+core_distance_l1,distance,1,abs_mean:alpha,relative_normal_baseline,saved_not_recomputed,0.97,0.97,0.88,1,0.97,10,10,2000,20262114,1,1,1,1,10,10,2000,20262134,true
+core_distance_l2,distance,2,abs_mean:alpha,relative_normal_baseline,saved_not_recomputed,1,1,1,1,1,10,10,2000,20263114,1,1,1,1,10,10,2000,20263134,true
+core_distance_l3,distance,3,abs_mean:alpha,relative_normal_baseline,saved_not_recomputed,1,1,1,1,1,10,10,2000,20264114,1,1,1,1,10,10,2000,20264134,true
+core_lateral_l1,lateral,1,abs_mean:theta,relative_normal_baseline,saved_not_recomputed,0.44,0.44,0.17,0.71,0.56,10,10,2000,20262214,0.45,0.19,0.71,0.55,10,10,2000,20262234,true
+core_lateral_l2,lateral,2,abs_mean:theta,relative_normal_baseline,saved_not_recomputed,1,1,1,1,1,10,10,2000,20263214,1,1,1,1,10,10,2000,20263234,true
+core_lateral_l3,lateral,3,abs_mean:theta,relative_normal_baseline,saved_not_recomputed,1,1,1,1,1,10,10,2000,20264214,1,1,1,1,10,10,2000,20264234,true
+core_jitter_l1,jitter,1,hf_energy:alpha,relative_normal_baseline,saved_not_recomputed,0.77,0.77,0.52,0.96,0.77,10,10,2000,20262314,1,1,1,1,10,10,2000,20262334,true
+core_jitter_l2,jitter,2,hf_energy:alpha,relative_normal_baseline,saved_not_recomputed,0.99,0.99,0.94,1,0.99,10,10,2000,20263314,1,1,1,1,10,10,2000,20263334,true
+core_jitter_l3,jitter,3,hf_energy:alpha,relative_normal_baseline,saved_not_recomputed,1,1,1,1,1,10,10,2000,20264314,1,1,1,1,10,10,2000,20264334,true

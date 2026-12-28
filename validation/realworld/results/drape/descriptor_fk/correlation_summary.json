@@ -1,0 +1,389 @@
+{
+  "status": "descriptor_fk_analysis_complete_no_final_plots",
+  "frame_count": 608,
+  "reference_frame_index": 158,
+  "d0_m": 0.349619344812081,
+  "excluded_frame_count": 108,
+  "excluded_record_idx": [
+    500,
+    501,
+    502,
+    503,
+    504,
+    505,
+    506,
+    507,
+    508,
+    509,
+    510,
+    511,
+    512,
+    513,
+    514,
+    515,
+    516,
+    517,
+    518,
+    519,
+    520,
+    521,
+    522,
+    523,
+    524,
+    525,
+    526,
+    527,
+    528,
+    529,
+    530,
+    531,
+    532,
+    533,
+    534,
+    535,
+    536,
+    537,
+    538,
+    539,
+    540,
+    541,
+    542,
+    543,
+    544,
+    545,
+    546,
+    547,
+    548,
+    549,
+    550,
+    551,
+    552,
+    553,
+    554,
+    555,
+    556,
+    557,
+    558,
+    559,
+    560,
+    561,
+    562,
+    563,
+    564,
+    565,
+    566,
+    567,
+    568,
+    569,
+    570,
+    571,
+    572,
+    573,
+    574,
+    575,
+    576,
+    577,
+    578,
+    579,
+    580,
+    581,
+    582,
+    583,
+    584,
+    585,
+    586,
+    587,
+    588,
+    589,
+    590,
+    591,
+    592,
+    593,
+    594,
+    595,
+    596,
+    597,
+    598,
+    599,
+    600,
+    601,
+    602,
+    603,
+    604,
+    605,
+    606,
+    607
+  ],
+  "analysis_exclusion": {
+    "start_record_idx": 500,
+    "end_record_idx": 607,
+    "inclusive": true,
+    "reason": "人工判定释放段（保守取 500，手部指令仍为非零）",
+    "excluded_frame_count": 108,
+    "merges_previous_idx516_531_exclusion": true
+  },
+  "active_anchor_last_record_idx": 480,
+  "beyond_active_anchor_range_rule": "真实源时间上仅在首末活动锚点范围内线性插值；超出范围不外插，不产生有效抓取点",
+  "all_fit_valid_count": 444,
+  "band_fit_valid_count": 444,
+  "all_fit_invalid_included_count": 56,
+  "band_fit_invalid_included_count": 56,
+  "group_definition": {
+    "definition": "idx158参考帧固定点ID；垂坠侧按到左右锚点连线有符号垂距升序，最近连线round(N/3)点为受力带，其余为垂坠部分",
+    "reference_left_xy": [
+      158.0,
+      108.0
+    ],
+    "reference_right_xy": [
+      486.0,
+      110.0
+    ],
+    "droop_side_normal_xy": [
+      -0.006097447624350289,
+      0.9999814103934473
+    ],
+    "force_band_point_count": 33,
+    "droop_point_count": 67,
+    "opposite_side_point_count": 16,
+    "force_band_opposite_side_point_count": 0,
+    "force_band_max_signed_droop_distance_px": 52.76731174112739,
+    "droop_min_signed_droop_distance_px": -20.03621289361505,
+    "group_fixed_across_frames": true
+  },
+  "correlations": {
+    "all": {
+      "alpha_vs_relative_extension": {
+        "zero_lag_pearson_r": 0.7886699595373283,
+        "zero_lag_pair_count": 444,
+        "best_pearson_r": 0.8181125650745718,
+        "best_lag_fk_minus_descriptor_s": -0.30021386718750165,
+        "best_lag_frame_shift": -3,
+        "best_lag_pair_count": 441,
+        "best_lag_actual_range_s": [
+          -0.3002778320312487,
+          -0.26685253906249784
+        ],
+        "candidate_lag_count": 11
+      },
+      "kappa_vs_relative_extension": {
+        "zero_lag_pearson_r": -0.21899389042999035,
+        "zero_lag_pair_count": 444,
+        "best_pearson_r": -0.2170465780719588,
+        "best_lag_fk_minus_descriptor_s": 0.30021398925781284,
+        "best_lag_frame_shift": 3,
+        "best_lag_pair_count": 444,
+        "best_lag_actual_range_s": [
+          0.26685253906249784,
+          0.3002778320312487
+        ],
+        "candidate_lag_count": 11
+      },
+      "theta_vs_twist_delta_over_d": {
+        "zero_lag_pearson_r": -0.31334147030797704,
+        "zero_lag_pair_count": 444,
+        "best_pearson_r": -0.27667363058136635,
+        "best_lag_fk_minus_descriptor_s": -0.46700659179687554,
+        "best_lag_frame_shift": -5,
+        "best_lag_pair_count": 268,
+        "best_lag_actual_range_s": [
+          -0.4670930175781258,
+          -0.46699218750000426
+        ],
+        "candidate_lag_count": 11
+      },
+      "beta_vs_perpendicular_offset_over_d": {
+        "zero_lag_pearson_r": -0.07440384663382649,
+        "zero_lag_pair_count": 444,
+        "best_pearson_r": 0.01267399848030684,
+        "best_lag_fk_minus_descriptor_s": -0.46700659179687554,
+        "best_lag_frame_shift": -5,
+        "best_lag_pair_count": 268,
+        "best_lag_actual_range_s": [
+          -0.4670930175781258,
+          -0.46699218750000426
+        ],
+        "candidate_lag_count": 11
+      },
+      "anchor_distance_vs_fk_d": {
+        "pearson_r": 0.7040024262894053,
+        "pair_count": 444,
+        "mean_anchor_minus_fk_d_m": -0.12303679211935153,
+        "mean_absolute_anchor_minus_fk_d_m": 0.12303679211935153,
+        "median_anchor_minus_fk_d_m": -0.1199353382293895,
+        "difference_range_m": [
+          -0.1693844131698561,
+          -0.051954281154517834
+        ]
+      }
+    },
+    "band": {
+      "alpha_vs_relative_extension": {
+        "zero_lag_pearson_r": 0.8419155833402937,
+        "zero_lag_pair_count": 444,
+        "best_pearson_r": 0.8674139642701623,
+        "best_lag_fk_minus_descriptor_s": -0.30021386718750165,
+        "best_lag_frame_shift": -3,
+        "best_lag_pair_count": 441,
+        "best_lag_actual_range_s": [
+          -0.3002778320312487,
+          -0.26685253906249784
+        ],
+        "candidate_lag_count": 11
+      },
+      "kappa_vs_relative_extension": {
+        "zero_lag_pearson_r": -0.7065433910689939,
+        "zero_lag_pair_count": 444,
+        "best_pearson_r": -0.5932526007804018,
+        "best_lag_fk_minus_descriptor_s": 0.4670065917968751,
+        "best_lag_frame_shift": 5,
+        "best_lag_pair_count": 266,
+        "best_lag_actual_range_s": [
+          0.46699218750000426,
+          0.4670930175781258
+        ],
+        "candidate_lag_count": 11
+      },
+      "theta_vs_twist_delta_over_d": {
+        "zero_lag_pearson_r": -0.07225136360437753,
+        "zero_lag_pair_count": 444,
+        "best_pearson_r": -0.043010906962752095,
+        "best_lag_fk_minus_descriptor_s": 0.4670065917968751,
+        "best_lag_frame_shift": 5,
+        "best_lag_pair_count": 266,
+        "best_lag_actual_range_s": [
+          0.46699218750000426,
+          0.4670930175781258
+        ],
+        "candidate_lag_count": 11
+      },
+      "beta_vs_perpendicular_offset_over_d": {
+        "zero_lag_pearson_r": -0.08947184775271726,
+        "zero_lag_pair_count": 444,
+        "best_pearson_r": -0.030928619994960813,
+        "best_lag_fk_minus_descriptor_s": -0.46700659179687554,
+        "best_lag_frame_shift": -5,
+        "best_lag_pair_count": 268,
+        "best_lag_actual_range_s": [
+          -0.4670930175781258,
+          -0.46699218750000426
+        ],
+        "candidate_lag_count": 11
+      },
+      "anchor_distance_vs_fk_d": {
+        "pearson_r": 0.7040024262894053,
+        "pair_count": 444,
+        "mean_anchor_minus_fk_d_m": -0.12303679211935153,
+        "mean_absolute_anchor_minus_fk_d_m": 0.12303679211935153,
+        "median_anchor_minus_fk_d_m": -0.1199353382293895,
+        "difference_range_m": [
+          -0.1693844131698561,
+          -0.051954281154517834
+        ]
+      }
+    }
+  },
+  "lag_convention": "正lag=FK样本时刻晚于描述子；按原始帧shift配对，仅保留实际时间差在±0.5s内的样本；无时间插值",
+  "best_lag_rule": "在可计算候选中最大化Pearson r（不是|r|）；同r优先绝对lag较小者",
+  "outlier_rule": "仅按每对变量零滞后有效样本的1.5×IQR围栏列出异常；所有相关仍保留全部拟合成功帧，不剔除",
+  "anomaly_row_count_including_fit_failures": 289,
+  "keyframes": {
+    "maximum_twist_frame_index": 103,
+    "maximum_twist_record_idx": 103,
+    "maximum_twist_delta_deg": 106.51612381018494,
+    "frames": [
+      {
+        "frame_index": 158,
+        "record_idx": 158,
+        "source_time_s": 15.07765869140625,
+        "position_provenance": "布侧材料点视觉标注/插值，不是机器人FK",
+        "left_xy": [
+          158.0,
+          108.0
+        ],
+        "right_xy": [
+          486.0,
+          110.0
+        ],
+        "left_depth_valid": true,
+        "right_depth_valid": true,
+        "selection_reason": "用户指定关键帧",
+        "sam_mask_available": true,
+        "sam_mask_file": "sam_mask.png",
+        "sam_mask_unavailable_reason": null,
+        "tracking_points_file": "tracking_points.csv",
+        "rgb_file": "rgb.png",
+        "overlay_file": "overlay.png"
+      },
+      {
+        "frame_index": 185,
+        "record_idx": 185,
+        "source_time_s": 17.646199951171877,
+        "position_provenance": "布侧材料点视觉标注/插值，不是机器人FK",
+        "left_xy": [
+          205.0,
+          121.0
+        ],
+        "right_xy": [
+          429.0,
+          84.0
+        ],
+        "left_depth_valid": true,
+        "right_depth_valid": true,
+        "selection_reason": "用户指定关键帧",
+        "sam_mask_available": false,
+        "sam_mask_file": null,
+        "sam_mask_unavailable_reason": "SAM 2仅在idx158参考帧运行；没有把参考掩码冒充为本帧掩码",
+        "tracking_points_file": "tracking_points.csv",
+        "rgb_file": "rgb.png",
+        "overlay_file": "overlay.png"
+      },
+      {
+        "frame_index": 211,
+        "record_idx": 211,
+        "source_time_s": 20.11468017578125,
+        "position_provenance": "布侧材料点视觉标注/插值，不是机器人FK",
+        "left_xy": [
+          188.0,
+          108.0
+        ],
+        "right_xy": [
+          528.0,
+          77.0
+        ],
+        "left_depth_valid": true,
+        "right_depth_valid": true,
+        "selection_reason": "用户指定关键帧",
+        "sam_mask_available": false,
+        "sam_mask_file": null,
+        "sam_mask_unavailable_reason": "SAM 2仅在idx158参考帧运行；没有把参考掩码冒充为本帧掩码",
+        "tracking_points_file": "tracking_points.csv",
+        "rgb_file": "rgb.png",
+        "overlay_file": "overlay.png"
+      },
+      {
+        "frame_index": 103,
+        "record_idx": 103,
+        "source_time_s": 9.840486083984375,
+        "position_provenance": "布侧材料点视觉标注/插值，不是机器人FK",
+        "left_xy": [
+          225.0,
+          158.0
+        ],
+        "right_xy": [
+          531.0,
+          111.0
+        ],
+        "left_depth_valid": true,
+        "right_depth_valid": true,
+        "selection_reason": "相对idx158扭转幅度绝对值最大（排除帧之外）",
+        "sam_mask_available": false,
+        "sam_mask_file": null,
+        "sam_mask_unavailable_reason": "SAM 2仅在idx158参考帧运行；没有把参考掩码冒充为本帧掩码",
+        "tracking_points_file": "tracking_points.csv",
+        "rgb_file": "rgb.png",
+        "overlay_file": "overlay.png"
+      }
+    ]
+  },
+  "physical_ground_truth_available": false
+}

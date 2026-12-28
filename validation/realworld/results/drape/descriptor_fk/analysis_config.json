@@ -1,0 +1,22 @@
+{
+  "upstream_perception": "<LOCAL_ROOT>/synthetic_validation/real_episode_outputs/dual1214_ep0001_all608_perception_20261214_163100",
+  "fk_dir": "<LOCAL_ROOT>/synthetic_validation/real_episode_outputs/dual1214_ep0001_fk_hands_20261214_161847",
+  "annotations": "<LOCAL_ROOT>/synthetic_validation/real_episode_annotations/dual1214_ep0001_all608_cloth_anchors_user_reviewed_20261214_174007.json",
+  "annotations_sha256": "86804792461aeb0c4763b9f682b1ad5830fba1e75b686981455472a4aeb68102",
+  "analysis_exclusion": {
+    "start_record_idx": 500,
+    "end_record_idx": 607,
+    "inclusive": true,
+    "reason": "人工判定释放段（保守取 500，手部指令仍为非零）",
+    "excluded_frame_count": 108,
+    "merges_previous_idx516_531_exclusion": true
+  },
+  "active_anchor_last_record_idx": 480,
+  "beyond_active_anchor_range_rule": "真实源时间上仅在首末活动锚点范围内线性插值；超出范围不外插",
+  "created_utc": "2026-12-14T14:48:02.641389+00:00",
+  "script": "<LOCAL_ROOT>/synthetic_validation/e2e_validation/analyze_real_fk_user_reviewed.py",
+  "script_sha256": "ac8048a5baeb9116940e8181b3c9275b8c8efd07c7eea88b47f93f168a00967d",
+  "descriptor_sha256": "2a8092af6d13734b4b66640cb3000b10376c8353957ac31ad37606a11f9d5383",
+  "perception_arrays_sha256": "31ff4cf21c2645d922d7f3f7bb33cff078ed05e6365932b7206d5bfafd83bfc1",
+  "fk_arrays_sha256": "8a55bb840705431815db0d20b67a13d2d6eef48713666862e30be487bfd57c76"
+}

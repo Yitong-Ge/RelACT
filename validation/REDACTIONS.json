@@ -1,0 +1,155 @@
+{
+  "note": "Local path prefixes were replaced by <LOCAL_ROOT> and one camera serial number by REDACTED. No other content of these files was changed. SHA-256 values recorded inside frozen files refer to the original files; use this table to map them.",
+  "files": [
+    {
+      "file": "controlled/FORMAL_RUN_REPORT.md",
+      "original_sha256": "dd45f12ae97086f82c16c6c3e1cbdd4f7d10dac9089bc961fa5ab601e5a9a105",
+      "released_sha256": "66b7bcc447095eb33d34ac3c8a9b33e432be8a13f9e681665009f3d3ec4c4391"
+    },
+    {
+      "file": "realworld/frozen_inputs/analysis_config_preregistered.json",
+      "original_sha256": "dd5b89b2a931801799dbb0b72092348803f8bbc8afed0f09b21e9c389c26d0ac",
+      "released_sha256": "1e5e7f64be184901aaeafbb013e9a38a13be78ec7f6d0893b08e7e8d04862eb7"
+    },
+    {
+      "file": "realworld/frozen_inputs/drape_annotations.json",
+      "original_sha256": "86804792461aeb0c4763b9f682b1ad5830fba1e75b686981455472a4aeb68102",
+      "released_sha256": "5bf62b15f30054c53c32e0e984c5b807a8056477da1bdb4f1ebce6a7125ed9e2"
+    },
+    {
+      "file": "realworld/frozen_inputs/perception_config.json",
+      "original_sha256": "cb1bc6696dbe0e5059e7277b38563c43e00102dfcfda2ba0cd2e0002c4e8489a",
+      "released_sha256": "aac31af04f3680d657ead9f1edbd519533a278bd5d782a6234a7e54cfd1e8d7e"
+    },
+    {
+      "file": "realworld/frozen_inputs/camera_metadata.json",
+      "original_sha256": "abb60bc891d406fbf136cee718a7fe7471a31181bbdb7ba75c1506a445c08b05",
+      "released_sha256": "ab06e72245149367c9ad4877ab9cbf2b313fa3d7287cfb7d78836ecea16dba21"
+    },
+    {
+      "file": "realworld/frozen_inputs/twist_fk_reference/twist/episode_0001/episode_step1_summary.json",
+      "original_sha256": "360ebb45ccac4dcd2e4f4b6af651fa724ef66941d53910707441fcf9e0b24b30",
+      "released_sha256": "9a23ae9946890b1b980a9095dfc6e8a41de5c4b48ac42429a4ef3a7ab805c452"
+    },
+    {
+      "file": "realworld/frozen_inputs/synthetic_sign_test.json",
+      "original_sha256": "841a091db4cf6a3107deab7a9c73249d8dbcd4bd8dcb257c9827bd2b16345335",
+      "released_sha256": "2d140ba7092df0ac1efba18e9e33a2109dd01e5225b87c45863a64805ca95701"
+    },
+    {
+      "file": "realworld/results/drape/descriptor_fk/README.md",
+      "original_sha256": "3bdf559ba7a65a4027fc80c9bc7f211adea15858834372a2a86fde57862af27a",
+      "released_sha256": "69cc0e5b8912e326b9b4d8fd60c8b46d5b825d9bd692d3584efa409a1797a84d"
+    },
+    {
+      "file": "realworld/results/drape/descriptor_fk/analysis_config.json",
+      "original_sha256": "370050afac32577abb9b386c1f739a53bc7fc1d9e6ca155cb8e4b0e323461be1",
+      "released_sha256": "f4327528daac04ad0cd9d7da91b17760261d104cfa2f895068f973de81b06503"
+    },
+    {
+      "file": "realworld/results/drape/descriptor_fk/annotations_used.json",
+      "original_sha256": "86804792461aeb0c4763b9f682b1ad5830fba1e75b686981455472a4aeb68102",
+      "released_sha256": "5bf62b15f30054c53c32e0e984c5b807a8056477da1bdb4f1ebce6a7125ed9e2"
+    },
+    {
+      "file": "realworld/results/drape/kappa_arc/README.md",
+      "original_sha256": "13d3a4709969c1bb069b08ccbba7f61891e1b433186cd87942f9423fdc572a69",
+      "released_sha256": "d373c31e18ebf5c81a1047cfa4d3bcde6e1dc8f815601f4e9d5268f7f46b41b3"
+    },
+    {
+      "file": "realworld/results/drape/kappa_arc/kappa_stats.json",
+      "original_sha256": "d03e7422e3ff912df1ef70da12ec2a4c9a0ca91da3a9d8e0757e4e21a15500c7",
+      "released_sha256": "7ff104ceb063b175c2fb563179971c49badc4b0393e98cf6334932fe96b700b6"
+    },
+    {
+      "file": "realworld/results/drape/report/run_summary.json",
+      "original_sha256": "4d4d974c8f18cd3080ed7d41e8aac8c9d4320b02a2451c2e4901a6520f028b29",
+      "released_sha256": "db54037993aee44086bfd9e0f640c6ad594e0f504674f29ef415168bb407a94a"
+    },
+    {
+      "file": "realworld/results/drape/report/stats.json",
+      "original_sha256": "a1d441e092299c3924ae30d9fadce60e56e4dc8e953fcf2e4e610bcac3f3c0a1",
+      "released_sha256": "fe5c11fb5c648cd83145306f13f14a10799b1c4863690387789d147b593ca258"
+    },
+    {
+      "file": "realworld/results/twist_shear/analysis_stats.json",
+      "original_sha256": "73a17cc39a34fa21785a1552388e26c98cf664142e252422083c1594752d6e0f",
+      "released_sha256": "d71a55c7672ced86e58efefa893672355b229440e79cf5b22bc761e5015e4d8c"
+    },
+    {
+      "file": "realworld/results/twist_shear/analysis_summary.json",
+      "original_sha256": "85dfaf8dab732fe336d62a4683c40f8d382e1c13c4f35ade0af757dd83ba28c3",
+      "released_sha256": "85b96f4dfd99acb19ab4f5d108993b66fc3d27fea23e02f3b99a787adb1136fa"
+    },
+    {
+      "file": "realworld/results/twist_shear/code_version.json",
+      "original_sha256": "af76581ddd8881f28145f83bac00d8531ac5691ead50b5f58f884d3bff632400",
+      "released_sha256": "3bf904f0a27ff816ab350e91570afd522fbac7972497b6cf3c4a2984cd4fa8ab"
+    },
+    {
+      "file": "realworld/results/twist_shear/precompute_manifest.json",
+      "original_sha256": "c0b3a6640b9a5598d01bc686dce424815d9ceb3b9d57768672fd8f4c835217e4",
+      "released_sha256": "8584ceff77ce3b408379cfb7f2c4a56708dd3e7144907334d32c75d65d1782e3"
+    },
+    {
+      "file": "realworld/results/twist_shear/twist/episode_0001/annotations_user_confirmed.json",
+      "original_sha256": "f3f12b57fd23f00703ff13640f6d79423971b5f5e56207accb152530a9fb3d33",
+      "released_sha256": "086609915ccefce3237db3fecac401fe31d0288ab19c842d5ca3f600eefa62d9"
+    }
+  ],
+  "renamed_note": "Files and folders below were renamed for the release. Module names in import statements and default paths were updated accordingly. Frozen records keep the original names.",
+  "renamed": [
+    {
+      "original_name": "realworld/export_delta_kappa_fk_reference_review_20261214.py",
+      "released_name": "realworld/g1_fk_reference.py"
+    },
+    {
+      "original_name": "realworld/prepare_dual1215_stage1_diagnostics_20261215.py",
+      "released_name": "realworld/g1_fk_diagnostics.py"
+    },
+    {
+      "original_name": "realworld/run_dual1215_psi_fix_posthoc_20261215.py",
+      "released_name": "realworld/g1_psi_correction.py"
+    },
+    {
+      "original_name": "realworld/run_dual1216_step03_analysis_20261216.py",
+      "released_name": "realworld/g1_twist_shear_analysis.py"
+    },
+    {
+      "original_name": "realworld/test_dual1216_synthetic_sign_20261216.py",
+      "released_name": "realworld/test_synthetic_sign.py"
+    },
+    {
+      "original_name": "realworld/analyze_kappa_arc_user_reviewed.py",
+      "released_name": "realworld/g1_bending_analysis.py"
+    },
+    {
+      "original_name": "realworld/analyze_real_fk_user_reviewed.py",
+      "released_name": "realworld/g1_axial_analysis.py"
+    },
+    {
+      "original_name": "realworld/frozen_inputs/dual1214_annotations_user_reviewed.json",
+      "released_name": "realworld/frozen_inputs/drape_annotations.json"
+    },
+    {
+      "original_name": "realworld/frozen_inputs/dual1215_session_metadata.json",
+      "released_name": "realworld/frozen_inputs/camera_metadata.json"
+    },
+    {
+      "original_name": "realworld/frozen_inputs/dual1215_perception_config.json",
+      "released_name": "realworld/frozen_inputs/perception_config.json"
+    },
+    {
+      "original_name": "realworld/frozen_inputs/dual1216_step01_readonly",
+      "released_name": "realworld/frozen_inputs/twist_fk_reference"
+    },
+    {
+      "original_name": "realworld/results/dual1214",
+      "released_name": "realworld/results/drape"
+    },
+    {
+      "original_name": "realworld/results/dual1216",
+      "released_name": "realworld/results/twist_shear"
+    }
+  ]
+}

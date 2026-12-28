@@ -1,0 +1,33 @@
+{
+  "numpy_version": "1.26.4",
+  "code": [
+    {
+      "path": "<LOCAL_ROOT>/synthetic_validation/e2e_validation/run_dual1216_step03_analysis_20261216.py",
+      "sha256": "855c468bc5187668105443e81db6a93288544000554ca8bdc813514730b05505"
+    },
+    {
+      "path": "<LOCAL_ROOT>/synthetic_validation/e2e_validation/analyze_real_fk_user_reviewed.py",
+      "sha256": "ac8048a5baeb9116940e8181b3c9275b8c8efd07c7eea88b47f93f168a00967d"
+    },
+    {
+      "path": "<LOCAL_ROOT>/synthetic_validation/e2e_validation/run_dual1215_psi_fix_posthoc_20261215.py",
+      "sha256": "23ef5779ee74df431b3ee2c3771c92f2e29c02f84f61b671f039c82b0c065f5a"
+    },
+    {
+      "path": "<LOCAL_ROOT>/synthetic_validation/e2e_validation/export_delta_kappa_fk_reference_review_20261214.py",
+      "sha256": "581c756c1f5373e82cbe746ac498faa2c9e9875e99745e6e898930895326f0c1"
+    },
+    {
+      "path": "<LOCAL_ROOT>/synthetic_validation/e2e_validation/perception/real_episode.py",
+      "sha256": "6e4ca0d565e7825ad2668ee552d9bd751cba13194a9543201d5790d75fa1299d"
+    },
+    {
+      "path": "<LOCAL_ROOT>/synthetic_validation/e2e_validation/descriptor.py",
+      "sha256": "2a8092af6d13734b4b66640cb3000b10376c8353957ac31ad37606a11f9d5383"
+    }
+  ],
+  "preregistered_config": "<LOCAL_ROOT>/synthetic_validation/real_episode_outputs/dual1216_step01_preregistered_20261216_154007/analysis_config_preregistered.json",
+  "preregistered_config_sha256": "dd5b89b2a931801799dbb0b72092348803f8bbc8afed0f09b21e9c389c26d0ac",
+  "precompute_manifest": "<LOCAL_ROOT>/synthetic_validation/real_episode_outputs/dual1216_step03_20261216_165456/precompute_manifest.json",
+  "precompute_manifest_sha256": "c0b3a6640b9a5598d01bc686dce424815d9ceb3b9d57768672fd8f4c835217e4"
+}

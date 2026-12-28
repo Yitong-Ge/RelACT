@@ -1,0 +1,4 @@
+# Additional offline-label dependencies; SAM 2 and CoTracker sources/weights are external.
+-r requirements.txt
+opencv-python
+rosbags

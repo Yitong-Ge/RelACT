@@ -1,0 +1,85 @@
+{
+  "status": "user_annotations_finalized_before_perception_descriptors_and_statistics",
+  "preregistered_config": "<LOCAL_ROOT>/synthetic_validation/real_episode_outputs/dual1216_step01_preregistered_20261216_154007/analysis_config_preregistered.json",
+  "preregistered_config_sha256": "dd5b89b2a931801799dbb0b72092348803f8bbc8afed0f09b21e9c389c26d0ac",
+  "descriptor": "<LOCAL_ROOT>/synthetic_validation/e2e_validation/descriptor.py",
+  "descriptor_sha256": "2a8092af6d13734b4b66640cb3000b10376c8353957ac31ad37606a11f9d5383",
+  "deviations": "<LOCAL_ROOT>/synthetic_validation/real_episode_outputs/dual1216_step01_deviations_static_anchor_supplement_20261216_160455/deviations.md",
+  "deviations_sha256": "0ea62bdc5093e2f316081ec06f8841cf819b0156afee351e72d6e002f0bbe76f",
+  "combined_statistics_applicable": false,
+  "single_episode_per_group": true,
+  "confirmation_source": "用户最新消息：dual1216 twist与shear共18帧、36点，全部确认，无修正；逐帧列出twist与shear各9帧的L/R坐标并要求user_confirmed=True。",
+  "confirmed_frame_count": 18,
+  "confirmed_point_count": 36,
+  "corrected_point_count": 0,
+  "dual1215_annotations_for_fixed_pipeline_parameters": "<LOCAL_ROOT>/synthetic_validation/real_episode_annotations/dual1215_ep0000_anchor_final_user_reviewed_20261215_135801.json",
+  "dual1215_annotations_sha256": "c02262be1cfe355be38be13d815df00a144f89fe290a9751cf04cc4412e626d0",
+  "gravity_up_camera": [
+    -0.009654,
+    -0.560322,
+    -0.828219
+  ],
+  "sam_prompts": {
+    "positive_points": [
+      [
+        320,
+        165
+      ]
+    ],
+    "negative_points": [],
+    "box": null,
+    "origin": "assistant_prompt_for_red_towel_pending_user_review"
+  },
+  "exclusion_rois": [],
+  "groups": {
+    "twist": {
+      "episode": "<LOCAL_ROOT>/dual1216_twist/episode_0001",
+      "session_metadata": "<LOCAL_ROOT>/dual1216_twist/sessions/20261216T071105_372844Z_ff9b075a/session_metadata.json",
+      "frame_count": 166,
+      "annotations": "<LOCAL_ROOT>/synthetic_validation/real_episode_outputs/dual1216_step03_20261216_164558/twist/episode_0001/annotations_user_confirmed.json",
+      "annotations_sha256": "f3f12b57fd23f00703ff13640f6d79423971b5f5e56207accb152530a9fb3d33",
+      "pending_annotations": "<LOCAL_ROOT>/synthetic_validation/real_episode_outputs/dual1216_step01_deviations_static_anchor_supplement_20261216_160455/twist/episode_0001/annotations_assistant_candidates.json",
+      "pending_annotations_sha256": "a45f2fb2aaaea06c0ff635cc158158d5dfa1f7005c4b610796b6125b52e81bbe",
+      "frame_indices": [
+        0,
+        9,
+        41,
+        49,
+        83,
+        124,
+        133,
+        147,
+        165
+      ],
+      "user_confirmed_points": 18
+    },
+    "shear": {
+      "episode": "<LOCAL_ROOT>/dual1216_shear/episode_0001",
+      "session_metadata": "<LOCAL_ROOT>/dual1216_shear/sessions/20261216T071105_372844Z_ff9b075a/session_metadata.json",
+      "frame_count": 184,
+      "annotations": "<LOCAL_ROOT>/synthetic_validation/real_episode_outputs/dual1216_step03_20261216_164558/shear/episode_0001/annotations_user_confirmed.json",
+      "annotations_sha256": "cdf34b4425ec65f11e1b5d8332f5c5f0f9d3214c1d66151a5aed5168a31b05f8",
+      "pending_annotations": "<LOCAL_ROOT>/synthetic_validation/real_episode_outputs/dual1216_step01_deviations_static_anchor_supplement_20261216_160455/shear/episode_0001/annotations_assistant_candidates.json",
+      "pending_annotations_sha256": "ca249647604edfc6494d2d248a3d7f3dec7fc1dbd365247db97c082b864dc66a",
+      "frame_indices": [
+        0,
+        46,
+        62,
+        92,
+        105,
+        130,
+        138,
+        147,
+        183
+      ],
+      "user_confirmed_points": 18
+    }
+  },
+  "not_yet_computed": [
+    "visual_descriptors",
+    "correlations",
+    "partial_correlations",
+    "bootstrap",
+    "figures"
+  ]
+}

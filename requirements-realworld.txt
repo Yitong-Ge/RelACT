@@ -1,0 +1,4 @@
+# G1 analysis and synthetic convention test; robot SDK/URDF and perception weights are external.
+-r requirements-e2e.txt
+pandas
+torch

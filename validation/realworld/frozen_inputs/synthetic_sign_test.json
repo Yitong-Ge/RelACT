@@ -1,0 +1,243 @@
+{
+  "schema_version": "dual1216_synthetic_sign_test_v1",
+  "scope": "仅合成；未读取dual1216真机episode、描述子、轨迹、关节或标注",
+  "construction": {
+    "grid": [
+      41,
+      31
+    ],
+    "length_m": 0.25,
+    "width_m": 0.13,
+    "R_rel0": {
+      "rotvec_rad": [
+        0.0,
+        2.181661564992912,
+        0.0
+      ],
+      "angle_rad": 2.181661564992912,
+      "angle_deg": 125.00000000000001,
+      "unit_axis": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "right_common_rotation": {
+      "rotvec_rad": [
+        -0.0030328925539560006,
+        -0.17603029020278999,
+        -0.26019258733632544
+      ],
+      "angle_rad": 0.3141592653589794,
+      "angle_deg": 18.000000000000007,
+      "unit_axis": [
+        -0.009653996836574004,
+        -0.5603218163934971,
+        -0.8282187286089174
+      ]
+    },
+    "F0_columns_torso": [
+      [
+        0.9999533990867172,
+        1.734723475976807e-18,
+        -0.009653996836574008
+      ],
+      [
+        -0.00540959713509321,
+        -0.8282573261567496,
+        -0.5603218163934971
+      ],
+      [
+        -0.007995993606586508,
+        0.5603479291187503,
+        -0.8282187286089174
+      ]
+    ],
+    "p_L0": [
+      0.12499417488583965,
+      -0.05567619964188665,
+      0.3990005007991767
+    ],
+    "p_R0": [
+      -0.12499417488583965,
+      -0.05432380035811335,
+      0.40099949920082334
+    ],
+    "twist": "D_L=Exp(angle*a_t)D_common；D_R=D_common；线性扭转中面",
+    "shear": "e2位移在左右端之间按u线性插值；左右掌朝向不变",
+    "right_translation_sign": "beta_ref由pL-pR定义，右手+e2平移对应负beta_ref",
+    "rigid_translation_m": [
+      0.019902528013368604,
+      0.006712449785714408,
+      -0.016847326095002158
+    ],
+    "rigid_vertical_rotation_deg": 20.0
+  },
+  "acceptance_fixed_before_run": {
+    "beta_absolute_tolerance": 0.002,
+    "rigid_reference_absolute_tolerance": 1e-12,
+    "sign": "所有非零扭转和剪切案例均要求参考与精确三维、完整RGB-D视觉描述子同号"
+  },
+  "results": [
+    {
+      "case": "reference",
+      "theta_ref_rad_per_m": 0.0,
+      "psi_fix_deg": 0.0,
+      "beta_ref": 0.0,
+      "expected_beta_ref": 0.0,
+      "direct_exact_theta_per_m": 1.6815887561759596e-17,
+      "direct_exact_beta": -1.7712357662459405e-20,
+      "pipeline_theta_per_m": -4.3087504514073857e-16,
+      "pipeline_beta": -6.939075436516532e-18,
+      "direct_beta_abs_error": 1.7712357662459405e-20,
+      "pipeline_beta_abs_error": 6.939075436516532e-18
+    },
+    {
+      "case": "twist_left_plus_20deg",
+      "theta_ref_rad_per_m": 1.3962634015954642,
+      "psi_fix_deg": 20.000000000000007,
+      "beta_ref": 1.1709383462843448e-17,
+      "expected_beta_ref": 0.0,
+      "direct_exact_theta_per_m": 1.3918061077064845,
+      "direct_exact_beta": 1.0991259486787229e-16,
+      "pipeline_theta_per_m": 1.3905516088449918,
+      "pipeline_beta": 0.00010378177385122357,
+      "direct_beta_abs_error": 9.820321140502884e-17,
+      "pipeline_beta_abs_error": 0.00010378177385121186
+    },
+    {
+      "case": "twist_left_minus_20deg",
+      "theta_ref_rad_per_m": -1.3962634015954647,
+      "psi_fix_deg": -20.00000000000001,
+      "beta_ref": 4.640385298237959e-17,
+      "expected_beta_ref": 0.0,
+      "direct_exact_theta_per_m": -1.3918061077064867,
+      "direct_exact_beta": 4.128186657255219e-17,
+      "pipeline_theta_per_m": -1.392111699529182,
+      "pipeline_beta": 0.00011494604875982846,
+      "direct_beta_abs_error": 5.121986409827401e-18,
+      "pipeline_beta_abs_error": 0.00011494604875978205
+    },
+    {
+      "case": "shear_left_plus_4cm",
+      "theta_ref_rad_per_m": 0.0,
+      "psi_fix_deg": 0.0,
+      "beta_ref": 0.08,
+      "expected_beta_ref": 0.08,
+      "direct_exact_theta_per_m": 8.757385466624533e-17,
+      "direct_exact_beta": 0.07852319292832538,
+      "pipeline_theta_per_m": -0.0014387697335899192,
+      "pipeline_beta": 0.07846466812734801,
+      "direct_beta_abs_error": 0.0014768070716746212,
+      "pipeline_beta_abs_error": 0.0015353318726519932
+    },
+    {
+      "case": "shear_left_minus_4cm",
+      "theta_ref_rad_per_m": 0.0,
+      "psi_fix_deg": 0.0,
+      "beta_ref": -0.08000000000000002,
+      "expected_beta_ref": -0.08,
+      "direct_exact_theta_per_m": -1.0487566595699387e-16,
+      "direct_exact_beta": -0.07852319292832545,
+      "pipeline_theta_per_m": -0.0008035228932278894,
+      "pipeline_beta": -0.07857551498832623,
+      "direct_beta_abs_error": 0.0014768070716745657,
+      "pipeline_beta_abs_error": 0.00142448501167379
+    },
+    {
+      "case": "shear_right_plus_4cm",
+      "theta_ref_rad_per_m": 0.0,
+      "psi_fix_deg": 0.0,
+      "beta_ref": -0.08000000000000002,
+      "expected_beta_ref": -0.08,
+      "direct_exact_theta_per_m": 1.5825784797343215e-17,
+      "direct_exact_beta": -0.07852319292832546,
+      "pipeline_theta_per_m": 0.0004768709183600941,
+      "pipeline_beta": -0.0786012638654548,
+      "direct_beta_abs_error": 0.0014768070716745518,
+      "pipeline_beta_abs_error": 0.0013987361345452198
+    },
+    {
+      "case": "shear_right_minus_4cm",
+      "theta_ref_rad_per_m": 0.0,
+      "psi_fix_deg": 0.0,
+      "beta_ref": 0.08000000000000002,
+      "expected_beta_ref": 0.08,
+      "direct_exact_theta_per_m": -2.0694534033012614e-17,
+      "direct_exact_beta": 0.07852319292832548,
+      "pipeline_theta_per_m": 0.0012484406104497734,
+      "pipeline_beta": 0.07843751796539802,
+      "direct_beta_abs_error": 0.001476807071674538,
+      "pipeline_beta_abs_error": 0.0015624820346019919
+    },
+    {
+      "case": "rigid_common_translation",
+      "theta_ref_rad_per_m": 0.0,
+      "psi_fix_deg": 0.0,
+      "beta_ref": 0.0,
+      "expected_beta_ref": 0.0,
+      "direct_exact_theta_per_m": 5.11941964961262e-17,
+      "direct_exact_beta": -6.386799476340347e-18,
+      "pipeline_theta_per_m": 0.00011453669858850953,
+      "pipeline_beta": -6.432804794947675e-06,
+      "direct_beta_abs_error": 6.386799476340347e-18,
+      "pipeline_beta_abs_error": 6.432804794947675e-06
+    },
+    {
+      "case": "rigid_common_vertical_rotation_20deg",
+      "theta_ref_rad_per_m": -1.594134223583113e-16,
+      "psi_fix_deg": -2.283429074716918e-15,
+      "beta_ref": -3.686287386450715e-17,
+      "expected_beta_ref": 0.0,
+      "direct_exact_theta_per_m": -1.2279933440566192e-17,
+      "direct_exact_beta": -1.8247530901360368e-16,
+      "pipeline_theta_per_m": 0.0004741303336932302,
+      "pipeline_beta": 0.0001346301506488744,
+      "direct_beta_abs_error": 1.4561243514909653e-16,
+      "pipeline_beta_abs_error": 0.00013463015064891126
+    }
+  ],
+  "checks": {
+    "twist_theta_ref_and_direct_theta_same_sign": true,
+    "twist_theta_ref_and_pipeline_theta_same_sign": true,
+    "twist_psi_fix_recovers_input_20deg": true,
+    "shear_beta_ref_equals_predefined_formula": true,
+    "shear_direct_beta_same_sign_and_close": true,
+    "shear_pipeline_beta_same_sign_and_close": true,
+    "rigid_theta_ref_zero": true,
+    "rigid_beta_ref_zero": true,
+    "shear_hand_orientations_unchanged": true,
+    "all_passed": true
+  },
+  "sign_conventions_for_preregistration": {
+    "theta": "theta_ref=psi_fix/d与视觉theta在正负20度纯相对扭转下同号",
+    "beta": "左手+e2使beta_ref和视觉beta为正；左手-e2为负；右手平移符号相反",
+    "rigid": "共同平移和共同绕竖直轴20度时theta_ref=beta_ref=0"
+  },
+  "inputs": {
+    "dual1215_camera_metadata_sha256": "abb60bc891d406fbf136cee718a7fe7471a31181bbdb7ba75c1506a445c08b05",
+    "dual1215_perception_config_sha256": "cb1bc6696dbe0e5059e7277b38563c43e00102dfcfda2ba0cd2e0002c4e8489a"
+  },
+  "code": [
+    {
+      "path": "<LOCAL_ROOT>/synthetic_validation/e2e_validation/test_dual1216_synthetic_sign_20261216.py",
+      "sha256": "0c8ecebc004064b52bdbbf106a069382b1c95df998c186247847a6f66323d3b7"
+    },
+    {
+      "path": "<LOCAL_ROOT>/synthetic_validation/e2e_validation/descriptor.py",
+      "sha256": "2a8092af6d13734b4b66640cb3000b10376c8353957ac31ad37606a11f9d5383"
+    },
+    {
+      "path": "<LOCAL_ROOT>/synthetic_validation/e2e_validation/perception/real_episode.py",
+      "sha256": "6e4ca0d565e7825ad2668ee552d9bd751cba13194a9543201d5790d75fa1299d"
+    },
+    {
+      "path": "<LOCAL_ROOT>/synthetic_validation/e2e_validation/prepare_dual1215_stage1_diagnostics_20261215.py",
+      "sha256": "d28bf0e574d61fc944238bf66c3f2363537a6176a95a1c15bb26c2cf9cb468af"
+    },
+    {
+      "path": "<LOCAL_ROOT>/synthetic_validation/e2e_validation/export_delta_kappa_fk_reference_review_20261214.py",
+      "sha256": "581c756c1f5373e82cbe746ac498faa2c9e9875e99745e6e898930895326f0c1"
+    }
+  ]
+}

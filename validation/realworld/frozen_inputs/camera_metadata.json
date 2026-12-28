@@ -1,0 +1,171 @@
+{
+    "schema_version": "research_recording_v1",
+    "session_start_wall_time_ns": 1797304065852694308,
+    "session_start_monotonic_ns": 328548736148,
+    "record_loop_target_fps": 30.0,
+    "clock_policy": "Each timestamp is labeled with its host and clock. Different device clocks are never subtracted without a calibrated offset.",
+    "camera_config": {
+        "fps": 30,
+        "head_camera_type": "realsense",
+        "head_camera_image_shape": [
+            480,
+            640
+        ],
+        "head_camera_id_numbers": [
+            "REDACTED"
+        ],
+        "head_camera_depth": true
+    },
+    "session_id": "20261215T030745_858318Z_73446298",
+    "record_host": "ubuntu",
+    "metadata_snapshot_wall_time_ns": 1797304383409385385,
+    "metadata_snapshot_monotonic_ns": 646105427449,
+    "camera_reception": {
+        "received_bundle_count": 3290,
+        "client_receive_rate_hz": 10.117857161291095,
+        "first_receive_monotonic_ns": 321022527537,
+        "last_receive_monotonic_ns": 646091358572,
+        "server_bundle_gap_count": 0,
+        "out_of_order_bundle_count": 0,
+        "source_frame_gap_counts": {
+            "color": 6457,
+            "depth": 6457
+        },
+        "camera_metadata": {
+            "camera_type": "realsense",
+            "serial_number": "REDACTED",
+            "configured_image_shape_hw": [
+                480,
+                640
+            ],
+            "configured_fps": 30.0,
+            "color": {
+                "width": 640,
+                "height": 480,
+                "fps": 30.0,
+                "format": "format.bgr8",
+                "stream": "stream.color",
+                "intrinsics": {
+                    "width": 640,
+                    "height": 480,
+                    "ppx": 313.2869873046875,
+                    "ppy": 253.63916015625,
+                    "fx": 604.3832397460938,
+                    "fy": 604.4086303710938,
+                    "distortion_model": "distortion.inverse_brown_conrady",
+                    "distortion_coefficients": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                }
+            },
+            "raw_depth": {
+                "width": 640,
+                "height": 480,
+                "fps": 30.0,
+                "format": "format.z16",
+                "stream": "stream.depth",
+                "intrinsics": {
+                    "width": 640,
+                    "height": 480,
+                    "ppx": 323.33087158203125,
+                    "ppy": 236.20138549804688,
+                    "fx": 387.6042175292969,
+                    "fy": 387.6042175292969,
+                    "distortion_model": "distortion.brown_conrady",
+                    "distortion_coefficients": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                }
+            },
+            "aligned_depth": {
+                "width": 640,
+                "height": 480,
+                "fps": 30.0,
+                "format": "format.z16",
+                "stream": "stream.depth",
+                "intrinsics": {
+                    "width": 640,
+                    "height": 480,
+                    "ppx": 313.2869873046875,
+                    "ppy": 253.63916015625,
+                    "fx": 604.3832397460938,
+                    "fy": 604.4086303710938,
+                    "distortion_model": "distortion.inverse_brown_conrady",
+                    "distortion_coefficients": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                }
+            },
+            "raw_depth_to_color_extrinsics": {
+                "rotation_row_major": [
+                    0.9998961091041565,
+                    -0.013839073479175568,
+                    0.00403465935960412,
+                    0.013818016275763512,
+                    0.9998909831047058,
+                    0.005200960673391819,
+                    -0.004106196109205484,
+                    -0.005144669208675623,
+                    0.9999783635139465
+                ],
+                "translation_m": [
+                    0.014777451753616333,
+                    -7.272499351529405e-05,
+                    0.0003020071017090231
+                ]
+            },
+            "aligned_depth_to_color_extrinsics": {
+                "rotation_row_major": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "translation_m": [
+                    0.0,
+                    0.0,
+                    0.0
+                ]
+            },
+            "alignment": "rs.align(rs.stream.color)",
+            "source_depth_scale_m_per_unit": 0.0010000000474974513,
+            "stored_depth_scale_m_per_unit": 0.001,
+            "stored_depth_dtype": "uint16",
+            "stored_depth_unit": "mm",
+            "invalid_depth_value": 0,
+            "depth_conversion": "uint16(clip(raw_z16 * source_depth_scale_m_per_unit * 1000, 0, 65535))",
+            "depth_quantization": "truncate toward zero after clipping"
+        }
+    },
+    "robot_controller": {
+        "native_state_receive_count": 59383,
+        "native_state_receive_rate_hz": 182.79685420984248,
+        "native_state_receive_elapsed_s": 324.852417492,
+        "source_tick_gap_count": 265472,
+        "source_tick_nonmonotonic_count": 3,
+        "arm_target_update_count": 5765,
+        "dds_publish_count": 64785,
+        "dds_publish_rate_hz": 199.43649019102523,
+        "configured_dds_publish_fps": 250.0
+    },
+    "episode_ids": [
+        0
+    ]
+}

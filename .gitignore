@@ -1,0 +1,64 @@
+# Python and tool caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# Local environments and editors
+.venv/
+venv/
+.env
+.vscode/
+.idea/
+
+# Demonstrations, rosbags, RGB-D, and generated datasets (repository root only)
+/data/
+/datasets/
+/rgbd_out/
+/labels_out/
+/labels_c/
+*.bag
+*.db3
+*.hdf5
+*.h5
+*.mcap
+
+# Model weights and training outputs (repository root only)
+/ckpts/
+/checkpoints/
+*.ckpt
+*.pt
+*.pth
+*.onnx
+*.safetensors
+
+# Local rollouts, generated analyses, media, and logs
+/rollouts/
+/outputs/
+/logs/
+/runs/
+/wandb/
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.bag.active
+rollout_*.npz
+validation/end_to_end/**/episodes/
+validation/end_to_end/**/frames/
+validation/end_to_end/results_new*/
+validation/controlled/new_run*/
+paper_figures/output*/
+
+# External model source and checkpoints
+validation/end_to_end/third_party/sam2/
+validation/end_to_end/third_party/co-tracker/
+validation/end_to_end/checkpoints/
+
+# OS files
+.DS_Store
+Thumbs.db

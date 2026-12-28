@@ -1,0 +1,3 @@
+condition_id,trial_index,seed_hex,status,failure_reason,n_sampled,n_valid,n_occluded,truth
+sweep_n_points_025,42,df1647f52c775722645e077cc9b37ca6,insufficient_valid_points,有效点 10 低于下限,25,10,14,"{'alpha': -0.06809866074468468, 'beta': -0.04622361181860312, 'theta': -0.7718035307574231, 'kappa': 2.3443945596495457}"
+sweep_n_points_025,332,48457a5cb84c60e7e1823068f184db89,insufficient_valid_points,有效点 9 低于下限,25,9,15,"{'alpha': -0.001620189490461138, 'beta': -0.029171959844561158, 'theta': -0.5531126269996518, 'kappa': 0.9339109863365636}"

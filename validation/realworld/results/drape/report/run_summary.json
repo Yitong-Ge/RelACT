@@ -1,0 +1,41 @@
+{
+  "created": "2026-12-14 23:13:47 CST",
+  "output": "<LOCAL_ROOT>/synthetic_validation/real_episode_outputs/dual1214_ep0001_delta_kappa_new_fk_reference_20261214_231346",
+  "status": "frozen_delta_kappa_and_new_fk_reference_analysis_complete",
+  "script_sha256": "581c756c1f5373e82cbe746ac498faa2c9e9875e99745e6e898930895326f0c1",
+  "rotation_diagnostics": {
+    "jump_threshold_deg": 20.0,
+    "old_jump_count": 0,
+    "new_jump_count": 0,
+    "union_jump_pair_count": 0,
+    "old_jump_current_indices": [],
+    "new_jump_current_indices": [],
+    "union_current_indices": [],
+    "principal_branch_flip_signature_indices": [],
+    "old_max_abs_adjacent_change": {
+      "previous_idx": 367,
+      "current_idx": 368,
+      "signed_change_deg": 14.563140848669875
+    },
+    "new_max_abs_adjacent_change": {
+      "previous_idx": 30,
+      "current_idx": 31,
+      "signed_change_deg": -9.96361560719216
+    },
+    "principal_delta_R_angle_range_deg": [
+      0.0,
+      111.80255622341309
+    ],
+    "equivalent_unwrap_nonzero_k_frame_count": 0,
+    "equivalent_branch_change_count": 0,
+    "R_rel_max_adjacent_geodesic": {
+      "previous_idx": 367,
+      "current_idx": 368,
+      "angle_deg": 20.66119432762067
+    },
+    "angle_rgb_pair_count": 2,
+    "angle_rgb_selection": "阈值跳变并集；若为空，则旧扭转差与新ψ各自最大相邻变化各一对（去重）",
+    "equivalent_branch_unwrap": "仅诊断：从idx0主值φ开始，在φ+2πk axis (k=-3..3)中选与前一连续分支欧氏距离最近者；主统计始终使用主值φ",
+    "causal_note": "超过20°不自动等于卷绕；需结合R_rel测地步长、左右掌测地步长、主值分支与RGB对照。"
+  }
+}

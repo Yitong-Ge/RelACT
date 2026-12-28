@@ -1,0 +1,357 @@
+{
+  "schema_version": "real_rgbd_visual_annotations_v1",
+  "session_id": "20261216T071105_372844Z_ff9b075a",
+  "reference_frame_index": 0,
+  "reference_record_idx": 0,
+  "reference_source_time_s": 0.0,
+  "reference_source_identity": "9c7595d3f333433ead8ba29c95add1ce:color:frame:25750",
+  "reference_is_user_confirmed": true,
+  "sam_prompts": {
+    "positive_points": [
+      [
+        320,
+        165
+      ]
+    ],
+    "negative_points": [],
+    "box": null,
+    "origin": "assistant_prompt_for_red_towel_pending_user_review"
+  },
+  "exclusion_rois": [],
+  "grasp_keyframes": [
+    {
+      "frame_index": 0,
+      "record_idx": 0,
+      "source_time_s": 0.0,
+      "source_identity": "9c7595d3f333433ead8ba29c95add1ce:color:frame:25750",
+      "left_xy": [
+        177,
+        242
+      ],
+      "right_xy": [
+        462,
+        184
+      ],
+      "selection_reason": "保留上一轮均布候选；仍待用户确认",
+      "candidate_source": "existing_uniform_candidate_carried_forward",
+      "origin": "user_confirmed",
+      "confirmation_status": "左右均用户确认，无修正",
+      "user_confirmed": true,
+      "left_origin": "user_confirmed",
+      "left_confirmation_status": "用户确认，无修正",
+      "left_user_reviewed": true,
+      "left_user_confirmed": true,
+      "left_confirmation_source": "用户最新消息：dual1216 twist与shear共18帧、36点，全部确认，无修正；逐帧列出twist与shear各9帧的L/R坐标并要求user_confirmed=True。",
+      "right_origin": "user_confirmed",
+      "right_confirmation_status": "用户确认，无修正",
+      "right_user_reviewed": true,
+      "right_user_confirmed": true,
+      "right_confirmation_source": "用户最新消息：dual1216 twist与shear共18帧、36点，全部确认，无修正；逐帧列出twist与shear各9帧的L/R坐标并要求user_confirmed=True。",
+      "user_reviewed": true,
+      "confirmation_source": "用户最新消息：dual1216 twist与shear共18帧、36点，全部确认，无修正；逐帧列出twist与shear各9帧的L/R坐标并要求user_confirmed=True。",
+      "pending_candidate_source": "<LOCAL_ROOT>/synthetic_validation/real_episode_outputs/dual1216_step01_deviations_static_anchor_supplement_20261216_160455/twist/episode_0001/annotations_assistant_candidates.json",
+      "pending_candidate_sha256": "a45f2fb2aaaea06c0ff635cc158158d5dfa1f7005c4b610796b6125b52e81bbe"
+    },
+    {
+      "frame_index": 9,
+      "record_idx": 9,
+      "source_time_s": 0.900637451171875,
+      "source_identity": "9c7595d3f333433ead8ba29c95add1ce:color:frame:25777",
+      "left_xy": [
+        177,
+        241
+      ],
+      "right_xy": [
+        461,
+        182
+      ],
+      "selection_reason": "psi_fix方向反转；按用户确认规则贪心保留",
+      "candidate_source": "new_FK_reversal_candidate",
+      "origin": "user_confirmed",
+      "confirmation_status": "左右均用户确认，无修正",
+      "user_confirmed": true,
+      "left_origin": "user_confirmed",
+      "left_confirmation_status": "用户确认，无修正",
+      "left_user_reviewed": true,
+      "left_user_confirmed": true,
+      "left_confirmation_source": "用户最新消息：dual1216 twist与shear共18帧、36点，全部确认，无修正；逐帧列出twist与shear各9帧的L/R坐标并要求user_confirmed=True。",
+      "right_origin": "user_confirmed",
+      "right_confirmation_status": "用户确认，无修正",
+      "right_user_reviewed": true,
+      "right_user_confirmed": true,
+      "right_confirmation_source": "用户最新消息：dual1216 twist与shear共18帧、36点，全部确认，无修正；逐帧列出twist与shear各9帧的L/R坐标并要求user_confirmed=True。",
+      "user_reviewed": true,
+      "confirmation_source": "用户最新消息：dual1216 twist与shear共18帧、36点，全部确认，无修正；逐帧列出twist与shear各9帧的L/R坐标并要求user_confirmed=True。",
+      "pending_candidate_source": "<LOCAL_ROOT>/synthetic_validation/real_episode_outputs/dual1216_step01_deviations_static_anchor_supplement_20261216_160455/twist/episode_0001/annotations_assistant_candidates.json",
+      "pending_candidate_sha256": "a45f2fb2aaaea06c0ff635cc158158d5dfa1f7005c4b610796b6125b52e81bbe"
+    },
+    {
+      "frame_index": 41,
+      "record_idx": 41,
+      "source_time_s": 4.102994140625,
+      "source_identity": "9c7595d3f333433ead8ba29c95add1ce:color:frame:25873",
+      "left_xy": [
+        207,
+        251
+      ],
+      "right_xy": [
+        477,
+        186
+      ],
+      "selection_reason": "保留上一轮均布候选；仍待用户确认",
+      "candidate_source": "existing_uniform_candidate_carried_forward",
+      "origin": "user_confirmed",
+      "confirmation_status": "左右均用户确认，无修正",
+      "user_confirmed": true,
+      "left_origin": "user_confirmed",
+      "left_confirmation_status": "用户确认，无修正",
+      "left_user_reviewed": true,
+      "left_user_confirmed": true,
+      "left_confirmation_source": "用户最新消息：dual1216 twist与shear共18帧、36点，全部确认，无修正；逐帧列出twist与shear各9帧的L/R坐标并要求user_confirmed=True。",
+      "right_origin": "user_confirmed",
+      "right_confirmation_status": "用户确认，无修正",
+      "right_user_reviewed": true,
+      "right_user_confirmed": true,
+      "right_confirmation_source": "用户最新消息：dual1216 twist与shear共18帧、36点，全部确认，无修正；逐帧列出twist与shear各9帧的L/R坐标并要求user_confirmed=True。",
+      "user_reviewed": true,
+      "confirmation_source": "用户最新消息：dual1216 twist与shear共18帧、36点，全部确认，无修正；逐帧列出twist与shear各9帧的L/R坐标并要求user_confirmed=True。",
+      "pending_candidate_source": "<LOCAL_ROOT>/synthetic_validation/real_episode_outputs/dual1216_step01_deviations_static_anchor_supplement_20261216_160455/twist/episode_0001/annotations_assistant_candidates.json",
+      "pending_candidate_sha256": "a45f2fb2aaaea06c0ff635cc158158d5dfa1f7005c4b610796b6125b52e81bbe"
+    },
+    {
+      "frame_index": 49,
+      "record_idx": 49,
+      "source_time_s": 4.903572021484375,
+      "source_identity": "9c7595d3f333433ead8ba29c95add1ce:color:frame:25897",
+      "left_xy": [
+        207,
+        250
+      ],
+      "right_xy": [
+        478,
+        187
+      ],
+      "selection_reason": "psi_fix方向反转；按用户确认规则贪心保留",
+      "candidate_source": "new_FK_reversal_candidate",
+      "origin": "user_confirmed",
+      "confirmation_status": "左右均用户确认，无修正",
+      "user_confirmed": true,
+      "left_origin": "user_confirmed",
+      "left_confirmation_status": "用户确认，无修正",
+      "left_user_reviewed": true,
+      "left_user_confirmed": true,
+      "left_confirmation_source": "用户最新消息：dual1216 twist与shear共18帧、36点，全部确认，无修正；逐帧列出twist与shear各9帧的L/R坐标并要求user_confirmed=True。",
+      "right_origin": "user_confirmed",
+      "right_confirmation_status": "用户确认，无修正",
+      "right_user_reviewed": true,
+      "right_user_confirmed": true,
+      "right_confirmation_source": "用户最新消息：dual1216 twist与shear共18帧、36点，全部确认，无修正；逐帧列出twist与shear各9帧的L/R坐标并要求user_confirmed=True。",
+      "user_reviewed": true,
+      "confirmation_source": "用户最新消息：dual1216 twist与shear共18帧、36点，全部确认，无修正；逐帧列出twist与shear各9帧的L/R坐标并要求user_confirmed=True。",
+      "pending_candidate_source": "<LOCAL_ROOT>/synthetic_validation/real_episode_outputs/dual1216_step01_deviations_static_anchor_supplement_20261216_160455/twist/episode_0001/annotations_assistant_candidates.json",
+      "pending_candidate_sha256": "a45f2fb2aaaea06c0ff635cc158158d5dfa1f7005c4b610796b6125b52e81bbe"
+    },
+    {
+      "frame_index": 83,
+      "record_idx": 83,
+      "source_time_s": 8.30604736328125,
+      "source_identity": "9c7595d3f333433ead8ba29c95add1ce:color:frame:25999",
+      "left_xy": [
+        184,
+        250
+      ],
+      "right_xy": [
+        465,
+        191
+      ],
+      "selection_reason": "保留上一轮均布候选；仍待用户确认",
+      "candidate_source": "existing_uniform_candidate_carried_forward",
+      "origin": "user_confirmed",
+      "confirmation_status": "左右均用户确认，无修正",
+      "user_confirmed": true,
+      "left_origin": "user_confirmed",
+      "left_confirmation_status": "用户确认，无修正",
+      "left_user_reviewed": true,
+      "left_user_confirmed": true,
+      "left_confirmation_source": "用户最新消息：dual1216 twist与shear共18帧、36点，全部确认，无修正；逐帧列出twist与shear各9帧的L/R坐标并要求user_confirmed=True。",
+      "right_origin": "user_confirmed",
+      "right_confirmation_status": "用户确认，无修正",
+      "right_user_reviewed": true,
+      "right_user_confirmed": true,
+      "right_confirmation_source": "用户最新消息：dual1216 twist与shear共18帧、36点，全部确认，无修正；逐帧列出twist与shear各9帧的L/R坐标并要求user_confirmed=True。",
+      "user_reviewed": true,
+      "confirmation_source": "用户最新消息：dual1216 twist与shear共18帧、36点，全部确认，无修正；逐帧列出twist与shear各9帧的L/R坐标并要求user_confirmed=True。",
+      "pending_candidate_source": "<LOCAL_ROOT>/synthetic_validation/real_episode_outputs/dual1216_step01_deviations_static_anchor_supplement_20261216_160455/twist/episode_0001/annotations_assistant_candidates.json",
+      "pending_candidate_sha256": "a45f2fb2aaaea06c0ff635cc158158d5dfa1f7005c4b610796b6125b52e81bbe"
+    },
+    {
+      "frame_index": 124,
+      "record_idx": 124,
+      "source_time_s": 12.409062744140625,
+      "source_identity": "9c7595d3f333433ead8ba29c95add1ce:color:frame:26122",
+      "left_xy": [
+        177,
+        247
+      ],
+      "right_xy": [
+        438,
+        231
+      ],
+      "selection_reason": "保留上一轮均布候选；仍待用户确认",
+      "candidate_source": "existing_uniform_candidate_carried_forward",
+      "origin": "user_confirmed",
+      "confirmation_status": "左右均用户确认，无修正",
+      "user_confirmed": true,
+      "left_origin": "user_confirmed",
+      "left_confirmation_status": "用户确认，无修正",
+      "left_user_reviewed": true,
+      "left_user_confirmed": true,
+      "left_confirmation_source": "用户最新消息：dual1216 twist与shear共18帧、36点，全部确认，无修正；逐帧列出twist与shear各9帧的L/R坐标并要求user_confirmed=True。",
+      "right_origin": "user_confirmed",
+      "right_confirmation_status": "用户确认，无修正",
+      "right_user_reviewed": true,
+      "right_user_confirmed": true,
+      "right_confirmation_source": "用户最新消息：dual1216 twist与shear共18帧、36点，全部确认，无修正；逐帧列出twist与shear各9帧的L/R坐标并要求user_confirmed=True。",
+      "user_reviewed": true,
+      "confirmation_source": "用户最新消息：dual1216 twist与shear共18帧、36点，全部确认，无修正；逐帧列出twist与shear各9帧的L/R坐标并要求user_confirmed=True。",
+      "pending_candidate_source": "<LOCAL_ROOT>/synthetic_validation/real_episode_outputs/dual1216_step01_deviations_static_anchor_supplement_20261216_160455/twist/episode_0001/annotations_assistant_candidates.json",
+      "pending_candidate_sha256": "a45f2fb2aaaea06c0ff635cc158158d5dfa1f7005c4b610796b6125b52e81bbe"
+    },
+    {
+      "frame_index": 133,
+      "record_idx": 133,
+      "source_time_s": 13.309752197265626,
+      "source_identity": "9c7595d3f333433ead8ba29c95add1ce:color:frame:26149",
+      "left_xy": [
+        177,
+        247
+      ],
+      "right_xy": [
+        438,
+        231
+      ],
+      "selection_reason": "psi_fix方向反转；按用户确认规则贪心保留",
+      "candidate_source": "new_FK_reversal_candidate",
+      "origin": "user_confirmed",
+      "confirmation_status": "左右均用户确认，无修正",
+      "user_confirmed": true,
+      "left_origin": "user_confirmed",
+      "left_confirmation_status": "用户确认，无修正",
+      "left_user_reviewed": true,
+      "left_user_confirmed": true,
+      "left_confirmation_source": "用户最新消息：dual1216 twist与shear共18帧、36点，全部确认，无修正；逐帧列出twist与shear各9帧的L/R坐标并要求user_confirmed=True。",
+      "right_origin": "user_confirmed",
+      "right_confirmation_status": "用户确认，无修正",
+      "right_user_reviewed": true,
+      "right_user_confirmed": true,
+      "right_confirmation_source": "用户最新消息：dual1216 twist与shear共18帧、36点，全部确认，无修正；逐帧列出twist与shear各9帧的L/R坐标并要求user_confirmed=True。",
+      "user_reviewed": true,
+      "confirmation_source": "用户最新消息：dual1216 twist与shear共18帧、36点，全部确认，无修正；逐帧列出twist与shear各9帧的L/R坐标并要求user_confirmed=True。",
+      "pending_candidate_source": "<LOCAL_ROOT>/synthetic_validation/real_episode_outputs/dual1216_step01_deviations_static_anchor_supplement_20261216_160455/twist/episode_0001/annotations_assistant_candidates.json",
+      "pending_candidate_sha256": "a45f2fb2aaaea06c0ff635cc158158d5dfa1f7005c4b610796b6125b52e81bbe"
+    },
+    {
+      "frame_index": 147,
+      "record_idx": 147,
+      "source_time_s": 14.71078955078125,
+      "source_identity": "9c7595d3f333433ead8ba29c95add1ce:color:frame:26191",
+      "left_xy": [
+        177,
+        247
+      ],
+      "right_xy": [
+        438,
+        231
+      ],
+      "selection_reason": "psi_fix方向反转；按用户确认规则贪心保留",
+      "candidate_source": "new_FK_reversal_candidate",
+      "origin": "user_confirmed",
+      "confirmation_status": "左右均用户确认，无修正",
+      "user_confirmed": true,
+      "left_origin": "user_confirmed",
+      "left_confirmation_status": "用户确认，无修正",
+      "left_user_reviewed": true,
+      "left_user_confirmed": true,
+      "left_confirmation_source": "用户最新消息：dual1216 twist与shear共18帧、36点，全部确认，无修正；逐帧列出twist与shear各9帧的L/R坐标并要求user_confirmed=True。",
+      "right_origin": "user_confirmed",
+      "right_confirmation_status": "用户确认，无修正",
+      "right_user_reviewed": true,
+      "right_user_confirmed": true,
+      "right_confirmation_source": "用户最新消息：dual1216 twist与shear共18帧、36点，全部确认，无修正；逐帧列出twist与shear各9帧的L/R坐标并要求user_confirmed=True。",
+      "user_reviewed": true,
+      "confirmation_source": "用户最新消息：dual1216 twist与shear共18帧、36点，全部确认，无修正；逐帧列出twist与shear各9帧的L/R坐标并要求user_confirmed=True。",
+      "pending_candidate_source": "<LOCAL_ROOT>/synthetic_validation/real_episode_outputs/dual1216_step01_deviations_static_anchor_supplement_20261216_160455/twist/episode_0001/annotations_assistant_candidates.json",
+      "pending_candidate_sha256": "a45f2fb2aaaea06c0ff635cc158158d5dfa1f7005c4b610796b6125b52e81bbe"
+    },
+    {
+      "frame_index": 165,
+      "record_idx": 165,
+      "source_time_s": 16.512114013671876,
+      "source_identity": "9c7595d3f333433ead8ba29c95add1ce:color:frame:26245",
+      "left_xy": [
+        181,
+        247
+      ],
+      "right_xy": [
+        451,
+        198
+      ],
+      "selection_reason": "保留上一轮均布候选；仍待用户确认",
+      "candidate_source": "existing_uniform_candidate_carried_forward",
+      "origin": "user_confirmed",
+      "confirmation_status": "左右均用户确认，无修正",
+      "user_confirmed": true,
+      "left_origin": "user_confirmed",
+      "left_confirmation_status": "用户确认，无修正",
+      "left_user_reviewed": true,
+      "left_user_confirmed": true,
+      "left_confirmation_source": "用户最新消息：dual1216 twist与shear共18帧、36点，全部确认，无修正；逐帧列出twist与shear各9帧的L/R坐标并要求user_confirmed=True。",
+      "right_origin": "user_confirmed",
+      "right_confirmation_status": "用户确认，无修正",
+      "right_user_reviewed": true,
+      "right_user_confirmed": true,
+      "right_confirmation_source": "用户最新消息：dual1216 twist与shear共18帧、36点，全部确认，无修正；逐帧列出twist与shear各9帧的L/R坐标并要求user_confirmed=True。",
+      "user_reviewed": true,
+      "confirmation_source": "用户最新消息：dual1216 twist与shear共18帧、36点，全部确认，无修正；逐帧列出twist与shear各9帧的L/R坐标并要求user_confirmed=True。",
+      "pending_candidate_source": "<LOCAL_ROOT>/synthetic_validation/real_episode_outputs/dual1216_step01_deviations_static_anchor_supplement_20261216_160455/twist/episode_0001/annotations_assistant_candidates.json",
+      "pending_candidate_sha256": "a45f2fb2aaaea06c0ff635cc158158d5dfa1f7005c4b610796b6125b52e81bbe"
+    }
+  ],
+  "coordinate_convention": "original_640x480_image_xy_pixels",
+  "left_right_convention": "L/R按原始640x480画面左右；布侧视觉估计，不是机器人FK",
+  "gravity_up_camera": [
+    -0.009654,
+    -0.560322,
+    -0.828219
+  ],
+  "gravity_source": "沿用dual1215 stage3冻结流程中的用户此前提供相机系重力向上向量；不是dual1216独立实测",
+  "sam_prompt_source": "沿用dual1215 stage3同一感知流程的SAM正提示点[320,165]与空排除ROI",
+  "status": "9_frames_18_anchor_points_all_user_confirmed_no_correction",
+  "all_anchor_points_user_reviewed": true,
+  "all_anchor_points_user_confirmed": true,
+  "user_confirmed_point_count": 18,
+  "user_corrected_point_count": 0,
+  "assistant_pending_point_count": 0,
+  "approved_for_stage3": true,
+  "review_provenance": {
+    "pending_candidates_preserved": "<LOCAL_ROOT>/synthetic_validation/real_episode_outputs/dual1216_step01_deviations_static_anchor_supplement_20261216_160455/twist/episode_0001/annotations_assistant_candidates.json",
+    "pending_candidates_sha256": "a45f2fb2aaaea06c0ff635cc158158d5dfa1f7005c4b610796b6125b52e81bbe",
+    "confirmation_source": "用户最新消息：dual1216 twist与shear共18帧、36点，全部确认，无修正；逐帧列出twist与shear各9帧的L/R坐标并要求user_confirmed=True。",
+    "user_confirmed_frames": [
+      0,
+      9,
+      41,
+      49,
+      83,
+      124,
+      133,
+      147,
+      165
+    ],
+    "user_confirmed_point_count": 18,
+    "user_corrected_point_count": 0
+  },
+  "source_metadata_policy": "source_time_s与source_identity逐帧保留自只读原始data.json导出的候选文件",
+  "position_provenance": "36点均为用户确认且无修正；插值仅发生在真实源时间上的相邻关键帧像素坐标之间，原始深度不插值",
+  "depth_policy": "0/65535及0.1–5.0m范围外无效，不补值"
+}

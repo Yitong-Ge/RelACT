@@ -1,0 +1,3761 @@
+{
+  "experiment_id": "controlled_towel_analytic_025x013_v1",
+  "status": "completed_with_failures",
+  "selectivity_file": "selectivity.json",
+  "n_conditions": 49,
+  "n_trials": 19600,
+  "n_successful": 19598,
+  "n_failed": 2,
+  "failure_counts": {
+    "insufficient_valid_points": 2
+  },
+  "conditions": [
+    {
+      "condition_id": "default",
+      "family": "default",
+      "n_trials_requested": 400,
+      "n_successful": 400,
+      "n_failed": 0,
+      "failure_counts": {},
+      "metric_status": "complete",
+      "metric_population": "status==ok；失败未删除且未重试",
+      "truth_mode": "random",
+      "noise_mode": "default",
+      "seed_stream": "main",
+      "valid_points_successful": {
+        "min": 90,
+        "median": 110.0,
+        "max": 133
+      },
+      "components": {
+        "alpha": {
+          "mean": 0.0033055719040483243,
+          "rmse": 0.004047840165659563,
+          "nrmse": 0.08763831034800479,
+          "nrmse_denominator": 0.046188021535170064,
+          "bias": 0.0017175593371564013,
+          "pearson_r": 0.9967608194008027
+        },
+        "beta": {
+          "mean": 0.0008884373090851322,
+          "rmse": 0.004024737643929239,
+          "nrmse": 0.13942100172841,
+          "nrmse_denominator": 0.02886751345948129,
+          "bias": 0.0007542879731393315,
+          "pearson_r": 0.9911634355405436
+        },
+        "theta": {
+          "mean": 0.029358104451981427,
+          "rmse": 0.1670828059584933,
+          "nrmse": 0.09646530299709412,
+          "nrmse_denominator": 1.7320508075688774,
+          "bias": -0.013440042890608747,
+          "pearson_r": 0.9954414790656003
+        },
+        "kappa": {
+          "mean": -0.21303901986662754,
+          "rmse": 0.19844715317221767,
+          "nrmse": 0.042965068988960534,
+          "nrmse_denominator": 4.618802153517007,
+          "bias": 0.01897800635385066,
+          "pearson_r": 0.9990680347350186
+        }
+      },
+      "nrmse_definition": "RMSE/(half_range/sqrt(3))，仅 random truth；理论均匀分布分母，不使用样本经验标准差",
+      "e_tot": {
+        "mean": 0.010521964419276155,
+        "rmse": 0.0012705371300906106,
+        "nrmse": null,
+        "nrmse_denominator": null,
+        "bias": 0.0011515836835821012,
+        "pearson_r": 0.9929831320830792,
+        "rmse_mm": 1.2705371300906105,
+        "bias_mm": 1.1515836835821012
+      }
+    },
+    {
+      "condition_id": "noise_free",
+      "family": "noise_free",
+      "n_trials_requested": 400,
+      "n_successful": 400,
+      "n_failed": 0,
+      "failure_counts": {},
+      "metric_status": "complete",
+      "metric_population": "status==ok；失败未删除且未重试",
+      "truth_mode": "random",
+      "noise_mode": "noise_free",
+      "seed_stream": "main",
+      "valid_points_successful": {
+        "min": 135,
+        "median": 150.0,
+        "max": 150
+      },
+      "components": {
+        "alpha": {
+          "mean": 0.0033494658895406957,
+          "rmse": 0.0022361045381809734,
+          "nrmse": 0.048413083389559824,
+          "nrmse_denominator": 0.046188021535170064,
+          "bias": 0.0017614533226487732,
+          "pearson_r": 0.999537934792839
+        },
+        "beta": {
+          "mean": 0.00022181084780964326,
+          "rmse": 0.0015729903564835766,
+          "nrmse": 0.0544899843449087,
+          "nrmse_denominator": 0.02886751345948129,
+          "bias": 8.766151186384234e-05,
+          "pearson_r": 0.9986068742886298
+        },
+        "theta": {
+          "mean": 0.03622648163840839,
+          "rmse": 0.09348804909549423,
+          "nrmse": 0.053975350311296535,
+          "nrmse_denominator": 1.7320508075688774,
+          "bias": -0.0065716657041817814,
+          "pearson_r": 0.9985620229844091
+        },
+        "kappa": {
+          "mean": -0.22526050243226411,
+          "rmse": 0.0909588439223176,
+          "nrmse": 0.019693167383897703,
+          "nrmse_denominator": 4.618802153517007,
+          "bias": 0.006756523788214192,
+          "pearson_r": 0.999836407130122
+        }
+      },
+      "nrmse_definition": "RMSE/(half_range/sqrt(3))，仅 random truth；理论均匀分布分母，不使用样本经验标准差",
+      "e_tot": {
+        "mean": 0.009344795929764737,
+        "rmse": 1.0631026629909945e-17,
+        "nrmse": null,
+        "nrmse_denominator": null,
+        "bias": -3.069918451392706e-18,
+        "pearson_r": 0.9999999999999999,
+        "rmse_mm": 1.0631026629909945e-14,
+        "bias_mm": -3.069918451392706e-15
+      }
+    },
+    {
+      "condition_id": "selectivity_noise_free_alpha_pos",
+      "family": "selectivity",
+      "n_trials_requested": 400,
+      "n_successful": 400,
+      "n_failed": 0,
+      "failure_counts": {},
+      "metric_status": "complete",
+      "metric_population": "status==ok；失败未删除且未重试",
+      "truth_mode": "single",
+      "noise_mode": "noise_free",
+      "seed_stream": "selectivity_alpha",
+      "valid_points_successful": {
+        "min": 141,
+        "median": 150.0,
+        "max": 150
+      },
+      "components": {
+        "alpha": {
+          "mean": 0.07999170176363873,
+          "rmse": 1.3351288621575773e-05,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": -8.298236361262979e-06,
+          "pearson_r": 4.5112622981712503e-13
+        },
+        "beta": {
+          "mean": 1.3852001295173713e-05,
+          "rmse": 0.00015694076151775264,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": 1.3852001295173713e-05,
+          "pearson_r": null
+        },
+        "theta": {
+          "mean": 7.614545633208185e-11,
+          "rmse": 3.791989122242098e-09,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": 7.614545633208185e-11,
+          "pearson_r": null
+        },
+        "kappa": {
+          "mean": 3.429197220274604e-07,
+          "rmse": 8.26152570936041e-07,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": 3.429197220274604e-07,
+          "pearson_r": null
+        }
+      },
+      "nrmse_definition": "nRMSE 不适用于 single/zero truth",
+      "e_tot": {
+        "mean": 0.004685097069680108,
+        "rmse": 2.311962434002741e-17,
+        "nrmse": null,
+        "nrmse_denominator": null,
+        "bias": -7.849623728795052e-19,
+        "pearson_r": 1.0,
+        "rmse_mm": 2.311962434002741e-14,
+        "bias_mm": -7.849623728795052e-16
+      },
+      "selectivity": {
+        "excited_component": "alpha",
+        "signed_excitation": 0.08,
+        "responses": {
+          "alpha": {
+            "mean_raw": 0.07999170176363873,
+            "std_raw_ddof1": 1.047236157902487e-05,
+            "normalizer_response_half_range": 0.08,
+            "normalized_response": 0.9998962720454841
+          },
+          "beta": {
+            "mean_raw": 1.3852001295173713e-05,
+            "std_raw_ddof1": 0.0001565240368799425,
+            "normalizer_response_half_range": 0.05,
+            "normalized_response": 0.00027704002590347423
+          },
+          "theta": {
+            "mean_raw": 7.614545633208185e-11,
+            "std_raw_ddof1": 3.795972456421035e-09,
+            "normalizer_response_half_range": 3.0,
+            "normalized_response": 2.5381818777360616e-11
+          },
+          "kappa": {
+            "mean_raw": 3.429197220274604e-07,
+            "std_raw_ddof1": 7.525622962474087e-07,
+            "normalizer_response_half_range": 8.0,
+            "normalized_response": 4.286496525343255e-08
+          }
+        },
+        "definition": "C[s,i,j]=mean(est_i)/range_i；s=±1 分开保存，不符号对齐、不取绝对值、不对称化"
+      }
+    },
+    {
+      "condition_id": "selectivity_noise_free_alpha_neg",
+      "family": "selectivity",
+      "n_trials_requested": 400,
+      "n_successful": 400,
+      "n_failed": 0,
+      "failure_counts": {},
+      "metric_status": "complete",
+      "metric_population": "status==ok；失败未删除且未重试",
+      "truth_mode": "single",
+      "noise_mode": "noise_free",
+      "seed_stream": "selectivity_alpha",
+      "valid_points_successful": {
+        "min": 142,
+        "median": 150.0,
+        "max": 150
+      },
+      "components": {
+        "alpha": {
+          "mean": -0.08000245743891195,
+          "rmse": 1.0699549812340521e-05,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": -2.457438911930912e-06,
+          "pearson_r": -1.4326207227927839e-12
+        },
+        "beta": {
+          "mean": 1.0263251015863734e-05,
+          "rmse": 0.00012133710190799286,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": 1.0263251015863734e-05,
+          "pearson_r": null
+        },
+        "theta": {
+          "mean": -1.1361101077494039e-10,
+          "rmse": 5.539575682583904e-09,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": -1.1361101077494039e-10,
+          "pearson_r": null
+        },
+        "kappa": {
+          "mean": 4.5449400962211587e-07,
+          "rmse": 1.101863978527504e-06,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": 4.5449400962211587e-07,
+          "pearson_r": null
+        }
+      },
+      "nrmse_definition": "nRMSE 不适用于 single/zero truth",
+      "e_tot": {
+        "mean": 0.004685833042006751,
+        "rmse": 2.2719787008375913e-17,
+        "nrmse": null,
+        "nrmse_denominator": null,
+        "bias": 1.481020167615199e-18,
+        "pearson_r": 0.9999999999999999,
+        "rmse_mm": 2.271978700837591e-14,
+        "bias_mm": 1.481020167615199e-15
+      },
+      "selectivity": {
+        "excited_component": "alpha",
+        "signed_excitation": -0.08,
+        "responses": {
+          "alpha": {
+            "mean_raw": -0.08000245743891195,
+            "std_raw_ddof1": 1.042655950150768e-05,
+            "normalizer_response_half_range": 0.08,
+            "normalized_response": -1.0000307179863994
+          },
+          "beta": {
+            "mean_raw": 1.0263251015863734e-05,
+            "std_raw_ddof1": 0.00012105367801276035,
+            "normalizer_response_half_range": 0.05,
+            "normalized_response": 0.00020526502031727468
+          },
+          "theta": {
+            "mean_raw": -1.1361101077494039e-10,
+            "std_raw_ddof1": 5.545346558370967e-09,
+            "normalizer_response_half_range": 3.0,
+            "normalized_response": -3.787033692498013e-11
+          },
+          "kappa": {
+            "mean_raw": 4.5449400962211587e-07,
+            "std_raw_ddof1": 1.0050196932666075e-06,
+            "normalizer_response_half_range": 8.0,
+            "normalized_response": 5.6811751202764483e-08
+          }
+        },
+        "definition": "C[s,i,j]=mean(est_i)/range_i；s=±1 分开保存，不符号对齐、不取绝对值、不对称化"
+      }
+    },
+    {
+      "condition_id": "selectivity_noise_free_beta_pos",
+      "family": "selectivity",
+      "n_trials_requested": 400,
+      "n_successful": 400,
+      "n_failed": 0,
+      "failure_counts": {},
+      "metric_status": "complete",
+      "metric_population": "status==ok；失败未删除且未重试",
+      "truth_mode": "single",
+      "noise_mode": "noise_free",
+      "seed_stream": "selectivity_beta",
+      "valid_points_successful": {
+        "min": 141,
+        "median": 150.0,
+        "max": 150
+      },
+      "components": {
+        "alpha": {
+          "mean": 0.004011156692309409,
+          "rmse": 0.004013373330748656,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": 0.004011156692309409,
+          "pearson_r": null
+        },
+        "beta": {
+          "mean": 0.04996015875972297,
+          "rmse": 0.00018452152026250183,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": -3.984124027703493e-05,
+          "pearson_r": null
+        },
+        "theta": {
+          "mean": -3.7208841871155024e-06,
+          "rmse": 7.0636326085597085e-06,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": -3.7208841871155024e-06,
+          "pearson_r": null
+        },
+        "kappa": {
+          "mean": 0.00010923107659983399,
+          "rmse": 0.0002051838617128532,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": 0.00010923107659983399,
+          "pearson_r": null
+        }
+      },
+      "nrmse_definition": "nRMSE 不适用于 single/zero truth",
+      "e_tot": {
+        "mean": 0.0033857048494336504,
+        "rmse": 1.0203627043854079e-17,
+        "nrmse": null,
+        "nrmse_denominator": null,
+        "bias": -3.9898639947466565e-19,
+        "pearson_r": 0.9999999999999999,
+        "rmse_mm": 1.020362704385408e-14,
+        "bias_mm": -3.9898639947466563e-16
+      },
+      "selectivity": {
+        "excited_component": "beta",
+        "signed_excitation": 0.05,
+        "responses": {
+          "alpha": {
+            "mean_raw": 0.004011156692309409,
+            "std_raw_ddof1": 0.00013353674348526689,
+            "normalizer_response_half_range": 0.08,
+            "normalized_response": 0.05013945865386761
+          },
+          "beta": {
+            "mean_raw": 0.04996015875972297,
+            "std_raw_ddof1": 0.00018039463010188645,
+            "normalizer_response_half_range": 0.05,
+            "normalized_response": 0.9992031751944593
+          },
+          "theta": {
+            "mean_raw": -3.7208841871155024e-06,
+            "std_raw_ddof1": 6.0116784002266135e-06,
+            "normalizer_response_half_range": 3.0,
+            "normalized_response": -1.2402947290385009e-06
+          },
+          "kappa": {
+            "mean_raw": 0.00010923107659983399,
+            "std_raw_ddof1": 0.0001739097481842932,
+            "normalizer_response_half_range": 8.0,
+            "normalized_response": 1.3653884574979249e-05
+          }
+        },
+        "definition": "C[s,i,j]=mean(est_i)/range_i；s=±1 分开保存，不符号对齐、不取绝对值、不对称化"
+      }
+    },
+    {
+      "condition_id": "selectivity_noise_free_beta_neg",
+      "family": "selectivity",
+      "n_trials_requested": 400,
+      "n_successful": 400,
+      "n_failed": 0,
+      "failure_counts": {},
+      "metric_status": "complete",
+      "metric_population": "status==ok；失败未删除且未重试",
+      "truth_mode": "single",
+      "noise_mode": "noise_free",
+      "seed_stream": "selectivity_beta",
+      "valid_points_successful": {
+        "min": 139,
+        "median": 150.0,
+        "max": 150
+      },
+      "components": {
+        "alpha": {
+          "mean": 0.004018373409771605,
+          "rmse": 0.004020366708941965,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": 0.004018373409771605,
+          "pearson_r": null
+        },
+        "beta": {
+          "mean": -0.04995909693372999,
+          "rmse": 0.00018196180843538923,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": 4.090306627000587e-05,
+          "pearson_r": null
+        },
+        "theta": {
+          "mean": 3.6963549905051517e-06,
+          "rmse": 6.885370968394897e-06,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": 3.6963549905051517e-06,
+          "pearson_r": null
+        },
+        "kappa": {
+          "mean": 0.00010861683454787042,
+          "rmse": 0.00020034533851493136,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": 0.00010861683454787042,
+          "pearson_r": null
+        }
+      },
+      "nrmse_definition": "nRMSE 不适用于 single/zero truth",
+      "e_tot": {
+        "mean": 0.0033859925335275975,
+        "rmse": 1.0220754960807692e-17,
+        "nrmse": null,
+        "nrmse_denominator": null,
+        "bias": -6.028164079019404e-19,
+        "pearson_r": 1.0,
+        "rmse_mm": 1.0220754960807692e-14,
+        "bias_mm": -6.028164079019405e-16
+      },
+      "selectivity": {
+        "excited_component": "beta",
+        "signed_excitation": -0.05,
+        "responses": {
+          "alpha": {
+            "mean_raw": 0.004018373409771605,
+            "std_raw_ddof1": 0.00012674294237937237,
+            "normalizer_response_half_range": 0.08,
+            "normalized_response": 0.05022966762214506
+          },
+          "beta": {
+            "mean_raw": -0.04995909693372999,
+            "std_raw_ddof1": 0.00017752697955511918,
+            "normalizer_response_half_range": 0.05,
+            "normalized_response": -0.9991819386745998
+          },
+          "theta": {
+            "mean_raw": 3.6963549905051517e-06,
+            "std_raw_ddof1": 5.816344885419734e-06,
+            "normalizer_response_half_range": 3.0,
+            "normalized_response": 1.2321183301683838e-06
+          },
+          "kappa": {
+            "mean_raw": 0.00010861683454787042,
+            "std_raw_ddof1": 0.0001685576076158413,
+            "normalizer_response_half_range": 8.0,
+            "normalized_response": 1.3577104318483802e-05
+          }
+        },
+        "definition": "C[s,i,j]=mean(est_i)/range_i；s=±1 分开保存，不符号对齐、不取绝对值、不对称化"
+      }
+    },
+    {
+      "condition_id": "selectivity_noise_free_theta_pos",
+      "family": "selectivity",
+      "n_trials_requested": 400,
+      "n_successful": 400,
+      "n_failed": 0,
+      "failure_counts": {},
+      "metric_status": "complete",
+      "metric_population": "status==ok；失败未删除且未重试",
+      "truth_mode": "single",
+      "noise_mode": "noise_free",
+      "seed_stream": "selectivity_theta",
+      "valid_points_successful": {
+        "min": 137,
+        "median": 150.0,
+        "max": 150
+      },
+      "components": {
+        "alpha": {
+          "mean": 0.00014834789836438072,
+          "rmse": 0.0002702387635551253,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": 0.00014834789836438072,
+          "pearson_r": null
+        },
+        "beta": {
+          "mean": -7.467174239921891e-05,
+          "rmse": 0.00023400479193777022,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": -7.467174239921891e-05,
+          "pearson_r": null
+        },
+        "theta": {
+          "mean": 3.001008061445747,
+          "rmse": 0.010991804991012226,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": 0.0010080614457463766,
+          "pearson_r": null
+        },
+        "kappa": {
+          "mean": -0.0005972831160567071,
+          "rmse": 0.01631679133209946,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": -0.0005972831160567071,
+          "pearson_r": null
+        }
+      },
+      "nrmse_definition": "nRMSE 不适用于 single/zero truth",
+      "e_tot": {
+        "mean": 0.008258568535854832,
+        "rmse": 7.21019715137708e-18,
+        "nrmse": null,
+        "nrmse_denominator": null,
+        "bias": -2.443791696782327e-18,
+        "pearson_r": 1.0,
+        "rmse_mm": 7.21019715137708e-15,
+        "bias_mm": -2.443791696782327e-15
+      },
+      "selectivity": {
+        "excited_component": "theta",
+        "signed_excitation": 3.0,
+        "responses": {
+          "alpha": {
+            "mean_raw": 0.00014834789836438072,
+            "std_raw_ddof1": 0.00022616313755926477,
+            "normalizer_response_half_range": 0.08,
+            "normalized_response": 0.001854348729554759
+          },
+          "beta": {
+            "mean_raw": -7.467174239921891e-05,
+            "std_raw_ddof1": 0.00022204872805531062,
+            "normalizer_response_half_range": 0.05,
+            "normalized_response": -0.0014934348479843781
+          },
+          "theta": {
+            "mean_raw": 3.001008061445747,
+            "std_raw_ddof1": 0.01095919014817247,
+            "normalizer_response_half_range": 3.0,
+            "normalized_response": 1.0003360204819156
+          },
+          "kappa": {
+            "mean_raw": -0.0005972831160567071,
+            "std_raw_ddof1": 0.016326276382133624,
+            "normalizer_response_half_range": 8.0,
+            "normalized_response": -7.466038950708839e-05
+          }
+        },
+        "definition": "C[s,i,j]=mean(est_i)/range_i；s=±1 分开保存，不符号对齐、不取绝对值、不对称化"
+      }
+    },
+    {
+      "condition_id": "selectivity_noise_free_theta_neg",
+      "family": "selectivity",
+      "n_trials_requested": 400,
+      "n_successful": 400,
+      "n_failed": 0,
+      "failure_counts": {},
+      "metric_status": "complete",
+      "metric_population": "status==ok；失败未删除且未重试",
+      "truth_mode": "single",
+      "noise_mode": "noise_free",
+      "seed_stream": "selectivity_theta",
+      "valid_points_successful": {
+        "min": 141,
+        "median": 150.0,
+        "max": 150
+      },
+      "components": {
+        "alpha": {
+          "mean": 0.00016548335486988086,
+          "rmse": 0.00030047405511367714,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": 0.00016548335486988086,
+          "pearson_r": null
+        },
+        "beta": {
+          "mean": 0.00010240086265766098,
+          "rmse": 0.00026540242067025425,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": 0.00010240086265766098,
+          "pearson_r": null
+        },
+        "theta": {
+          "mean": -3.0011600921585764,
+          "rmse": 0.010267940690524169,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": -0.0011600921585760294,
+          "pearson_r": null
+        },
+        "kappa": {
+          "mean": -0.0013009096484164595,
+          "rmse": 0.017418992694576203,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": -0.0013009096484164595,
+          "pearson_r": null
+        }
+      },
+      "nrmse_definition": "nRMSE 不适用于 single/zero truth",
+      "e_tot": {
+        "mean": 0.008258562936316239,
+        "rmse": 7.520331389424399e-18,
+        "nrmse": null,
+        "nrmse_denominator": null,
+        "bias": -2.0903417885520527e-18,
+        "pearson_r": 1.0,
+        "rmse_mm": 7.520331389424399e-15,
+        "bias_mm": -2.0903417885520525e-15
+      },
+      "selectivity": {
+        "excited_component": "theta",
+        "signed_excitation": -3.0,
+        "responses": {
+          "alpha": {
+            "mean_raw": 0.00016548335486988086,
+            "std_raw_ddof1": 0.00025111264595767743,
+            "normalizer_response_half_range": 0.08,
+            "normalized_response": 0.0020685419358735108
+          },
+          "beta": {
+            "mean_raw": 0.00010240086265766098,
+            "std_raw_ddof1": 0.0002451586529932016,
+            "normalizer_response_half_range": 0.05,
+            "normalized_response": 0.0020480172531532194
+          },
+          "theta": {
+            "mean_raw": -3.0011600921585764,
+            "std_raw_ddof1": 0.010214972165826194,
+            "normalizer_response_half_range": 3.0,
+            "normalized_response": -1.0003866973861921
+          },
+          "kappa": {
+            "mean_raw": -0.0013009096484164595,
+            "std_raw_ddof1": 0.017392100317788425,
+            "normalizer_response_half_range": 8.0,
+            "normalized_response": -0.00016261370605205743
+          }
+        },
+        "definition": "C[s,i,j]=mean(est_i)/range_i；s=±1 分开保存，不符号对齐、不取绝对值、不对称化"
+      }
+    },
+    {
+      "condition_id": "selectivity_noise_free_kappa_pos",
+      "family": "selectivity",
+      "n_trials_requested": 400,
+      "n_successful": 400,
+      "n_failed": 0,
+      "failure_counts": {},
+      "metric_status": "complete",
+      "metric_population": "status==ok；失败未删除且未重试",
+      "truth_mode": "single",
+      "noise_mode": "noise_free",
+      "seed_stream": "selectivity_kappa",
+      "valid_points_successful": {
+        "min": 145,
+        "median": 150.0,
+        "max": 150
+      },
+      "components": {
+        "alpha": {
+          "mean": 0.0003104718732308903,
+          "rmse": 0.0005221570163179014,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": 0.0003104718732308903,
+          "pearson_r": null
+        },
+        "beta": {
+          "mean": -1.766461647634694e-06,
+          "rmse": 0.00037438460058934276,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": -1.766461647634694e-06,
+          "pearson_r": null
+        },
+        "theta": {
+          "mean": -1.8449072495244832e-05,
+          "rmse": 0.0040695801811879324,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": -1.8449072495244832e-05,
+          "pearson_r": null
+        },
+        "kappa": {
+          "mean": 7.936923641987598,
+          "rmse": 0.10000097869527712,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": -0.06307635801240183,
+          "pearson_r": null
+        }
+      },
+      "nrmse_definition": "nRMSE 不适用于 single/zero truth",
+      "e_tot": {
+        "mean": 0.014312877382768131,
+        "rmse": 9.707091591301412e-18,
+        "nrmse": null,
+        "nrmse_denominator": null,
+        "bias": -5.043708506402567e-18,
+        "pearson_r": 1.0,
+        "rmse_mm": 9.707091591301411e-15,
+        "bias_mm": -5.043708506402567e-15
+      },
+      "selectivity": {
+        "excited_component": "kappa",
+        "signed_excitation": 8.0,
+        "responses": {
+          "alpha": {
+            "mean_raw": 0.0003104718732308903,
+            "std_raw_ddof1": 0.00042035331316910745,
+            "normalizer_response_half_range": 0.08,
+            "normalized_response": 0.003880898415386129
+          },
+          "beta": {
+            "mean_raw": -1.766461647634694e-06,
+            "std_raw_ddof1": 0.0003748492880392706,
+            "normalizer_response_half_range": 0.05,
+            "normalized_response": -3.532923295269388e-05
+          },
+          "theta": {
+            "mean_raw": -1.8449072495244832e-05,
+            "std_raw_ddof1": 0.004074634843222848,
+            "normalizer_response_half_range": 3.0,
+            "normalized_response": -6.1496908317482774e-06
+          },
+          "kappa": {
+            "mean_raw": 7.936923641987598,
+            "std_raw_ddof1": 0.07769594874272508,
+            "normalizer_response_half_range": 8.0,
+            "normalized_response": 0.9921154552484498
+          }
+        },
+        "definition": "C[s,i,j]=mean(est_i)/range_i；s=±1 分开保存，不符号对齐、不取绝对值、不对称化"
+      }
+    },
+    {
+      "condition_id": "selectivity_noise_free_kappa_neg",
+      "family": "selectivity",
+      "n_trials_requested": 400,
+      "n_successful": 400,
+      "n_failed": 0,
+      "failure_counts": {},
+      "metric_status": "complete",
+      "metric_population": "status==ok；失败未删除且未重试",
+      "truth_mode": "single",
+      "noise_mode": "noise_free",
+      "seed_stream": "selectivity_kappa",
+      "valid_points_successful": {
+        "min": 139,
+        "median": 150.0,
+        "max": 150
+      },
+      "components": {
+        "alpha": {
+          "mean": 0.0006465421488450804,
+          "rmse": 0.0010416335177509763,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": 0.0006465421488450804,
+          "pearson_r": null
+        },
+        "beta": {
+          "mean": 3.799962012620941e-05,
+          "rmse": 0.0007909413705190961,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": 3.799962012620941e-05,
+          "pearson_r": null
+        },
+        "theta": {
+          "mean": -0.0004178908389256554,
+          "rmse": 0.009013092589130994,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": -0.0004178908389256554,
+          "pearson_r": null
+        },
+        "kappa": {
+          "mean": -7.9420703894813105,
+          "rmse": 0.09730395851545216,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": 0.05792961051868892,
+          "pearson_r": null
+        }
+      },
+      "nrmse_definition": "nRMSE 不适用于 single/zero truth",
+      "e_tot": {
+        "mean": 0.014309041750429487,
+        "rmse": 7.078968454040068e-18,
+        "nrmse": null,
+        "nrmse_denominator": null,
+        "bias": -3.0921445959286586e-18,
+        "pearson_r": 0.9999999999999998,
+        "rmse_mm": 7.0789684540400685e-15,
+        "bias_mm": -3.0921445959286586e-15
+      },
+      "selectivity": {
+        "excited_component": "kappa",
+        "signed_excitation": -8.0,
+        "responses": {
+          "alpha": {
+            "mean_raw": 0.0006465421488450804,
+            "std_raw_ddof1": 0.0008177134420151046,
+            "normalizer_response_half_range": 0.08,
+            "normalized_response": 0.008081776860563505
+          },
+          "beta": {
+            "mean_raw": 3.799962012620941e-05,
+            "std_raw_ddof1": 0.0007910174156417235,
+            "normalizer_response_half_range": 0.05,
+            "normalized_response": 0.0007599924025241882
+          },
+          "theta": {
+            "mean_raw": -0.0004178908389256554,
+            "std_raw_ddof1": 0.009014675045859734,
+            "normalizer_response_half_range": 3.0,
+            "normalized_response": -0.0001392969463085518
+          },
+          "kappa": {
+            "mean_raw": -7.9420703894813105,
+            "std_raw_ddof1": 0.07827860126797757,
+            "normalizer_response_half_range": 8.0,
+            "normalized_response": -0.9927587986851638
+          }
+        },
+        "definition": "C[s,i,j]=mean(est_i)/range_i；s=±1 分开保存，不符号对齐、不取绝对值、不对称化"
+      }
+    },
+    {
+      "condition_id": "selectivity_default_alpha_pos",
+      "family": "selectivity",
+      "n_trials_requested": 400,
+      "n_successful": 400,
+      "n_failed": 0,
+      "failure_counts": {},
+      "metric_status": "complete",
+      "metric_population": "status==ok；失败未删除且未重试",
+      "truth_mode": "single",
+      "noise_mode": "default",
+      "seed_stream": "selectivity_alpha",
+      "valid_points_successful": {
+        "min": 86,
+        "median": 110.0,
+        "max": 134
+      },
+      "components": {
+        "alpha": {
+          "mean": 0.0796093760105559,
+          "rmse": 0.0031634300142400606,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": -0.0003906239894440868,
+          "pearson_r": 5.0617882539836625e-15
+        },
+        "beta": {
+          "mean": 6.363056945334803e-05,
+          "rmse": 0.003538849915294947,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": 6.363056945334803e-05,
+          "pearson_r": null
+        },
+        "theta": {
+          "mean": -0.005665067113931408,
+          "rmse": 0.1256358972365445,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": -0.005665067113931408,
+          "pearson_r": null
+        },
+        "kappa": {
+          "mean": 0.015819905701148586,
+          "rmse": 0.16980173364492723,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": 0.015819905701148586,
+          "pearson_r": null
+        }
+      },
+      "nrmse_definition": "nRMSE 不适用于 single/zero truth",
+      "e_tot": {
+        "mean": 0.006549231104734563,
+        "rmse": 0.001845957687710248,
+        "nrmse": null,
+        "nrmse_denominator": null,
+        "bias": 0.0017974579489382595,
+        "pearson_r": 0.5228602790178658,
+        "rmse_mm": 1.845957687710248,
+        "bias_mm": 1.7974579489382594
+      },
+      "selectivity": {
+        "excited_component": "alpha",
+        "signed_excitation": 0.08,
+        "responses": {
+          "alpha": {
+            "mean_raw": 0.0796093760105559,
+            "std_raw_ddof1": 0.003143151421106796,
+            "normalizer_response_half_range": 0.08,
+            "normalized_response": 0.9951172001319487
+          },
+          "beta": {
+            "mean_raw": 6.363056945334803e-05,
+            "std_raw_ddof1": 0.003542708969237508,
+            "normalizer_response_half_range": 0.05,
+            "normalized_response": 0.0012726113890669604
+          },
+          "theta": {
+            "mean_raw": -0.005665067113931408,
+            "std_raw_ddof1": 0.12566528996417695,
+            "normalizer_response_half_range": 3.0,
+            "normalized_response": -0.0018883557046438027
+          },
+          "kappa": {
+            "mean_raw": 0.015819905701148586,
+            "std_raw_ddof1": 0.1692749075268545,
+            "normalizer_response_half_range": 8.0,
+            "normalized_response": 0.0019774882126435732
+          }
+        },
+        "definition": "C[s,i,j]=mean(est_i)/range_i；s=±1 分开保存，不符号对齐、不取绝对值、不对称化"
+      }
+    },
+    {
+      "condition_id": "selectivity_default_alpha_neg",
+      "family": "selectivity",
+      "n_trials_requested": 400,
+      "n_successful": 400,
+      "n_failed": 0,
+      "failure_counts": {},
+      "metric_status": "complete",
+      "metric_population": "status==ok；失败未删除且未重试",
+      "truth_mode": "single",
+      "noise_mode": "default",
+      "seed_stream": "selectivity_alpha",
+      "valid_points_successful": {
+        "min": 86,
+        "median": 110.0,
+        "max": 134
+      },
+      "components": {
+        "alpha": {
+          "mean": -0.08028770115526296,
+          "rmse": 0.0029092844756223343,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": -0.000287701155262949,
+          "pearson_r": -2.6245339291912536e-15
+        },
+        "beta": {
+          "mean": 3.93441624873068e-05,
+          "rmse": 0.0033583335933556674,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": 3.93441624873068e-05,
+          "pearson_r": null
+        },
+        "theta": {
+          "mean": -0.005617706839630453,
+          "rmse": 0.12468874299441851,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": -0.005617706839630453,
+          "pearson_r": null
+        },
+        "kappa": {
+          "mean": 0.01570915394879242,
+          "rmse": 0.17121487545496406,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": 0.01570915394879242,
+          "pearson_r": null
+        }
+      },
+      "nrmse_definition": "nRMSE 不适用于 single/zero truth",
+      "e_tot": {
+        "mean": 0.00654151687143069,
+        "rmse": 0.0018348737680192733,
+        "nrmse": null,
+        "nrmse_denominator": null,
+        "bias": 0.001791118261885325,
+        "pearson_r": 0.5579114897946988,
+        "rmse_mm": 1.8348737680192733,
+        "bias_mm": 1.791118261885325
+      },
+      "selectivity": {
+        "excited_component": "alpha",
+        "signed_excitation": -0.08,
+        "responses": {
+          "alpha": {
+            "mean_raw": -0.08028770115526296,
+            "std_raw_ddof1": 0.00289864962170854,
+            "normalizer_response_half_range": 0.08,
+            "normalized_response": -1.003596264440787
+          },
+          "beta": {
+            "mean_raw": 3.93441624873068e-05,
+            "std_raw_ddof1": 0.00336230863537811,
+            "normalizer_response_half_range": 0.05,
+            "normalized_response": 0.0007868832497461359
+          },
+          "theta": {
+            "mean_raw": -0.005617706839630453,
+            "std_raw_ddof1": 0.12471812428715559,
+            "normalizer_response_half_range": 3.0,
+            "normalized_response": -0.0018725689465434842
+          },
+          "kappa": {
+            "mean_raw": 0.01570915394879242,
+            "std_raw_ddof1": 0.17070620251829613,
+            "normalizer_response_half_range": 8.0,
+            "normalized_response": 0.0019636442435990525
+          }
+        },
+        "definition": "C[s,i,j]=mean(est_i)/range_i；s=±1 分开保存，不符号对齐、不取绝对值、不对称化"
+      }
+    },
+    {
+      "condition_id": "selectivity_default_beta_pos",
+      "family": "selectivity",
+      "n_trials_requested": 400,
+      "n_successful": 400,
+      "n_failed": 0,
+      "failure_counts": {},
+      "metric_status": "complete",
+      "metric_population": "status==ok；失败未删除且未重试",
+      "truth_mode": "single",
+      "noise_mode": "default",
+      "seed_stream": "selectivity_beta",
+      "valid_points_successful": {
+        "min": 81,
+        "median": 109.0,
+        "max": 139
+      },
+      "components": {
+        "alpha": {
+          "mean": 0.0037575974456896953,
+          "rmse": 0.004808678408080339,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": 0.0037575974456896953,
+          "pearson_r": null
+        },
+        "beta": {
+          "mean": 0.04976148155087748,
+          "rmse": 0.0033037717773842,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": -0.00023851844912252,
+          "pearson_r": null
+        },
+        "theta": {
+          "mean": 0.001630264002624156,
+          "rmse": 0.12201055470113964,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": 0.001630264002624156,
+          "pearson_r": null
+        },
+        "kappa": {
+          "mean": 0.004282792550462195,
+          "rmse": 0.1810610288002938,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": 0.004282792550462195,
+          "pearson_r": null
+        }
+      },
+      "nrmse_definition": "nRMSE 不适用于 single/zero truth",
+      "e_tot": {
+        "mean": 0.005665186400021353,
+        "rmse": 0.0022779686284955993,
+        "nrmse": null,
+        "nrmse_denominator": null,
+        "bias": 0.0022374500651431593,
+        "pearson_r": 0.22967034654551874,
+        "rmse_mm": 2.277968628495599,
+        "bias_mm": 2.2374500651431593
+      },
+      "selectivity": {
+        "excited_component": "beta",
+        "signed_excitation": 0.05,
+        "responses": {
+          "alpha": {
+            "mean_raw": 0.0037575974456896953,
+            "std_raw_ddof1": 0.003004399358815747,
+            "normalizer_response_half_range": 0.08,
+            "normalized_response": 0.04696996807112119
+          },
+          "beta": {
+            "mean_raw": 0.04976148155087748,
+            "std_raw_ddof1": 0.003299277190752862,
+            "normalizer_response_half_range": 0.05,
+            "normalized_response": 0.9952296310175496
+          },
+          "theta": {
+            "mean_raw": 0.001630264002624156,
+            "std_raw_ddof1": 0.12215244880736376,
+            "normalizer_response_half_range": 3.0,
+            "normalized_response": 0.0005434213342080521
+          },
+          "kappa": {
+            "mean_raw": 0.004282792550462195,
+            "std_raw_ddof1": 0.18123705751233618,
+            "normalizer_response_half_range": 8.0,
+            "normalized_response": 0.0005353490688077743
+          }
+        },
+        "definition": "C[s,i,j]=mean(est_i)/range_i；s=±1 分开保存，不符号对齐、不取绝对值、不对称化"
+      }
+    },
+    {
+      "condition_id": "selectivity_default_beta_neg",
+      "family": "selectivity",
+      "n_trials_requested": 400,
+      "n_successful": 400,
+      "n_failed": 0,
+      "failure_counts": {},
+      "metric_status": "complete",
+      "metric_population": "status==ok；失败未删除且未重试",
+      "truth_mode": "single",
+      "noise_mode": "default",
+      "seed_stream": "selectivity_beta",
+      "valid_points_successful": {
+        "min": 82,
+        "median": 109.0,
+        "max": 139
+      },
+      "components": {
+        "alpha": {
+          "mean": 0.0038029297158261766,
+          "rmse": 0.004810557065510885,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": 0.0038029297158261766,
+          "pearson_r": null
+        },
+        "beta": {
+          "mean": -0.04983509248223625,
+          "rmse": 0.0033027249969088276,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": 0.00016490751776375442,
+          "pearson_r": null
+        },
+        "theta": {
+          "mean": 0.001541642894516785,
+          "rmse": 0.12248170135232846,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": 0.001541642894516785,
+          "pearson_r": null
+        },
+        "kappa": {
+          "mean": 0.004276556879117082,
+          "rmse": 0.18041959585583583,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": 0.004276556879117082,
+          "pearson_r": null
+        }
+      },
+      "nrmse_definition": "nRMSE 不适用于 single/zero truth",
+      "e_tot": {
+        "mean": 0.005672088337762035,
+        "rmse": 0.0022802435597936723,
+        "nrmse": null,
+        "nrmse_denominator": null,
+        "bias": 0.0022438671620007263,
+        "pearson_r": 0.23689650118306738,
+        "rmse_mm": 2.2802435597936723,
+        "bias_mm": 2.2438671620007264
+      },
+      "selectivity": {
+        "excited_component": "beta",
+        "signed_excitation": -0.05,
+        "responses": {
+          "alpha": {
+            "mean_raw": 0.0038029297158261766,
+            "std_raw_ddof1": 0.002949735106755011,
+            "normalizer_response_half_range": 0.08,
+            "normalized_response": 0.04753662144782721
+          },
+          "beta": {
+            "mean_raw": -0.04983509248223625,
+            "std_raw_ddof1": 0.0033027364542158716,
+            "normalizer_response_half_range": 0.05,
+            "normalized_response": -0.996701849644725
+          },
+          "theta": {
+            "mean_raw": 0.001541642894516785,
+            "std_raw_ddof1": 0.12262537649584866,
+            "normalizer_response_half_range": 3.0,
+            "normalized_response": 0.0005138809648389283
+          },
+          "kappa": {
+            "mean_raw": 0.004276556879117082,
+            "std_raw_ddof1": 0.1805947890294853,
+            "normalizer_response_half_range": 8.0,
+            "normalized_response": 0.0005345696098896353
+          }
+        },
+        "definition": "C[s,i,j]=mean(est_i)/range_i；s=±1 分开保存，不符号对齐、不取绝对值、不对称化"
+      }
+    },
+    {
+      "condition_id": "selectivity_default_theta_pos",
+      "family": "selectivity",
+      "n_trials_requested": 400,
+      "n_successful": 400,
+      "n_failed": 0,
+      "failure_counts": {},
+      "metric_status": "complete",
+      "metric_population": "status==ok；失败未删除且未重试",
+      "truth_mode": "single",
+      "noise_mode": "default",
+      "seed_stream": "selectivity_theta",
+      "valid_points_successful": {
+        "min": 84,
+        "median": 110.0,
+        "max": 136
+      },
+      "components": {
+        "alpha": {
+          "mean": 0.00016018843029667982,
+          "rmse": 0.003436245309212301,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": 0.00016018843029667982,
+          "pearson_r": null
+        },
+        "beta": {
+          "mean": -0.00033560995845952085,
+          "rmse": 0.003463098232597436,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": -0.00033560995845952085,
+          "pearson_r": null
+        },
+        "theta": {
+          "mean": 2.9951130925728866,
+          "rmse": 0.1298774477888582,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": -0.004886907427113714,
+          "pearson_r": null
+        },
+        "kappa": {
+          "mean": 0.02348296185618343,
+          "rmse": 0.18901167667528054,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": 0.02348296185618343,
+          "pearson_r": null
+        }
+      },
+      "nrmse_definition": "nRMSE 不适用于 single/zero truth",
+      "e_tot": {
+        "mean": 0.009354135099792042,
+        "rmse": 0.0012224307686923355,
+        "nrmse": null,
+        "nrmse_denominator": null,
+        "bias": 0.0011598796775099706,
+        "pearson_r": 0.941809282303919,
+        "rmse_mm": 1.2224307686923355,
+        "bias_mm": 1.1598796775099707
+      },
+      "selectivity": {
+        "excited_component": "theta",
+        "signed_excitation": 3.0,
+        "responses": {
+          "alpha": {
+            "mean_raw": 0.00016018843029667982,
+            "std_raw_ddof1": 0.003436808202159192,
+            "normalizer_response_half_range": 0.08,
+            "normalized_response": 0.0020023553787084977
+          },
+          "beta": {
+            "mean_raw": -0.00033560995845952085,
+            "std_raw_ddof1": 0.0034511144289063786,
+            "normalizer_response_half_range": 0.05,
+            "normalized_response": -0.006712199169190416
+          },
+          "theta": {
+            "mean_raw": 2.9951130925728866,
+            "std_raw_ddof1": 0.1299480118910347,
+            "normalizer_response_half_range": 3.0,
+            "normalized_response": 0.9983710308576289
+          },
+          "kappa": {
+            "mean_raw": 0.02348296185618343,
+            "std_raw_ddof1": 0.18778210703196735,
+            "normalizer_response_half_range": 8.0,
+            "normalized_response": 0.0029353702320229287
+          }
+        },
+        "definition": "C[s,i,j]=mean(est_i)/range_i；s=±1 分开保存，不符号对齐、不取绝对值、不对称化"
+      }
+    },
+    {
+      "condition_id": "selectivity_default_theta_neg",
+      "family": "selectivity",
+      "n_trials_requested": 400,
+      "n_successful": 400,
+      "n_failed": 0,
+      "failure_counts": {},
+      "metric_status": "complete",
+      "metric_population": "status==ok；失败未删除且未重试",
+      "truth_mode": "single",
+      "noise_mode": "default",
+      "seed_stream": "selectivity_theta",
+      "valid_points_successful": {
+        "min": 87,
+        "median": 110.0,
+        "max": 136
+      },
+      "components": {
+        "alpha": {
+          "mean": 0.00019466257145506544,
+          "rmse": 0.003424009271711153,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": 0.00019466257145506544,
+          "pearson_r": null
+        },
+        "beta": {
+          "mean": 0.00019840684847929888,
+          "rmse": 0.0034285865322978724,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": 0.00019840684847929888,
+          "pearson_r": null
+        },
+        "theta": {
+          "mean": -2.999925126379202,
+          "rmse": 0.1269024505488067,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": 7.487362079766969e-05,
+          "pearson_r": null
+        },
+        "kappa": {
+          "mean": 0.021924070154201784,
+          "rmse": 0.18631195602941655,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": 0.021924070154201784,
+          "pearson_r": null
+        }
+      },
+      "nrmse_definition": "nRMSE 不适用于 single/zero truth",
+      "e_tot": {
+        "mean": 0.009360618923854003,
+        "rmse": 0.0012303031099972,
+        "nrmse": null,
+        "nrmse_denominator": null,
+        "bias": 0.0011664909789259814,
+        "pearson_r": 0.9400047130829012,
+        "rmse_mm": 1.2303031099972,
+        "bias_mm": 1.1664909789259814
+      },
+      "selectivity": {
+        "excited_component": "theta",
+        "signed_excitation": -3.0,
+        "responses": {
+          "alpha": {
+            "mean_raw": 0.00019466257145506544,
+            "std_raw_ddof1": 0.0034227524101505535,
+            "normalizer_response_half_range": 0.08,
+            "normalized_response": 0.002433282143188318
+          },
+          "beta": {
+            "mean_raw": 0.00019840684847929888,
+            "std_raw_ddof1": 0.0034271275640514994,
+            "normalizer_response_half_range": 0.05,
+            "normalized_response": 0.003968136969585977
+          },
+          "theta": {
+            "mean_raw": -2.999925126379202,
+            "std_raw_ddof1": 0.12706135454488193,
+            "normalizer_response_half_range": 3.0,
+            "normalized_response": -0.9999750421264006
+          },
+          "kappa": {
+            "mean_raw": 0.021924070154201784,
+            "std_raw_ddof1": 0.18524921940620265,
+            "normalizer_response_half_range": 8.0,
+            "normalized_response": 0.002740508769275223
+          }
+        },
+        "definition": "C[s,i,j]=mean(est_i)/range_i；s=±1 分开保存，不符号对齐、不取绝对值、不对称化"
+      }
+    },
+    {
+      "condition_id": "selectivity_default_kappa_pos",
+      "family": "selectivity",
+      "n_trials_requested": 400,
+      "n_successful": 400,
+      "n_failed": 0,
+      "failure_counts": {},
+      "metric_status": "complete",
+      "metric_population": "status==ok；失败未删除且未重试",
+      "truth_mode": "single",
+      "noise_mode": "default",
+      "seed_stream": "selectivity_kappa",
+      "valid_points_successful": {
+        "min": 88,
+        "median": 110.0,
+        "max": 137
+      },
+      "components": {
+        "alpha": {
+          "mean": 0.0004240998757084137,
+          "rmse": 0.0033635492400842125,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": 0.0004240998757084137,
+          "pearson_r": null
+        },
+        "beta": {
+          "mean": 0.00025876279851863376,
+          "rmse": 0.0033661806093915514,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": 0.00025876279851863376,
+          "pearson_r": null
+        },
+        "theta": {
+          "mean": -0.002657358338976009,
+          "rmse": 0.1300159666198954,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": -0.002657358338976009,
+          "pearson_r": null
+        },
+        "kappa": {
+          "mean": 7.946836179330194,
+          "rmse": 0.19711665593602973,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": -0.05316382066980538,
+          "pearson_r": null
+        }
+      },
+      "nrmse_definition": "nRMSE 不适用于 single/zero truth",
+      "e_tot": {
+        "mean": 0.015156311768138577,
+        "rmse": 0.0007560991313958999,
+        "nrmse": null,
+        "nrmse_denominator": null,
+        "bias": 0.0006887775994496437,
+        "pearson_r": 0.9773772835558097,
+        "rmse_mm": 0.7560991313958999,
+        "bias_mm": 0.6887775994496437
+      },
+      "selectivity": {
+        "excited_component": "kappa",
+        "signed_excitation": 8.0,
+        "responses": {
+          "alpha": {
+            "mean_raw": 0.0004240998757084137,
+            "std_raw_ddof1": 0.0033408840974023446,
+            "normalizer_response_half_range": 0.08,
+            "normalized_response": 0.005301248446355171
+          },
+          "beta": {
+            "mean_raw": 0.00025876279851863376,
+            "std_raw_ddof1": 0.00336042330982266,
+            "normalizer_response_half_range": 0.05,
+            "normalized_response": 0.005175255970372675
+          },
+          "theta": {
+            "mean_raw": -0.002657358338976009,
+            "std_raw_ddof1": 0.13015159860452083,
+            "normalizer_response_half_range": 3.0,
+            "normalized_response": -0.000885786112992003
+          },
+          "kappa": {
+            "mean_raw": 7.946836179330194,
+            "std_raw_ddof1": 0.19004968145921414,
+            "normalizer_response_half_range": 8.0,
+            "normalized_response": 0.9933545224162742
+          }
+        },
+        "definition": "C[s,i,j]=mean(est_i)/range_i；s=±1 分开保存，不符号对齐、不取绝对值、不对称化"
+      }
+    },
+    {
+      "condition_id": "selectivity_default_kappa_neg",
+      "family": "selectivity",
+      "n_trials_requested": 400,
+      "n_successful": 400,
+      "n_failed": 0,
+      "failure_counts": {},
+      "metric_status": "complete",
+      "metric_population": "status==ok；失败未删除且未重试",
+      "truth_mode": "single",
+      "noise_mode": "default",
+      "seed_stream": "selectivity_kappa",
+      "valid_points_successful": {
+        "min": 87,
+        "median": 110.0,
+        "max": 137
+      },
+      "components": {
+        "alpha": {
+          "mean": 0.0013245441182680295,
+          "rmse": 0.004053249780557736,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": 0.0013245441182680295,
+          "pearson_r": null
+        },
+        "beta": {
+          "mean": 0.0003378438553039969,
+          "rmse": 0.003949305461489656,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": 0.0003378438553039969,
+          "pearson_r": null
+        },
+        "theta": {
+          "mean": -0.0070576111129556415,
+          "rmse": 0.1568491184302454,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": -0.0070576111129556415,
+          "pearson_r": null
+        },
+        "kappa": {
+          "mean": -7.9276769654411146,
+          "rmse": 0.23028507088917308,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": 0.07232303455888588,
+          "pearson_r": null
+        }
+      },
+      "nrmse_definition": "nRMSE 不适用于 single/zero truth",
+      "e_tot": {
+        "mean": 0.015171484352088567,
+        "rmse": 0.0007834149506161866,
+        "nrmse": null,
+        "nrmse_denominator": null,
+        "bias": 0.0007013843567346684,
+        "pearson_r": 0.9716986259244491,
+        "rmse_mm": 0.7834149506161866,
+        "bias_mm": 0.7013843567346684
+      },
+      "selectivity": {
+        "excited_component": "kappa",
+        "signed_excitation": -8.0,
+        "responses": {
+          "alpha": {
+            "mean_raw": 0.0013245441182680295,
+            "std_raw_ddof1": 0.0038355175203582813,
+            "normalizer_response_half_range": 0.08,
+            "normalized_response": 0.01655680147835037
+          },
+          "beta": {
+            "mean_raw": 0.0003378438553039969,
+            "std_raw_ddof1": 0.0039397562559091515,
+            "normalizer_response_half_range": 0.05,
+            "normalized_response": 0.006756877106079938
+          },
+          "theta": {
+            "mean_raw": -0.0070576111129556415,
+            "std_raw_ddof1": 0.15688648603840014,
+            "normalizer_response_half_range": 3.0,
+            "normalized_response": -0.0023525370376518803
+          },
+          "kappa": {
+            "mean_raw": -7.9276769654411146,
+            "std_raw_ddof1": 0.21890727153398035,
+            "normalizer_response_half_range": 8.0,
+            "normalized_response": -0.9909596206801393
+          }
+        },
+        "definition": "C[s,i,j]=mean(est_i)/range_i；s=±1 分开保存，不符号对齐、不取绝对值、不对称化"
+      }
+    },
+    {
+      "condition_id": "sweep_depth_noise_0000",
+      "family": "sweep",
+      "n_trials_requested": 400,
+      "n_successful": 400,
+      "n_failed": 0,
+      "failure_counts": {},
+      "metric_status": "complete",
+      "metric_population": "status==ok；失败未删除且未重试",
+      "truth_mode": "random",
+      "noise_mode": "default",
+      "seed_stream": "sweep_depth_noise",
+      "valid_points_successful": {
+        "min": 80,
+        "median": 110.0,
+        "max": 136
+      },
+      "components": {
+        "alpha": {
+          "mean": 0.0008135438887335207,
+          "rmse": 0.003618551917267709,
+          "nrmse": 0.07834394713166805,
+          "nrmse_denominator": 0.046188021535170064,
+          "bias": 0.0014273236681581487,
+          "pearson_r": 0.9972956465310187
+        },
+        "beta": {
+          "mean": 0.0012193708556235473,
+          "rmse": 0.0028476390796716654,
+          "nrmse": 0.09864511135220004,
+          "nrmse_denominator": 0.02886751345948129,
+          "bias": -7.220639395700454e-05,
+          "pearson_r": 0.9948293204735874
+        },
+        "theta": {
+          "mean": 0.04662720315167927,
+          "rmse": 0.10210811060644512,
+          "nrmse": 0.058952145145075165,
+          "nrmse_denominator": 1.7320508075688774,
+          "bias": -0.006076359958568715,
+          "pearson_r": 0.9982186108045382
+        },
+        "kappa": {
+          "mean": 0.488075256336303,
+          "rmse": 0.10599197947584242,
+          "nrmse": 0.022947936705869587,
+          "nrmse_denominator": 4.618802153517007,
+          "bias": -0.012707673476039525,
+          "pearson_r": 0.9997505624049206
+        }
+      },
+      "nrmse_definition": "RMSE/(half_range/sqrt(3))，仅 random truth；理论均匀分布分母，不使用样本经验标准差",
+      "e_tot": {
+        "mean": 0.009880811690722902,
+        "rmse": 0.0003775798012352464,
+        "nrmse": null,
+        "nrmse_denominator": null,
+        "bias": 0.0003220942703614317,
+        "pearson_r": 0.9991373909505868,
+        "rmse_mm": 0.3775798012352464,
+        "bias_mm": 0.3220942703614317
+      }
+    },
+    {
+      "condition_id": "sweep_depth_noise_0001",
+      "family": "sweep",
+      "n_trials_requested": 400,
+      "n_successful": 400,
+      "n_failed": 0,
+      "failure_counts": {},
+      "metric_status": "complete",
+      "metric_population": "status==ok；失败未删除且未重试",
+      "truth_mode": "random",
+      "noise_mode": "default",
+      "seed_stream": "sweep_depth_noise",
+      "valid_points_successful": {
+        "min": 80,
+        "median": 110.0,
+        "max": 136
+      },
+      "components": {
+        "alpha": {
+          "mean": 0.0008220369336102959,
+          "rmse": 0.0037425355391521313,
+          "nrmse": 0.0810282712867959,
+          "nrmse_denominator": 0.046188021535170064,
+          "bias": 0.0014358167130349249,
+          "pearson_r": 0.9970798676588061
+        },
+        "beta": {
+          "mean": 0.0012776578564476335,
+          "rmse": 0.0030422800997890564,
+          "nrmse": 0.10538767407380718,
+          "nrmse_denominator": 0.02886751345948129,
+          "bias": -1.3919393132918004e-05,
+          "pearson_r": 0.9940535093760003
+        },
+        "theta": {
+          "mean": 0.0416478573284764,
+          "rmse": 0.11673049486499015,
+          "nrmse": 0.06739438263294029,
+          "nrmse_denominator": 1.7320508075688774,
+          "bias": -0.01105570578177158,
+          "pearson_r": 0.9976743829573888
+        },
+        "kappa": {
+          "mean": 0.4910515633861984,
+          "rmse": 0.13346965981526818,
+          "nrmse": 0.02889702900862232,
+          "nrmse_denominator": 4.618802153517007,
+          "bias": -0.00973136642614426,
+          "pearson_r": 0.9995939419056254
+        }
+      },
+      "nrmse_definition": "RMSE/(half_range/sqrt(3))，仅 random truth；理论均匀分布分母，不使用样本经验标准差",
+      "e_tot": {
+        "mean": 0.010093792807981861,
+        "rmse": 0.000620427101188621,
+        "nrmse": null,
+        "nrmse_denominator": null,
+        "bias": 0.0005350753876203892,
+        "pearson_r": 0.9978770170724456,
+        "rmse_mm": 0.620427101188621,
+        "bias_mm": 0.5350753876203892
+      }
+    },
+    {
+      "condition_id": "sweep_depth_noise_0002",
+      "family": "sweep",
+      "n_trials_requested": 400,
+      "n_successful": 400,
+      "n_failed": 0,
+      "failure_counts": {},
+      "metric_status": "complete",
+      "metric_population": "status==ok；失败未删除且未重试",
+      "truth_mode": "random",
+      "noise_mode": "default",
+      "seed_stream": "sweep_depth_noise",
+      "valid_points_successful": {
+        "min": 80,
+        "median": 110.0,
+        "max": 136
+      },
+      "components": {
+        "alpha": {
+          "mean": 0.0008068064901150246,
+          "rmse": 0.004015059620707937,
+          "nrmse": 0.08692859073105465,
+          "nrmse_denominator": 0.046188021535170064,
+          "bias": 0.0014205862695396531,
+          "pearson_r": 0.996556439030265
+        },
+        "beta": {
+          "mean": 0.0013333917879991255,
+          "rmse": 0.0035976717307001807,
+          "nrmse": 0.12462700453053936,
+          "nrmse_denominator": 0.02886751345948129,
+          "bias": 4.181453841857381e-05,
+          "pearson_r": 0.9916332072741035
+        },
+        "theta": {
+          "mean": 0.03644367866460297,
+          "rmse": 0.1513761860711132,
+          "nrmse": 0.08739708177705607,
+          "nrmse_denominator": 1.7320508075688774,
+          "bias": -0.01625988444564501,
+          "pearson_r": 0.9960907528218012
+        },
+        "kappa": {
+          "mean": 0.4980263405605823,
+          "rmse": 0.19371640193780534,
+          "nrmse": 0.04194083130196412,
+          "nrmse_denominator": 4.618802153517007,
+          "bias": -0.0027565892517602665,
+          "pearson_r": 0.9991213867943003
+        }
+      },
+      "nrmse_definition": "RMSE/(half_range/sqrt(3))，仅 random truth；理论均匀分布分母，不使用样本经验标准差",
+      "e_tot": {
+        "mean": 0.010702816345010722,
+        "rmse": 0.001285766984676655,
+        "nrmse": null,
+        "nrmse_denominator": null,
+        "bias": 0.0011440989246492518,
+        "pearson_r": 0.9924501681367867,
+        "rmse_mm": 1.2857669846766548,
+        "bias_mm": 1.1440989246492517
+      }
+    },
+    {
+      "condition_id": "sweep_depth_noise_0004",
+      "family": "sweep",
+      "n_trials_requested": 400,
+      "n_successful": 400,
+      "n_failed": 0,
+      "failure_counts": {},
+      "metric_status": "complete",
+      "metric_population": "status==ok；失败未删除且未重试",
+      "truth_mode": "random",
+      "noise_mode": "default",
+      "seed_stream": "sweep_depth_noise",
+      "valid_points_successful": {
+        "min": 80,
+        "median": 110.0,
+        "max": 136
+      },
+      "components": {
+        "alpha": {
+          "mean": 0.0007050534856155949,
+          "rmse": 0.0048995731754375655,
+          "nrmse": 0.10607887094074304,
+          "nrmse_denominator": 0.046188021535170064,
+          "bias": 0.001318833265040223,
+          "pearson_r": 0.9945896376554978
+        },
+        "beta": {
+          "mean": 0.00143787426178184,
+          "rmse": 0.005393947918717288,
+          "nrmse": 0.18685183697197486,
+          "nrmse_denominator": 0.02886751345948129,
+          "bias": 0.0001462970122012883,
+          "pearson_r": 0.9811083400640509
+        },
+        "theta": {
+          "mean": 0.025450309168055543,
+          "rmse": 0.2453813928231694,
+          "nrmse": 0.14167101320058215,
+          "nrmse_denominator": 1.7320508075688774,
+          "bias": -0.027253253942192454,
+          "pearson_r": 0.9897170234729948
+        },
+        "kappa": {
+          "mean": 0.523875412373253,
+          "rmse": 0.34557160147522253,
+          "nrmse": 0.07481844642600367,
+          "nrmse_denominator": 4.618802153517007,
+          "bias": 0.023092482560910465,
+          "pearson_r": 0.9971715296068587
+        }
+      },
+      "nrmse_definition": "RMSE/(half_range/sqrt(3))，仅 random truth；理论均匀分布分母，不使用样本经验标准差",
+      "e_tot": {
+        "mean": 0.012767061153773164,
+        "rmse": 0.00345345863147829,
+        "nrmse": null,
+        "nrmse_denominator": null,
+        "bias": 0.003208343733411695,
+        "pearson_r": 0.9545454702487486,
+        "rmse_mm": 3.45345863147829,
+        "bias_mm": 3.208343733411695
+      }
+    },
+    {
+      "condition_id": "sweep_depth_noise_0006",
+      "family": "sweep",
+      "n_trials_requested": 400,
+      "n_successful": 400,
+      "n_failed": 0,
+      "failure_counts": {},
+      "metric_status": "complete",
+      "metric_population": "status==ok；失败未删除且未重试",
+      "truth_mode": "random",
+      "noise_mode": "default",
+      "seed_stream": "sweep_depth_noise",
+      "valid_points_successful": {
+        "min": 80,
+        "median": 110.0,
+        "max": 136
+      },
+      "components": {
+        "alpha": {
+          "mean": 0.0005085827507499596,
+          "rmse": 0.006081865135157256,
+          "nrmse": 0.13167624273592654,
+          "nrmse_denominator": 0.046188021535170064,
+          "bias": 0.0011223625301745878,
+          "pearson_r": 0.9913882840931294
+        },
+        "beta": {
+          "mean": 0.0015342741059927347,
+          "rmse": 0.007775167327587204,
+          "nrmse": 0.2693396969746113,
+          "nrmse_denominator": 0.02886751345948129,
+          "bias": 0.00024269685641218328,
+          "pearson_r": 0.9608842904710927
+        },
+        "theta": {
+          "mean": 0.013863773276400147,
+          "rmse": 0.3513532875688054,
+          "nrmse": 0.20285391515850978,
+          "nrmse_denominator": 1.7320508075688774,
+          "bias": -0.038839789833847845,
+          "pearson_r": 0.9789054704190898
+        },
+        "kappa": {
+          "mean": 0.5651548845864555,
+          "rmse": 0.5144578015172089,
+          "nrmse": 0.11138338132224884,
+          "nrmse_denominator": 4.618802153517007,
+          "bias": 0.06437195477411292,
+          "pearson_r": 0.9937729745613062
+        }
+      },
+      "nrmse_definition": "RMSE/(half_range/sqrt(3))，仅 random truth；理论均匀分布分母，不使用样本经验标准差",
+      "e_tot": {
+        "mean": 0.015523728107949174,
+        "rmse": 0.006277917435236044,
+        "nrmse": null,
+        "nrmse_denominator": null,
+        "bias": 0.005965010687587704,
+        "pearson_r": 0.8580662187911596,
+        "rmse_mm": 6.277917435236044,
+        "bias_mm": 5.9650106875877045
+      }
+    },
+    {
+      "condition_id": "sweep_depth_noise_0008",
+      "family": "sweep",
+      "n_trials_requested": 400,
+      "n_successful": 400,
+      "n_failed": 0,
+      "failure_counts": {},
+      "metric_status": "complete",
+      "metric_population": "status==ok；失败未删除且未重试",
+      "truth_mode": "random",
+      "noise_mode": "default",
+      "seed_stream": "sweep_depth_noise",
+      "valid_points_successful": {
+        "min": 80,
+        "median": 110.0,
+        "max": 136
+      },
+      "components": {
+        "alpha": {
+          "mean": 0.0002185086825303177,
+          "rmse": 0.00745006205323952,
+          "nrmse": 0.16129857494689698,
+          "nrmse_denominator": 0.046188021535170064,
+          "bias": 0.0008322884619549456,
+          "pearson_r": 0.9869311641596277
+        },
+        "beta": {
+          "mean": 0.0016241196009719884,
+          "rmse": 0.010637034983347582,
+          "nrmse": 0.36847770066091157,
+          "nrmse_denominator": 0.02886751345948129,
+          "bias": 0.00033254235139143663,
+          "pearson_r": 0.9278253592873151
+        },
+        "theta": {
+          "mean": 0.0019405845766353336,
+          "rmse": 0.46224119811011305,
+          "nrmse": 0.26687508015940886,
+          "nrmse_denominator": 1.7320508075688774,
+          "bias": -0.05076297853361264,
+          "pearson_r": 0.9635341208116828
+        },
+        "kappa": {
+          "mean": 0.6209878810266624,
+          "rmse": 0.6946600011453663,
+          "nrmse": 0.1503983019962036,
+          "nrmse_denominator": 4.618802153517007,
+          "bias": 0.12020495121432002,
+          "pearson_r": 0.9887981506875807
+        }
+      },
+      "nrmse_definition": "RMSE/(half_range/sqrt(3))，仅 random truth；理论均匀分布分母，不使用样本经验标准差",
+      "e_tot": {
+        "mean": 0.01866724996873989,
+        "rmse": 0.009465031632026406,
+        "nrmse": null,
+        "nrmse_denominator": null,
+        "bias": 0.00910853254837842,
+        "pearson_r": 0.70844146761077,
+        "rmse_mm": 9.465031632026406,
+        "bias_mm": 9.10853254837842
+      }
+    },
+    {
+      "condition_id": "sweep_pixel_noise_00",
+      "family": "sweep",
+      "n_trials_requested": 400,
+      "n_successful": 400,
+      "n_failed": 0,
+      "failure_counts": {},
+      "metric_status": "complete",
+      "metric_population": "status==ok；失败未删除且未重试",
+      "truth_mode": "random",
+      "noise_mode": "default",
+      "seed_stream": "sweep_pixel_noise",
+      "valid_points_successful": {
+        "min": 84,
+        "median": 109.0,
+        "max": 134
+      },
+      "components": {
+        "alpha": {
+          "mean": 0.0018573290529471562,
+          "rmse": 0.003300591304140458,
+          "nrmse": 0.07145989792239117,
+          "nrmse_denominator": 0.046188021535170064,
+          "bias": 0.0020429226835256904,
+          "pearson_r": 0.9983437748617031
+        },
+        "beta": {
+          "mean": -0.001624606973967358,
+          "rmse": 0.003265628466080624,
+          "nrmse": 0.11312468843789718,
+          "nrmse_denominator": 0.02886751345948129,
+          "bias": 0.00017796180075657547,
+          "pearson_r": 0.9925952151361657
+        },
+        "theta": {
+          "mean": 0.12140838538582102,
+          "rmse": 0.14251242942953904,
+          "nrmse": 0.0822795894940119,
+          "nrmse_denominator": 1.7320508075688774,
+          "bias": 0.008231424822560465,
+          "pearson_r": 0.996863171797282
+        },
+        "kappa": {
+          "mean": 0.0010751434011949889,
+          "rmse": 0.17636035209530843,
+          "nrmse": 0.038183136283726306,
+          "nrmse_denominator": 4.618802153517007,
+          "bias": 0.013848758682824168,
+          "pearson_r": 0.9992882651314293
+        }
+      },
+      "nrmse_definition": "RMSE/(half_range/sqrt(3))，仅 random truth；理论均匀分布分母，不使用样本经验标准差",
+      "e_tot": {
+        "mean": 0.010606535553538483,
+        "rmse": 0.001017539086170834,
+        "nrmse": null,
+        "nrmse_denominator": null,
+        "bias": 0.0008890089935524965,
+        "pearson_r": 0.9945590500437638,
+        "rmse_mm": 1.017539086170834,
+        "bias_mm": 0.8890089935524965
+      }
+    },
+    {
+      "condition_id": "sweep_pixel_noise_05",
+      "family": "sweep",
+      "n_trials_requested": 400,
+      "n_successful": 400,
+      "n_failed": 0,
+      "failure_counts": {},
+      "metric_status": "complete",
+      "metric_population": "status==ok；失败未删除且未重试",
+      "truth_mode": "random",
+      "noise_mode": "default",
+      "seed_stream": "sweep_pixel_noise",
+      "valid_points_successful": {
+        "min": 84,
+        "median": 109.0,
+        "max": 134
+      },
+      "components": {
+        "alpha": {
+          "mean": 0.0016279536098258232,
+          "rmse": 0.003327717974950164,
+          "nrmse": 0.07204720757342375,
+          "nrmse_denominator": 0.046188021535170064,
+          "bias": 0.0018135472404043561,
+          "pearson_r": 0.9980782392097297
+        },
+        "beta": {
+          "mean": -0.0016849714227319924,
+          "rmse": 0.0033310731903657942,
+          "nrmse": 0.1153917601888822,
+          "nrmse_denominator": 0.02886751345948129,
+          "bias": 0.00011759735199194094,
+          "pearson_r": 0.9922633240037476
+        },
+        "theta": {
+          "mean": 0.12235988084690827,
+          "rmse": 0.14586693690050564,
+          "nrmse": 0.08421631528537309,
+          "nrmse_denominator": 1.7320508075688774,
+          "bias": 0.009182920283647715,
+          "pearson_r": 0.9967147907604922
+        },
+        "kappa": {
+          "mean": 0.0018061907065662019,
+          "rmse": 0.17829282796321105,
+          "nrmse": 0.03860152958217732,
+          "nrmse_denominator": 4.618802153517007,
+          "bias": 0.01457980598819542,
+          "pearson_r": 0.9992743209586107
+        }
+      },
+      "nrmse_definition": "RMSE/(half_range/sqrt(3))，仅 random truth；理论均匀分布分母，不使用样本经验标准差",
+      "e_tot": {
+        "mean": 0.010676644258469242,
+        "rmse": 0.001088284569439729,
+        "nrmse": null,
+        "nrmse_denominator": null,
+        "bias": 0.0009590425534084654,
+        "pearson_r": 0.9941777460736793,
+        "rmse_mm": 1.088284569439729,
+        "bias_mm": 0.9590425534084654
+      }
+    },
+    {
+      "condition_id": "sweep_pixel_noise_10",
+      "family": "sweep",
+      "n_trials_requested": 400,
+      "n_successful": 400,
+      "n_failed": 0,
+      "failure_counts": {},
+      "metric_status": "complete",
+      "metric_population": "status==ok；失败未删除且未重试",
+      "truth_mode": "random",
+      "noise_mode": "default",
+      "seed_stream": "sweep_pixel_noise",
+      "valid_points_successful": {
+        "min": 84,
+        "median": 109.0,
+        "max": 134
+      },
+      "components": {
+        "alpha": {
+          "mean": 0.0012160328882730726,
+          "rmse": 0.0037835085112251296,
+          "nrmse": 0.08191536215389007,
+          "nrmse_denominator": 0.046188021535170064,
+          "bias": 0.0014016265188516053,
+          "pearson_r": 0.9969622403726264
+        },
+        "beta": {
+          "mean": -0.0017451922515102337,
+          "rmse": 0.0037438077474368746,
+          "nrmse": 0.12968930464661316,
+          "nrmse_denominator": 0.02886751345948129,
+          "bias": 5.737652321370009e-05,
+          "pearson_r": 0.9902190222590488
+        },
+        "theta": {
+          "mean": 0.12323519333477398,
+          "rmse": 0.1520780272068414,
+          "nrmse": 0.08780228994569711,
+          "nrmse_denominator": 1.7320508075688774,
+          "bias": 0.010058232771513418,
+          "pearson_r": 0.9964254933099013
+        },
+        "kappa": {
+          "mean": 0.0025418598372068234,
+          "rmse": 0.18607375119481862,
+          "nrmse": 0.040286148878044485,
+          "nrmse_denominator": 4.618802153517007,
+          "bias": 0.015315475118836085,
+          "pearson_r": 0.9992141993822276
+        }
+      },
+      "nrmse_definition": "RMSE/(half_range/sqrt(3))，仅 random truth；理论均匀分布分母，不使用样本经验标准差",
+      "e_tot": {
+        "mean": 0.010880599788731092,
+        "rmse": 0.0012968620186070141,
+        "nrmse": null,
+        "nrmse_denominator": null,
+        "bias": 0.0011629980836703135,
+        "pearson_r": 0.9931145407593261,
+        "rmse_mm": 1.296862018607014,
+        "bias_mm": 1.1629980836703135
+      }
+    },
+    {
+      "condition_id": "sweep_pixel_noise_20",
+      "family": "sweep",
+      "n_trials_requested": 400,
+      "n_successful": 400,
+      "n_failed": 0,
+      "failure_counts": {},
+      "metric_status": "complete",
+      "metric_population": "status==ok；失败未删除且未重试",
+      "truth_mode": "random",
+      "noise_mode": "default",
+      "seed_stream": "sweep_pixel_noise",
+      "valid_points_successful": {
+        "min": 84,
+        "median": 109.0,
+        "max": 134
+      },
+      "components": {
+        "alpha": {
+          "mean": -0.00015293678597660205,
+          "rmse": 0.005648236149279347,
+          "nrmse": 0.12228789979623772,
+          "nrmse_denominator": 0.046188021535170064,
+          "bias": 3.265684460193166e-05,
+          "pearson_r": 0.9922747481757116
+        },
+        "beta": {
+          "mean": -0.0018639644017121382,
+          "rmse": 0.005238368925779136,
+          "nrmse": 0.18146242256478928,
+          "nrmse_denominator": 0.02886751345948129,
+          "bias": -6.139562698820478e-05,
+          "pearson_r": 0.9809914551272855
+        },
+        "theta": {
+          "mean": 0.12471699710340492,
+          "rmse": 0.17142357294943283,
+          "nrmse": 0.09897144598780248,
+          "nrmse_denominator": 1.7320508075688774,
+          "bias": 0.011540036540144351,
+          "pearson_r": 0.9954378906053373
+        },
+        "kappa": {
+          "mean": 0.004043573728368486,
+          "rmse": 0.21704843746336294,
+          "nrmse": 0.04699236517374759,
+          "nrmse_denominator": 4.618802153517007,
+          "bias": 0.01681718900999775,
+          "pearson_r": 0.9989548401276783
+        }
+      },
+      "nrmse_definition": "RMSE/(half_range/sqrt(3))，仅 random truth；理论均匀分布分母，不使用样本经验标准差",
+      "e_tot": {
+        "mean": 0.011645411633006968,
+        "rmse": 0.0020820611256308105,
+        "nrmse": null,
+        "nrmse_denominator": null,
+        "bias": 0.0019278099279461886,
+        "pearson_r": 0.9883198002826812,
+        "rmse_mm": 2.0820611256308106,
+        "bias_mm": 1.9278099279461887
+      }
+    },
+    {
+      "condition_id": "sweep_pixel_noise_30",
+      "family": "sweep",
+      "n_trials_requested": 400,
+      "n_successful": 400,
+      "n_failed": 0,
+      "failure_counts": {},
+      "metric_status": "complete",
+      "metric_population": "status==ok；失败未删除且未重试",
+      "truth_mode": "random",
+      "noise_mode": "default",
+      "seed_stream": "sweep_pixel_noise",
+      "valid_points_successful": {
+        "min": 84,
+        "median": 109.0,
+        "max": 134
+      },
+      "components": {
+        "alpha": {
+          "mean": -0.0022427995138513874,
+          "rmse": 0.008331638164505824,
+          "nrmse": 0.1803852576400499,
+          "nrmse_denominator": 0.046188021535170064,
+          "bias": -0.0020572058832728545,
+          "pearson_r": 0.9845156857579004
+        },
+        "beta": {
+          "mean": -0.001979432243598378,
+          "rmse": 0.007156415623964342,
+          "nrmse": 0.24790550921571938,
+          "nrmse_denominator": 0.02886751345948129,
+          "bias": -0.00017686346887444413,
+          "pearson_r": 0.9651331610152195
+        },
+        "theta": {
+          "mean": 0.1258340822239111,
+          "rmse": 0.1973528342818464,
+          "nrmse": 0.11394171199795962,
+          "nrmse_denominator": 1.7320508075688774,
+          "bias": 0.012657121660650559,
+          "pearson_r": 0.9939198071348121
+        },
+        "kappa": {
+          "mean": 0.0056253389949134204,
+          "rmse": 0.2643888011800832,
+          "nrmse": 0.05724185457451629,
+          "nrmse_denominator": 4.618802153517007,
+          "bias": 0.01839895427654262,
+          "pearson_r": 0.9985058099508359
+        }
+      },
+      "nrmse_definition": "RMSE/(half_range/sqrt(3))，仅 random truth；理论均匀分布分母，不使用样本经验标准差",
+      "e_tot": {
+        "mean": 0.012791408181574128,
+        "rmse": 0.00325324110514563,
+        "nrmse": null,
+        "nrmse_denominator": null,
+        "bias": 0.0030738064765133523,
+        "pearson_r": 0.9785325249491463,
+        "rmse_mm": 3.25324110514563,
+        "bias_mm": 3.073806476513352
+      }
+    },
+    {
+      "condition_id": "sweep_pixel_noise_40",
+      "family": "sweep",
+      "n_trials_requested": 400,
+      "n_successful": 400,
+      "n_failed": 0,
+      "failure_counts": {},
+      "metric_status": "complete",
+      "metric_population": "status==ok；失败未删除且未重试",
+      "truth_mode": "random",
+      "noise_mode": "default",
+      "seed_stream": "sweep_pixel_noise",
+      "valid_points_successful": {
+        "min": 84,
+        "median": 109.0,
+        "max": 134
+      },
+      "components": {
+        "alpha": {
+          "mean": -0.0050475917921024935,
+          "rmse": 0.01164142653704669,
+          "nrmse": 0.25204427793431844,
+          "nrmse_denominator": 0.046188021535170064,
+          "bias": -0.00486199816152396,
+          "pearson_r": 0.9739736795063542
+        },
+        "beta": {
+          "mean": -0.002102181221748094,
+          "rmse": 0.00924867890035134,
+          "nrmse": 0.32038363516597546,
+          "nrmse_denominator": 0.02886751345948129,
+          "bias": -0.0002996124470241604,
+          "pearson_r": 0.9433298937669609
+        },
+        "theta": {
+          "mean": 0.1270405073149008,
+          "rmse": 0.22818442293895508,
+          "nrmse": 0.13174233800868512,
+          "nrmse_denominator": 1.7320508075688774,
+          "bias": 0.013863546751640237,
+          "pearson_r": 0.9918286806296133
+        },
+        "kappa": {
+          "mean": 0.007652451041640367,
+          "rmse": 0.32462410255978724,
+          "nrmse": 0.07028317987437518,
+          "nrmse_denominator": 4.618802153517007,
+          "bias": 0.020426066323269598,
+          "pearson_r": 0.9978506067944473
+        }
+      },
+      "nrmse_definition": "RMSE/(half_range/sqrt(3))，仅 random truth；理论均匀分布分母，不使用样本经验标准差",
+      "e_tot": {
+        "mean": 0.01421567206291338,
+        "rmse": 0.004698183877785654,
+        "nrmse": null,
+        "nrmse_denominator": null,
+        "bias": 0.004497195346658137,
+        "pearson_r": 0.961474171989565,
+        "rmse_mm": 4.698183877785654,
+        "bias_mm": 4.497195346658137
+      }
+    },
+    {
+      "condition_id": "sweep_occlusion_00",
+      "family": "sweep",
+      "n_trials_requested": 400,
+      "n_successful": 400,
+      "n_failed": 0,
+      "failure_counts": {},
+      "metric_status": "complete",
+      "metric_population": "status==ok；失败未删除且未重试",
+      "truth_mode": "random",
+      "noise_mode": "default",
+      "seed_stream": "sweep_occlusion",
+      "valid_points_successful": {
+        "min": 118,
+        "median": 136.0,
+        "max": 145
+      },
+      "components": {
+        "alpha": {
+          "mean": 0.00032986913553308963,
+          "rmse": 0.003664859643328936,
+          "nrmse": 0.07934653881068089,
+          "nrmse_denominator": 0.046188021535170064,
+          "bias": 0.0017073953502206062,
+          "pearson_r": 0.997484108431044
+        },
+        "beta": {
+          "mean": 0.00020046771226493406,
+          "rmse": 0.0033237406743903968,
+          "nrmse": 0.11513775438454822,
+          "nrmse_denominator": 0.02886751345948129,
+          "bias": 8.450571524434833e-05,
+          "pearson_r": 0.9933514480640121
+        },
+        "theta": {
+          "mean": 0.1997661266833547,
+          "rmse": 0.1403431427181377,
+          "nrmse": 0.08102715122723486,
+          "nrmse_denominator": 1.7320508075688774,
+          "bias": 0.001334130532821837,
+          "pearson_r": 0.9969488517615016
+        },
+        "kappa": {
+          "mean": 0.01357792449503497,
+          "rmse": 0.1696633517234956,
+          "nrmse": 0.03673319317094037,
+          "nrmse_denominator": 4.618802153517007,
+          "bias": -0.00046721216120414964,
+          "pearson_r": 0.9994313611592595
+        }
+      },
+      "nrmse_definition": "RMSE/(half_range/sqrt(3))，仅 random truth；理论均匀分布分母，不使用样本经验标准差",
+      "e_tot": {
+        "mean": 0.010935096252903467,
+        "rmse": 0.0012346693917361445,
+        "nrmse": null,
+        "nrmse_denominator": null,
+        "bias": 0.001112678454201557,
+        "pearson_r": 0.9935512415523717,
+        "rmse_mm": 1.2346693917361444,
+        "bias_mm": 1.112678454201557
+      }
+    },
+    {
+      "condition_id": "sweep_occlusion_10",
+      "family": "sweep",
+      "n_trials_requested": 400,
+      "n_successful": 400,
+      "n_failed": 0,
+      "failure_counts": {},
+      "metric_status": "complete",
+      "metric_population": "status==ok；失败未删除且未重试",
+      "truth_mode": "random",
+      "noise_mode": "default",
+      "seed_stream": "sweep_occlusion",
+      "valid_points_successful": {
+        "min": 100,
+        "median": 121.0,
+        "max": 138
+      },
+      "components": {
+        "alpha": {
+          "mean": 0.0005161755281132395,
+          "rmse": 0.003910178371635428,
+          "nrmse": 0.08465784507911876,
+          "nrmse_denominator": 0.046188021535170064,
+          "bias": 0.0018937017428007558,
+          "pearson_r": 0.9971987436553943
+        },
+        "beta": {
+          "mean": 0.00030147787341265386,
+          "rmse": 0.003580872141474714,
+          "nrmse": 0.12404504968884346,
+          "nrmse_denominator": 0.02886751345948129,
+          "bias": 0.0001855158763920686,
+          "pearson_r": 0.9922506000573357
+        },
+        "theta": {
+          "mean": 0.20031471629871553,
+          "rmse": 0.14787360077904896,
+          "nrmse": 0.08537486321582316,
+          "nrmse_denominator": 1.7320508075688774,
+          "bias": 0.0018827201481827207,
+          "pearson_r": 0.9965899449587129
+        },
+        "kappa": {
+          "mean": 0.010815217059532216,
+          "rmse": 0.18137356854814543,
+          "nrmse": 0.039268529484433046,
+          "nrmse_denominator": 4.618802153517007,
+          "bias": -0.003229919596706947,
+          "pearson_r": 0.9993379328556329
+        }
+      },
+      "nrmse_definition": "RMSE/(half_range/sqrt(3))，仅 random truth；理论均匀分布分母，不使用样本经验标准差",
+      "e_tot": {
+        "mean": 0.010989923330505755,
+        "rmse": 0.0012366051298132528,
+        "nrmse": null,
+        "nrmse_denominator": null,
+        "bias": 0.0011104450969610972,
+        "pearson_r": 0.9930287317664911,
+        "rmse_mm": 1.2366051298132528,
+        "bias_mm": 1.1104450969610973
+      }
+    },
+    {
+      "condition_id": "sweep_occlusion_20",
+      "family": "sweep",
+      "n_trials_requested": 400,
+      "n_successful": 400,
+      "n_failed": 0,
+      "failure_counts": {},
+      "metric_status": "complete",
+      "metric_population": "status==ok；失败未删除且未重试",
+      "truth_mode": "random",
+      "noise_mode": "default",
+      "seed_stream": "sweep_occlusion",
+      "valid_points_successful": {
+        "min": 85,
+        "median": 110.0,
+        "max": 134
+      },
+      "components": {
+        "alpha": {
+          "mean": 0.0006372017594256131,
+          "rmse": 0.004228017783713345,
+          "nrmse": 0.09153927020870342,
+          "nrmse_denominator": 0.046188021535170064,
+          "bias": 0.00201472797411313,
+          "pearson_r": 0.9966920407694506
+        },
+        "beta": {
+          "mean": 0.0003896175232560282,
+          "rmse": 0.003723693528971602,
+          "nrmse": 0.1289925276798853,
+          "nrmse_denominator": 0.02886751345948129,
+          "bias": 0.0002736555262354427,
+          "pearson_r": 0.991634154049235
+        },
+        "theta": {
+          "mean": 0.19804172027220357,
+          "rmse": 0.1622430748468423,
+          "nrmse": 0.093671082936977,
+          "nrmse_denominator": 1.7320508075688774,
+          "bias": -0.00039027587832926467,
+          "pearson_r": 0.9958936144167764
+        },
+        "kappa": {
+          "mean": 0.0101339170711275,
+          "rmse": 0.19291076757150427,
+          "nrmse": 0.04176640634511949,
+          "nrmse_denominator": 4.618802153517007,
+          "bias": -0.003911219585111521,
+          "pearson_r": 0.9992445053158097
+        }
+      },
+      "nrmse_definition": "RMSE/(half_range/sqrt(3))，仅 random truth；理论均匀分布分母，不使用样本经验标准差",
+      "e_tot": {
+        "mean": 0.011033696089991451,
+        "rmse": 0.0012450664364239787,
+        "nrmse": null,
+        "nrmse_denominator": null,
+        "bias": 0.0011114617149408617,
+        "pearson_r": 0.9929148400110918,
+        "rmse_mm": 1.2450664364239787,
+        "bias_mm": 1.1114617149408617
+      }
+    },
+    {
+      "condition_id": "sweep_occlusion_30",
+      "family": "sweep",
+      "n_trials_requested": 400,
+      "n_successful": 400,
+      "n_failed": 0,
+      "failure_counts": {},
+      "metric_status": "complete",
+      "metric_population": "status==ok；失败未删除且未重试",
+      "truth_mode": "random",
+      "noise_mode": "default",
+      "seed_stream": "sweep_occlusion",
+      "valid_points_successful": {
+        "min": 66,
+        "median": 100.5,
+        "max": 133
+      },
+      "components": {
+        "alpha": {
+          "mean": 0.0008388111071427034,
+          "rmse": 0.004691301038711971,
+          "nrmse": 0.10156964690812229,
+          "nrmse_denominator": 0.046188021535170064,
+          "bias": 0.0022163373218302197,
+          "pearson_r": 0.9959067280059776
+        },
+        "beta": {
+          "mean": 0.0004965833074422274,
+          "rmse": 0.00410795603083522,
+          "nrmse": 0.14230377121331164,
+          "nrmse_denominator": 0.02886751345948129,
+          "bias": 0.0003806213104216425,
+          "pearson_r": 0.989827358397735
+        },
+        "theta": {
+          "mean": 0.20189919502847242,
+          "rmse": 0.17638879387094164,
+          "nrmse": 0.10183811762342156,
+          "nrmse_denominator": 1.7320508075688774,
+          "bias": 0.003467198877939587,
+          "pearson_r": 0.9951373880911254
+        },
+        "kappa": {
+          "mean": 0.008239780816663812,
+          "rmse": 0.2034875916467192,
+          "nrmse": 0.044056355930243235,
+          "nrmse_denominator": 4.618802153517007,
+          "bias": -0.005805355839575235,
+          "pearson_r": 0.9991515269910181
+        }
+      },
+      "nrmse_definition": "RMSE/(half_range/sqrt(3))，仅 random truth；理论均匀分布分母，不使用样本经验标准差",
+      "e_tot": {
+        "mean": 0.011014701917256222,
+        "rmse": 0.001256766343363472,
+        "nrmse": null,
+        "nrmse_denominator": null,
+        "bias": 0.0011139018099033224,
+        "pearson_r": 0.9925817764517777,
+        "rmse_mm": 1.2567663433634721,
+        "bias_mm": 1.1139018099033224
+      }
+    },
+    {
+      "condition_id": "sweep_occlusion_40",
+      "family": "sweep",
+      "n_trials_requested": 400,
+      "n_successful": 400,
+      "n_failed": 0,
+      "failure_counts": {},
+      "metric_status": "complete",
+      "metric_population": "status==ok；失败未删除且未重试",
+      "truth_mode": "random",
+      "noise_mode": "default",
+      "seed_stream": "sweep_occlusion",
+      "valid_points_successful": {
+        "min": 50,
+        "median": 91.0,
+        "max": 132
+      },
+      "components": {
+        "alpha": {
+          "mean": 0.001277599328288502,
+          "rmse": 0.005613934560286345,
+          "nrmse": 0.12154524860978493,
+          "nrmse_denominator": 0.046188021535170064,
+          "bias": 0.002655125542976019,
+          "pearson_r": 0.9941401427673725
+        },
+        "beta": {
+          "mean": 0.0005414814612971302,
+          "rmse": 0.004560070244964554,
+          "nrmse": 0.15796546700723327,
+          "nrmse_denominator": 0.02886751345948129,
+          "bias": 0.00042551946427654447,
+          "pearson_r": 0.9874961129884371
+        },
+        "theta": {
+          "mean": 0.20170519665594164,
+          "rmse": 0.19209540622152269,
+          "nrmse": 0.11090633449208663,
+          "nrmse_denominator": 1.7320508075688774,
+          "bias": 0.0032732005054087795,
+          "pearson_r": 0.9942439594760065
+        },
+        "kappa": {
+          "mean": 0.011844532780597552,
+          "rmse": 0.21438573296661342,
+          "nrmse": 0.04641587273950855,
+          "nrmse_denominator": 4.618802153517007,
+          "bias": -0.0022006038756415282,
+          "pearson_r": 0.9990410954785872
+        }
+      },
+      "nrmse_definition": "RMSE/(half_range/sqrt(3))，仅 random truth；理论均匀分布分母，不使用样本经验标准差",
+      "e_tot": {
+        "mean": 0.010994466010953554,
+        "rmse": 0.001267626678010252,
+        "nrmse": null,
+        "nrmse_denominator": null,
+        "bias": 0.0011159117807303229,
+        "pearson_r": 0.9922128836123126,
+        "rmse_mm": 1.267626678010252,
+        "bias_mm": 1.115911780730323
+      }
+    },
+    {
+      "condition_id": "sweep_occlusion_50",
+      "family": "sweep",
+      "n_trials_requested": 400,
+      "n_successful": 400,
+      "n_failed": 0,
+      "failure_counts": {},
+      "metric_status": "complete",
+      "metric_population": "status==ok；失败未删除且未重试",
+      "truth_mode": "random",
+      "noise_mode": "default",
+      "seed_stream": "sweep_occlusion",
+      "valid_points_successful": {
+        "min": 40,
+        "median": 83.5,
+        "max": 129
+      },
+      "components": {
+        "alpha": {
+          "mean": 0.001904219032537088,
+          "rmse": 0.00647877437306559,
+          "nrmse": 0.14026957981156002,
+          "nrmse_denominator": 0.046188021535170064,
+          "bias": 0.0032817452472246045,
+          "pearson_r": 0.992518374296088
+        },
+        "beta": {
+          "mean": 0.0005711329703253157,
+          "rmse": 0.005237419865364814,
+          "nrmse": 0.1814295461476481,
+          "nrmse_denominator": 0.02886751345948129,
+          "bias": 0.0004551709733047304,
+          "pearson_r": 0.9836026236599138
+        },
+        "theta": {
+          "mean": 0.2041788635588671,
+          "rmse": 0.21835818959646194,
+          "nrmse": 0.12606915954327663,
+          "nrmse_denominator": 1.7320508075688774,
+          "bias": 0.0057468674083342615,
+          "pearson_r": 0.9926006794853977
+        },
+        "kappa": {
+          "mean": 0.009919796398908685,
+          "rmse": 0.2375375613504918,
+          "nrmse": 0.051428390620632626,
+          "nrmse_denominator": 4.618802153517007,
+          "bias": -0.004125340257330421,
+          "pearson_r": 0.9988055724126539
+        }
+      },
+      "nrmse_definition": "RMSE/(half_range/sqrt(3))，仅 random truth；理论均匀分布分母，不使用样本经验标准差",
+      "e_tot": {
+        "mean": 0.010935875776637936,
+        "rmse": 0.001282478937034394,
+        "nrmse": null,
+        "nrmse_denominator": null,
+        "bias": 0.0011207510989678735,
+        "pearson_r": 0.9916488676596674,
+        "rmse_mm": 1.2824789370343939,
+        "bias_mm": 1.1207510989678735
+      }
+    },
+    {
+      "condition_id": "sweep_n_points_025",
+      "family": "sweep",
+      "n_trials_requested": 400,
+      "n_successful": 398,
+      "n_failed": 2,
+      "failure_counts": {
+        "insufficient_valid_points": 2
+      },
+      "metric_status": "partial_with_failures",
+      "metric_population": "status==ok；失败未删除且未重试",
+      "truth_mode": "random",
+      "noise_mode": "default",
+      "seed_stream": "sweep_n_points",
+      "valid_points_successful": {
+        "min": 12,
+        "median": 18.0,
+        "max": 24
+      },
+      "components": {
+        "alpha": {
+          "mean": 0.005443429370974718,
+          "rmse": 0.010302455826437358,
+          "nrmse": 0.22305471167654387,
+          "nrmse_denominator": 0.046188021535170064,
+          "bias": 0.0033577750364876375,
+          "pearson_r": 0.9779289892444346
+        },
+        "beta": {
+          "mean": 0.000907476574067145,
+          "rmse": 0.01002760340067319,
+          "nrmse": 0.34736637136232834,
+          "nrmse_denominator": 0.02886751345948129,
+          "bias": 0.0010848182134430135,
+          "pearson_r": 0.9389418222191976
+        },
+        "theta": {
+          "mean": -0.17401105811039247,
+          "rmse": 0.506083563755462,
+          "nrmse": 0.2921874817666611,
+          "nrmse_denominator": 1.7320508075688774,
+          "bias": -0.016421856735865978,
+          "pearson_r": 0.9622850432848716
+        },
+        "kappa": {
+          "mean": 0.11530180710219604,
+          "rmse": 0.7472939097689879,
+          "nrmse": 0.16179387748833488,
+          "nrmse_denominator": 4.618802153517007,
+          "bias": -0.006192508617575174,
+          "pearson_r": 0.9871190704212676
+        }
+      },
+      "nrmse_definition": "RMSE/(half_range/sqrt(3))，仅 random truth；理论均匀分布分母，不使用样本经验标准差",
+      "e_tot": {
+        "mean": 0.009578643225785336,
+        "rmse": 0.0014243285991103318,
+        "nrmse": null,
+        "nrmse_denominator": null,
+        "bias": 0.0011158434954187321,
+        "pearson_r": 0.9736593427566543,
+        "rmse_mm": 1.4243285991103318,
+        "bias_mm": 1.1158434954187322
+      }
+    },
+    {
+      "condition_id": "sweep_n_points_050",
+      "family": "sweep",
+      "n_trials_requested": 400,
+      "n_successful": 400,
+      "n_failed": 0,
+      "failure_counts": {},
+      "metric_status": "complete",
+      "metric_population": "status==ok；失败未删除且未重试",
+      "truth_mode": "random",
+      "noise_mode": "default",
+      "seed_stream": "sweep_n_points",
+      "valid_points_successful": {
+        "min": 25,
+        "median": 36.0,
+        "max": 46
+      },
+      "components": {
+        "alpha": {
+          "mean": 0.00433325579470583,
+          "rmse": 0.0066546127798027994,
+          "nrmse": 0.14407659299144512,
+          "nrmse_denominator": 0.046188021535170064,
+          "bias": 0.00243232685747905,
+          "pearson_r": 0.990957449937254
+        },
+        "beta": {
+          "mean": -0.0005422303610591638,
+          "rmse": 0.006738555979685561,
+          "nrmse": 0.23343042652924925,
+          "nrmse_denominator": 0.02886751345948129,
+          "bias": -0.00017728650072226397,
+          "pearson_r": 0.9709834506552112
+        },
+        "theta": {
+          "mean": -0.16167680825848277,
+          "rmse": 0.2962458384303099,
+          "nrmse": 0.1710376145640458,
+          "nrmse_denominator": 1.7320508075688774,
+          "bias": -0.0015632624964362603,
+          "pearson_r": 0.9869382844203066
+        },
+        "kappa": {
+          "mean": 0.11725418316768428,
+          "rmse": 0.41177673179799185,
+          "nrmse": 0.08915227760609809,
+          "nrmse_denominator": 4.618802153517007,
+          "bias": -0.011828424838453302,
+          "pearson_r": 0.9960102780336016
+        }
+      },
+      "nrmse_definition": "RMSE/(half_range/sqrt(3))，仅 random truth；理论均匀分布分母，不使用样本经验标准差",
+      "e_tot": {
+        "mean": 0.01023282763833005,
+        "rmse": 0.0013437298862716367,
+        "nrmse": null,
+        "nrmse_denominator": null,
+        "bias": 0.001152831489206105,
+        "pearson_r": 0.9839444477897535,
+        "rmse_mm": 1.3437298862716367,
+        "bias_mm": 1.1528314892061051
+      }
+    },
+    {
+      "condition_id": "sweep_n_points_075",
+      "family": "sweep",
+      "n_trials_requested": 400,
+      "n_successful": 400,
+      "n_failed": 0,
+      "failure_counts": {},
+      "metric_status": "complete",
+      "metric_population": "status==ok；失败未删除且未重试",
+      "truth_mode": "random",
+      "noise_mode": "default",
+      "seed_stream": "sweep_n_points",
+      "valid_points_successful": {
+        "min": 41,
+        "median": 55.0,
+        "max": 68
+      },
+      "components": {
+        "alpha": {
+          "mean": 0.004149082190567186,
+          "rmse": 0.005387273142906283,
+          "nrmse": 0.11663788497206189,
+          "nrmse_denominator": 0.046188021535170064,
+          "bias": 0.0022481532533404074,
+          "pearson_r": 0.9943692262800587
+        },
+        "beta": {
+          "mean": -0.0006648316517031782,
+          "rmse": 0.005315784068671135,
+          "nrmse": 0.18414416178007223,
+          "nrmse_denominator": 0.02886751345948129,
+          "bias": -0.0002998877913662787,
+          "pearson_r": 0.9821055444914721
+        },
+        "theta": {
+          "mean": -0.16096760808604976,
+          "rmse": 0.19351259131048382,
+          "nrmse": 0.11172454668468985,
+          "nrmse_denominator": 1.7320508075688774,
+          "bias": -0.0008540623240032419,
+          "pearson_r": 0.9940848174457051
+        },
+        "kappa": {
+          "mean": 0.14384898856305806,
+          "rmse": 0.28688301599015387,
+          "nrmse": 0.06211199494044264,
+          "nrmse_denominator": 4.618802153517007,
+          "bias": 0.014766380556920405,
+          "pearson_r": 0.9980725547100414
+        }
+      },
+      "nrmse_definition": "RMSE/(half_range/sqrt(3))，仅 random truth；理论均匀分布分母，不使用样本经验标准差",
+      "e_tot": {
+        "mean": 0.010724517846337695,
+        "rmse": 0.0012912308736296786,
+        "nrmse": null,
+        "nrmse_denominator": null,
+        "bias": 0.001137321968895211,
+        "pearson_r": 0.990636058661884,
+        "rmse_mm": 1.2912308736296785,
+        "bias_mm": 1.137321968895211
+      }
+    },
+    {
+      "condition_id": "sweep_n_points_100",
+      "family": "sweep",
+      "n_trials_requested": 400,
+      "n_successful": 400,
+      "n_failed": 0,
+      "failure_counts": {},
+      "metric_status": "complete",
+      "metric_population": "status==ok；失败未删除且未重试",
+      "truth_mode": "random",
+      "noise_mode": "default",
+      "seed_stream": "sweep_n_points",
+      "valid_points_successful": {
+        "min": 56,
+        "median": 72.0,
+        "max": 92
+      },
+      "components": {
+        "alpha": {
+          "mean": 0.0037659367445828902,
+          "rmse": 0.004669628567846363,
+          "nrmse": 0.1011004241498124,
+          "nrmse_denominator": 0.046188021535170064,
+          "bias": 0.0018650078073561122,
+          "pearson_r": 0.9956644066535343
+        },
+        "beta": {
+          "mean": -0.00021234734094534102,
+          "rmse": 0.004783284282588258,
+          "nrmse": 0.16569782808977018,
+          "nrmse_denominator": 0.02886751345948129,
+          "bias": 0.00015259651939155918,
+          "pearson_r": 0.9860142097741044
+        },
+        "theta": {
+          "mean": -0.16189547330735185,
+          "rmse": 0.18525125091392453,
+          "nrmse": 0.10695485958286922,
+          "nrmse_denominator": 1.7320508075688774,
+          "bias": -0.0017819275453053573,
+          "pearson_r": 0.9945767880931847
+        },
+        "kappa": {
+          "mean": 0.1359692111865985,
+          "rmse": 0.24454339140782574,
+          "nrmse": 0.05294519732169457,
+          "nrmse_denominator": 4.618802153517007,
+          "bias": 0.0068866031804608995,
+          "pearson_r": 0.9985964535751352
+        }
+      },
+      "nrmse_definition": "RMSE/(half_range/sqrt(3))，仅 random truth；理论均匀分布分母，不使用样本经验标准差",
+      "e_tot": {
+        "mean": 0.010722670787047948,
+        "rmse": 0.0012552096007217468,
+        "nrmse": null,
+        "nrmse_denominator": null,
+        "bias": 0.0011194231823451752,
+        "pearson_r": 0.9918211023052239,
+        "rmse_mm": 1.2552096007217468,
+        "bias_mm": 1.1194231823451752
+      }
+    },
+    {
+      "condition_id": "sweep_n_points_150",
+      "family": "sweep",
+      "n_trials_requested": 400,
+      "n_successful": 400,
+      "n_failed": 0,
+      "failure_counts": {},
+      "metric_status": "complete",
+      "metric_population": "status==ok；失败未删除且未重试",
+      "truth_mode": "random",
+      "noise_mode": "default",
+      "seed_stream": "sweep_n_points",
+      "valid_points_successful": {
+        "min": 86,
+        "median": 110.0,
+        "max": 135
+      },
+      "components": {
+        "alpha": {
+          "mean": 0.003635677815959127,
+          "rmse": 0.004257951802214268,
+          "nrmse": 0.09218736072018224,
+          "nrmse_denominator": 0.046188021535170064,
+          "bias": 0.0017347488787323477,
+          "pearson_r": 0.996454625614169
+        },
+        "beta": {
+          "mean": -8.786680448011116e-05,
+          "rmse": 0.004008664048996019,
+          "nrmse": 0.1388641960667176,
+          "nrmse_denominator": 0.02886751345948129,
+          "bias": 0.00027707705585678857,
+          "pearson_r": 0.989881254341164
+        },
+        "theta": {
+          "mean": -0.15731394933662324,
+          "rmse": 0.1556075289578649,
+          "nrmse": 0.08984004873175577,
+          "nrmse_denominator": 1.7320508075688774,
+          "bias": 0.002799596425423291,
+          "pearson_r": 0.9961758208410311
+        },
+        "kappa": {
+          "mean": 0.13393365799652215,
+          "rmse": 0.20582226877980905,
+          "nrmse": 0.044561828356965844,
+          "nrmse_denominator": 4.618802153517007,
+          "bias": 0.004851049990384562,
+          "pearson_r": 0.999033805832394
+        }
+      },
+      "nrmse_definition": "RMSE/(half_range/sqrt(3))，仅 random truth；理论均匀分布分母，不使用样本经验标准差",
+      "e_tot": {
+        "mean": 0.010776409172453255,
+        "rmse": 0.0012745708552661461,
+        "nrmse": null,
+        "nrmse_denominator": null,
+        "bias": 0.0011349496871853261,
+        "pearson_r": 0.9912321849734665,
+        "rmse_mm": 1.274570855266146,
+        "bias_mm": 1.1349496871853262
+      }
+    },
+    {
+      "condition_id": "sweep_n_points_200",
+      "family": "sweep",
+      "n_trials_requested": 400,
+      "n_successful": 400,
+      "n_failed": 0,
+      "failure_counts": {},
+      "metric_status": "complete",
+      "metric_population": "status==ok；失败未删除且未重试",
+      "truth_mode": "random",
+      "noise_mode": "default",
+      "seed_stream": "sweep_n_points",
+      "valid_points_successful": {
+        "min": 114,
+        "median": 147.0,
+        "max": 179
+      },
+      "components": {
+        "alpha": {
+          "mean": 0.0034772099553134284,
+          "rmse": 0.0032622821253900846,
+          "nrmse": 0.07063047987249262,
+          "nrmse_denominator": 0.046188021535170064,
+          "bias": 0.001576281018086649,
+          "pearson_r": 0.9980743470924613
+        },
+        "beta": {
+          "mean": -0.00019038155879270012,
+          "rmse": 0.003231039408535861,
+          "nrmse": 0.11192648833682811,
+          "nrmse_denominator": 0.02886751345948129,
+          "bias": 0.00017456230154419992,
+          "pearson_r": 0.9933174085481086
+        },
+        "theta": {
+          "mean": -0.1782218254212931,
+          "rmse": 0.14403958259558897,
+          "nrmse": 0.08316129178552462,
+          "nrmse_denominator": 1.7320508075688774,
+          "bias": -0.018108279659246617,
+          "pearson_r": 0.9967695456813587
+        },
+        "kappa": {
+          "mean": 0.1358473982918049,
+          "rmse": 0.17267872890913996,
+          "nrmse": 0.037386041482130386,
+          "nrmse_denominator": 4.618802153517007,
+          "bias": 0.006764790285667284,
+          "pearson_r": 0.9993200002056328
+        }
+      },
+      "nrmse_definition": "RMSE/(half_range/sqrt(3))，仅 random truth；理论均匀分布分母，不使用样本经验标准差",
+      "e_tot": {
+        "mean": 0.010861247754555546,
+        "rmse": 0.0012577564388384559,
+        "nrmse": null,
+        "nrmse_denominator": null,
+        "bias": 0.0011368088389365058,
+        "pearson_r": 0.993338867125514,
+        "rmse_mm": 1.257756438838456,
+        "bias_mm": 1.1368088389365059
+      }
+    },
+    {
+      "condition_id": "sweep_n_points_300",
+      "family": "sweep",
+      "n_trials_requested": 400,
+      "n_successful": 400,
+      "n_failed": 0,
+      "failure_counts": {},
+      "metric_status": "complete",
+      "metric_population": "status==ok；失败未删除且未重试",
+      "truth_mode": "random",
+      "noise_mode": "default",
+      "seed_stream": "sweep_n_points",
+      "valid_points_successful": {
+        "min": 188,
+        "median": 220.0,
+        "max": 273
+      },
+      "components": {
+        "alpha": {
+          "mean": 0.0033574743898039648,
+          "rmse": 0.003148645216788511,
+          "nrmse": 0.06817016863108029,
+          "nrmse_denominator": 0.046188021535170064,
+          "bias": 0.001456545452577187,
+          "pearson_r": 0.9981851789330805
+        },
+        "beta": {
+          "mean": -0.00022253613905153313,
+          "rmse": 0.003039983574697667,
+          "nrmse": 0.10530812011102432,
+          "nrmse_denominator": 0.02886751345948129,
+          "bias": 0.00014240772128536677,
+          "pearson_r": 0.9940766032412204
+        },
+        "theta": {
+          "mean": -0.16294092874208319,
+          "rmse": 0.1297424058106403,
+          "nrmse": 0.07490681292008285,
+          "nrmse_denominator": 1.7320508075688774,
+          "bias": -0.0028273829800367152,
+          "pearson_r": 0.9973418351961759
+        },
+        "kappa": {
+          "mean": 0.13250778457687995,
+          "rmse": 0.1527356522629648,
+          "nrmse": 0.03306823873082842,
+          "nrmse_denominator": 4.618802153517007,
+          "bias": 0.003425176570742325,
+          "pearson_r": 0.9994765138387125
+        }
+      },
+      "nrmse_definition": "RMSE/(half_range/sqrt(3))，仅 random truth；理论均匀分布分母，不使用样本经验标准差",
+      "e_tot": {
+        "mean": 0.010949308880569313,
+        "rmse": 0.0012350250962490678,
+        "nrmse": null,
+        "nrmse_denominator": null,
+        "bias": 0.0011354302023937456,
+        "pearson_r": 0.9949164700451492,
+        "rmse_mm": 1.2350250962490679,
+        "bias_mm": 1.1354302023937457
+      }
+    },
+    {
+      "condition_id": "detection_depth_0001",
+      "family": "detection",
+      "n_trials_requested": 400,
+      "n_successful": 400,
+      "n_failed": 0,
+      "failure_counts": {},
+      "metric_status": "complete",
+      "metric_population": "status==ok；失败未删除且未重试",
+      "truth_mode": "zero",
+      "noise_mode": "default",
+      "seed_stream": "detection",
+      "valid_points_successful": {
+        "min": 90,
+        "median": 109.0,
+        "max": 135
+      },
+      "components": {
+        "alpha": {
+          "mean": -0.0003834321898594997,
+          "rmse": 0.0026299967508060114,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": -0.0003834321898594997,
+          "pearson_r": null
+        },
+        "beta": {
+          "mean": -0.00027004562254006893,
+          "rmse": 0.0024115899715112287,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": -0.00027004562254006893,
+          "pearson_r": null
+        },
+        "theta": {
+          "mean": 0.0026026376703491548,
+          "rmse": 0.07037591503286042,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": 0.0026026376703491548,
+          "pearson_r": null
+        },
+        "kappa": {
+          "mean": 3.738575490234791e-05,
+          "rmse": 0.102091253254723,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": 3.738575490234791e-05,
+          "pearson_r": null
+        }
+      },
+      "nrmse_definition": "nRMSE 不适用于 single/zero truth",
+      "e_tot": {
+        "mean": 0.0030188944881946165,
+        "rmse": 0.003029377679210047,
+        "nrmse": null,
+        "nrmse_denominator": null,
+        "bias": 0.003018894488194228,
+        "pearson_r": 0.011384145062161918,
+        "rmse_mm": 3.029377679210047,
+        "bias_mm": 3.018894488194228
+      },
+      "detection": {
+        "alpha": {
+          "mean_native": -0.0003834321898594997,
+          "rmse_native": 0.0026299967508060114,
+          "std_native": 0.002605154455954228,
+          "limit_native": 0.005210308911908456,
+          "mean_report": -0.03834321898594997,
+          "rmse_report": 0.2629996750806011,
+          "std_report": 0.26051544559542283,
+          "limit_report": 0.5210308911908457,
+          "report_unit": "percent",
+          "alpha_beta_percent_conversion": "native*100"
+        },
+        "beta": {
+          "mean_native": -0.00027004562254006893,
+          "rmse_native": 0.0024115899715112287,
+          "std_native": 0.0023994238139682764,
+          "limit_native": 0.004798847627936553,
+          "mean_report": -0.02700456225400689,
+          "rmse_report": 0.24115899715112288,
+          "std_report": 0.23994238139682764,
+          "limit_report": 0.4798847627936553,
+          "report_unit": "percent",
+          "alpha_beta_percent_conversion": "native*100"
+        },
+        "theta": {
+          "mean_native": 0.0026026376703491548,
+          "rmse_native": 0.07037591503286042,
+          "std_native": 0.07041584816681468,
+          "limit_native": 0.14083169633362935,
+          "mean_report": 0.0026026376703491548,
+          "rmse_report": 0.07037591503286042,
+          "std_report": 0.07041584816681468,
+          "limit_report": 0.14083169633362935,
+          "report_unit": "m^-1",
+          "alpha_beta_percent_conversion": "not_applicable"
+        },
+        "kappa": {
+          "mean_native": 3.738575490234791e-05,
+          "rmse_native": 0.102091253254723,
+          "std_native": 0.10221910024335827,
+          "limit_native": 0.20443820048671654,
+          "mean_report": 3.738575490234791e-05,
+          "rmse_report": 0.102091253254723,
+          "std_report": 0.10221910024335827,
+          "limit_report": 0.20443820048671654,
+          "report_unit": "m^-1",
+          "alpha_beta_percent_conversion": "not_applicable"
+        },
+        "definition": "2*sample_std(ddof=1)；zero truth 且 nuisance=off；nRMSE 因真值标准差为零而不定义",
+        "validated_detection_threshold": false,
+        "interpretation": "2×SD 仅描述零形变估计离散度，不是经过独立验证的检测阈值",
+        "e_tot_noise_floor_mm": 3.0188944881946167
+      }
+    },
+    {
+      "condition_id": "detection_depth_0002",
+      "family": "detection",
+      "n_trials_requested": 400,
+      "n_successful": 400,
+      "n_failed": 0,
+      "failure_counts": {},
+      "metric_status": "complete",
+      "metric_population": "status==ok；失败未删除且未重试",
+      "truth_mode": "zero",
+      "noise_mode": "default",
+      "seed_stream": "detection",
+      "valid_points_successful": {
+        "min": 90,
+        "median": 109.0,
+        "max": 135
+      },
+      "components": {
+        "alpha": {
+          "mean": -0.0003940749230562095,
+          "rmse": 0.0028047533391752596,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": -0.0003940749230562095,
+          "pearson_r": null
+        },
+        "beta": {
+          "mean": -0.00032702651869497375,
+          "rmse": 0.003265327306811139,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": -0.00032702651869497375,
+          "pearson_r": null
+        },
+        "theta": {
+          "mean": 0.004128666944174091,
+          "rmse": 0.12222167937416804,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": 0.004128666944174091,
+          "pearson_r": null
+        },
+        "kappa": {
+          "mean": 0.004329898066944718,
+          "rmse": 0.1759209186933459,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": 0.004329898066944718,
+          "pearson_r": null
+        }
+      },
+      "nrmse_definition": "nRMSE 不适用于 single/zero truth",
+      "e_tot": {
+        "mean": 0.004543951451497565,
+        "rmse": 0.004569974634501869,
+        "nrmse": null,
+        "nrmse_denominator": null,
+        "bias": 0.004543951451497176,
+        "pearson_r": 0.01834363170807901,
+        "rmse_mm": 4.569974634501869,
+        "bias_mm": 4.5439514514971755
+      },
+      "detection": {
+        "alpha": {
+          "mean_native": -0.0003940749230562095,
+          "rmse_native": 0.0028047533391752596,
+          "std_native": 0.0027804087704796955,
+          "limit_native": 0.005560817540959391,
+          "mean_report": -0.03940749230562095,
+          "rmse_report": 0.28047533391752594,
+          "std_report": 0.27804087704796954,
+          "limit_report": 0.5560817540959391,
+          "report_unit": "percent",
+          "alpha_beta_percent_conversion": "native*100"
+        },
+        "beta": {
+          "mean_native": -0.00032702651869497375,
+          "rmse_native": 0.003265327306811139,
+          "std_native": 0.0032529787508621443,
+          "limit_native": 0.0065059575017242886,
+          "mean_report": -0.032702651869497376,
+          "rmse_report": 0.32653273068111394,
+          "std_report": 0.32529787508621444,
+          "limit_report": 0.6505957501724289,
+          "report_unit": "percent",
+          "alpha_beta_percent_conversion": "native*100"
+        },
+        "theta": {
+          "mean_native": 0.004128666944174091,
+          "rmse_native": 0.12222167937416804,
+          "std_native": 0.12230490276930661,
+          "limit_native": 0.24460980553861322,
+          "mean_report": 0.004128666944174091,
+          "rmse_report": 0.12222167937416804,
+          "std_report": 0.12230490276930661,
+          "limit_report": 0.24460980553861322,
+          "report_unit": "m^-1",
+          "alpha_beta_percent_conversion": "not_applicable"
+        },
+        "kappa": {
+          "mean_native": 0.004329898066944718,
+          "rmse_native": 0.1759209186933459,
+          "std_native": 0.17608787284776545,
+          "limit_native": 0.3521757456955309,
+          "mean_report": 0.004329898066944718,
+          "rmse_report": 0.1759209186933459,
+          "std_report": 0.17608787284776545,
+          "limit_report": 0.3521757456955309,
+          "report_unit": "m^-1",
+          "alpha_beta_percent_conversion": "not_applicable"
+        },
+        "definition": "2*sample_std(ddof=1)；zero truth 且 nuisance=off；nRMSE 因真值标准差为零而不定义",
+        "validated_detection_threshold": false,
+        "interpretation": "2×SD 仅描述零形变估计离散度，不是经过独立验证的检测阈值",
+        "e_tot_noise_floor_mm": 4.543951451497565
+      }
+    },
+    {
+      "condition_id": "detection_depth_0004",
+      "family": "detection",
+      "n_trials_requested": 400,
+      "n_successful": 400,
+      "n_failed": 0,
+      "failure_counts": {},
+      "metric_status": "complete",
+      "metric_population": "status==ok；失败未删除且未重试",
+      "truth_mode": "zero",
+      "noise_mode": "default",
+      "seed_stream": "detection",
+      "valid_points_successful": {
+        "min": 90,
+        "median": 109.0,
+        "max": 135
+      },
+      "components": {
+        "alpha": {
+          "mean": -0.0004958726213282667,
+          "rmse": 0.0035910670533939827,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": -0.0004958726213282667,
+          "pearson_r": null
+        },
+        "beta": {
+          "mean": -0.0004026223404943952,
+          "rmse": 0.005605731494725435,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": -0.0004026223404943952,
+          "pearson_r": null
+        },
+        "theta": {
+          "mean": 0.00731694679640269,
+          "rmse": 0.23313439545339446,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": 0.00731694679640269,
+          "pearson_r": null
+        },
+        "kappa": {
+          "mean": 0.02469188803521086,
+          "rmse": 0.33812492653862647,
+          "nrmse": null,
+          "nrmse_denominator": null,
+          "bias": 0.02469188803521086,
+          "pearson_r": null
+        }
+      },
+      "nrmse_definition": "nRMSE 不适用于 single/zero truth",
+      "e_tot": {
+        "mean": 0.008168426132297915,
+        "rmse": 0.008229139676327078,
+        "nrmse": null,
+        "nrmse_denominator": null,
+        "bias": 0.008168426132297527,
+        "pearson_r": 0.020771813088883533,
+        "rmse_mm": 8.229139676327078,
+        "bias_mm": 8.168426132297526
+      },
+      "detection": {
+        "alpha": {
+          "mean_native": -0.0004958726213282667,
+          "rmse_native": 0.0035910670533939827,
+          "std_native": 0.003561120170333721,
+          "limit_native": 0.007122240340667442,
+          "mean_report": -0.049587262132826666,
+          "rmse_report": 0.35910670533939826,
+          "std_report": 0.35611201703337214,
+          "limit_report": 0.7122240340667443,
+          "report_unit": "percent",
+          "alpha_beta_percent_conversion": "native*100"
+        },
+        "beta": {
+          "mean_native": -0.0004026223404943952,
+          "rmse_native": 0.005605731494725435,
+          "std_native": 0.005598256159014728,
+          "limit_native": 0.011196512318029456,
+          "mean_report": -0.04026223404943952,
+          "rmse_report": 0.5605731494725436,
+          "std_report": 0.5598256159014727,
+          "limit_report": 1.1196512318029455,
+          "report_unit": "percent",
+          "alpha_beta_percent_conversion": "native*100"
+        },
+        "theta": {
+          "mean_native": 0.00731694679640269,
+          "rmse_native": 0.23313439545339446,
+          "std_native": 0.23331136731478402,
+          "limit_native": 0.46662273462956805,
+          "mean_report": 0.00731694679640269,
+          "rmse_report": 0.23313439545339446,
+          "std_report": 0.23331136731478402,
+          "limit_report": 0.46662273462956805,
+          "report_unit": "m^-1",
+          "alpha_beta_percent_conversion": "not_applicable"
+        },
+        "kappa": {
+          "mean_native": 0.02469188803521086,
+          "rmse_native": 0.33812492653862647,
+          "std_native": 0.33764446697258516,
+          "limit_native": 0.6752889339451703,
+          "mean_report": 0.02469188803521086,
+          "rmse_report": 0.33812492653862647,
+          "std_report": 0.33764446697258516,
+          "limit_report": 0.6752889339451703,
+          "report_unit": "m^-1",
+          "alpha_beta_percent_conversion": "not_applicable"
+        },
+        "definition": "2*sample_std(ddof=1)；zero truth 且 nuisance=off；nRMSE 因真值标准差为零而不定义",
+        "validated_detection_threshold": false,
+        "interpretation": "2×SD 仅描述零形变估计离散度，不是经过独立验证的检测阈值",
+        "e_tot_noise_floor_mm": 8.168426132297915
+      }
+    },
+    {
+      "condition_id": "ablation_translation_only",
+      "family": "ablation",
+      "n_trials_requested": 400,
+      "n_successful": 400,
+      "n_failed": 0,
+      "failure_counts": {},
+      "metric_status": "complete",
+      "metric_population": "status==ok；失败未删除且未重试",
+      "truth_mode": "random",
+      "noise_mode": "default",
+      "seed_stream": "main",
+      "valid_points_successful": {
+        "min": 90,
+        "median": 110.0,
+        "max": 133
+      },
+      "components": {
+        "alpha": {
+          "mean": -0.02424262753839082,
+          "rmse": 0.03962204955583555,
+          "nrmse": 0.857842536633988,
+          "nrmse_denominator": 0.046188021535170064,
+          "bias": -0.025830640105282746,
+          "pearson_r": 0.836101485453331
+        },
+        "beta": {
+          "mean": 0.0009673971173101152,
+          "rmse": 0.010034835042178612,
+          "nrmse": 0.3476168827725186,
+          "nrmse_denominator": 0.02886751345948129,
+          "bias": 0.0008332477813643141,
+          "pearson_r": 0.9431923053648965
+        },
+        "theta": {
+          "mean": 0.11934959593920053,
+          "rmse": 1.2257972633945375,
+          "nrmse": 0.7077143799927428,
+          "nrmse_denominator": 1.7320508075688774,
+          "bias": 0.07655144859661035,
+          "pearson_r": 0.8271397349408696
+        },
+        "kappa": {
+          "mean": -0.20516347626823983,
+          "rmse": 0.9556127246485279,
+          "nrmse": 0.2068962239313222,
+          "nrmse_denominator": 4.618802153517007,
+          "bias": 0.02685354995223842,
+          "pearson_r": 0.9775266122770047
+        }
+      },
+      "nrmse_definition": "RMSE/(half_range/sqrt(3))，仅 random truth；理论均匀分布分母，不使用样本经验标准差",
+      "e_tot": {
+        "mean": 0.02162759859723107,
+        "rmse": 0.014134045025211196,
+        "nrmse": null,
+        "nrmse_denominator": null,
+        "bias": 0.012257217861537021,
+        "pearson_r": 0.3137272401089487,
+        "rmse_mm": 14.134045025211195,
+        "bias_mm": 12.257217861537022
+      }
+    },
+    {
+      "condition_id": "ablation_no_depth",
+      "family": "ablation",
+      "n_trials_requested": 400,
+      "n_successful": 400,
+      "n_failed": 0,
+      "failure_counts": {},
+      "metric_status": "complete",
+      "metric_population": "status==ok；失败未删除且未重试",
+      "truth_mode": "random",
+      "noise_mode": "default",
+      "seed_stream": "main",
+      "valid_points_successful": {
+        "min": 90,
+        "median": 110.0,
+        "max": 133
+      },
+      "components": {
+        "alpha": {
+          "mean": -0.01616370921169364,
+          "rmse": 0.05696948412230654,
+          "nrmse": 1.2334255122602922,
+          "nrmse_denominator": 0.046188021535170064,
+          "bias": -0.017751721778585562,
+          "pearson_r": 0.6495639356311759
+        },
+        "beta": {
+          "mean": -0.00086520413071411,
+          "rmse": 0.09437703584443895,
+          "nrmse": 3.2693164230063467,
+          "nrmse_denominator": 0.02886751345948129,
+          "bias": -0.0009993534666599096,
+          "pearson_r": 0.3908242281015552
+        },
+        "theta": {
+          "mean": 0.03326078169249346,
+          "rmse": 0.7019279134248658,
+          "nrmse": 0.4052582697675586,
+          "nrmse_denominator": 1.7320508075688774,
+          "bias": -0.009537365650096705,
+          "pearson_r": 0.9264656770932508
+        },
+        "kappa": {
+          "mean": -0.18319082197316827,
+          "rmse": 2.620510385573445,
+          "nrmse": 0.5673571411968894,
+          "nrmse_denominator": 4.618802153517007,
+          "bias": 0.048826204247309934,
+          "pearson_r": 0.94303040754715
+        }
+      },
+      "nrmse_definition": "RMSE/(half_range/sqrt(3))，仅 random truth；理论均匀分布分母，不使用样本经验标准差",
+      "e_tot": {
+        "mean": 0.009446742910742658,
+        "rmse": 0.0031721341194645707,
+        "nrmse": null,
+        "nrmse_denominator": null,
+        "bias": 7.636217504860362e-05,
+        "pearson_r": 0.5472210168577409,
+        "rmse_mm": 3.1721341194645705,
+        "bias_mm": 0.07636217504860363
+      }
+    },
+    {
+      "condition_id": "ablation_no_visibility_weights",
+      "family": "ablation",
+      "n_trials_requested": 400,
+      "n_successful": 400,
+      "n_failed": 0,
+      "failure_counts": {},
+      "metric_status": "complete",
+      "metric_population": "status==ok；失败未删除且未重试",
+      "truth_mode": "random",
+      "noise_mode": "default",
+      "seed_stream": "main",
+      "valid_points_successful": {
+        "min": 120,
+        "median": 136.0,
+        "max": 144
+      },
+      "components": {
+        "alpha": {
+          "mean": 0.0013084903689537669,
+          "rmse": 0.056799997540917704,
+          "nrmse": 1.2297560201332094,
+          "nrmse_denominator": 0.046188021535170064,
+          "bias": -0.00027952219793815516,
+          "pearson_r": 0.6213384257934569
+        },
+        "beta": {
+          "mean": 0.007516270691205074,
+          "rmse": 0.07777926461069498,
+          "nrmse": 2.6943527616213525,
+          "nrmse_denominator": 0.02886751345948129,
+          "bias": 0.0073821213552592736,
+          "pearson_r": 0.36267536761328567
+        },
+        "theta": {
+          "mean": 0.11815766725360255,
+          "rmse": 3.1458061755383366,
+          "nrmse": 1.8162320422654457,
+          "nrmse_denominator": 1.7320508075688774,
+          "bias": 0.07535951991101239,
+          "pearson_r": 0.4815203445969094
+        },
+        "kappa": {
+          "mean": -2.0473769661842893,
+          "rmse": 5.0930218011428074,
+          "nrmse": 1.1026715654544121,
+          "nrmse_denominator": 4.618802153517007,
+          "bias": -1.8153599399638114,
+          "pearson_r": 0.6774243648632295
+        }
+      },
+      "nrmse_definition": "RMSE/(half_range/sqrt(3))，仅 random truth；理论均匀分布分母，不使用样本经验标准差",
+      "e_tot": {
+        "mean": 0.03823330074379991,
+        "rmse": 0.029875116268703657,
+        "nrmse": null,
+        "nrmse_denominator": null,
+        "bias": 0.028908456779814653,
+        "pearson_r": 0.17651332803629355,
+        "rmse_mm": 29.875116268703657,
+        "bias_mm": 28.908456779814653
+      }
+    }
+  ]
+}

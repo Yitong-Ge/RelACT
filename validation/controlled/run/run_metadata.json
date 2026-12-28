@@ -1,0 +1,23 @@
+{
+  "experiment_id": "controlled_towel_analytic_025x013_v1",
+  "experiment_type": "new_controlled_validation_not_historical_reproduction",
+  "status": "completed",
+  "started_at": "2026-12-06T18:16:54+08:00",
+  "seed_root": 20261206,
+  "seed_derivation": "SHA256(controlled-towel-v1|seed_root|seed_stream|trial_index)[:32]",
+  "retry_policy": "none",
+  "source_hashes": {
+    "descriptor.py": "2a8092af6d13734b4b66640cb3000b10376c8353957ac31ad37606a11f9d5383",
+    "config.py": "9b093d89f29b4e0e1776474707acff34bfa3d20734105ec0235bfb2632da14fd",
+    "conditions.py": "c9297ba4ad474da449c93fd9cee4de5ad2e40e3ff7604f69577d34d910a1c451",
+    "simulator.py": "9294c79e0f93dae9eb4a72085971460abe56cd926ccb0900e6187dfe865f4208",
+    "metrics.py": "5e97fcc10e78d3dcd58dafc777be1c475970708cabece5d4eb245f88fffd259f",
+    "run_experiments.py": "134dc2ca6257be085145a56eea18bc8dfe83f850aa4111a472acc07215d34e15",
+    "experiment_config.json": "10cbc8c0865be8b028a37d470b210d86785c6726c4d0a669fa26439403e036f2",
+    "experiment_matrix.csv": "7bffcbd5bdc4ef655a876b029c6f176c828218b1d363c44eac92be8b3fbb6a09"
+  },
+  "n_conditions": 49,
+  "n_trials_planned": 19600,
+  "finished_at": "2026-12-06T18:17:22+08:00",
+  "n_failed": 2
+}

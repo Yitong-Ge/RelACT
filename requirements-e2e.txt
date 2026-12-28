@@ -1,0 +1,18 @@
+# XPBD end-to-end validation; use a separate environment.
+numpy==2.2.6
+scipy
+mujoco==4.0.0
+open3d==0.20.0
+matplotlib
+imageio[ffmpeg]
+opencv-python-headless
+pillow
+numba
+pytest
+hydra-core
+iopath
+tqdm
+einops
+omegaconf
+# The recorded full perception environment used torch==2.6.0 and torchvision==0.21.0.
+# Install the build appropriate for your platform before running SAM 2 / CoTracker.

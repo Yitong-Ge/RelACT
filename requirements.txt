@@ -1,0 +1,8 @@
+# Core policy, training, evaluation, and paper-figure environment.
+# Verified with CPython 3.10.22. Install a platform-appropriate PyTorch wheel if necessary.
+numpy==2.2.6
+torch==2.7.1
+torchvision==0.22.1
+h5py==3.16.0
+matplotlib==3.10.9
+pytest==9.2.0

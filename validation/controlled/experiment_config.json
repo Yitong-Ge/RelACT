@@ -1,0 +1,298 @@
+{
+  "schema_version": 1,
+  "experiment_id": "controlled_towel_analytic_025x013_v1",
+  "created_at": "2026-12-06 14:41:47 CST",
+  "status": "draft_not_run",
+  "source_vocabulary": {
+    "verified_code": "可核验的 A/C 代码或配置值；只说明来源可核验，不证明它是历史 B 配置",
+    "paper_statement": "当前论文声明；不是已核验的历史代码配置",
+    "new_design": "本次新受控验证的明确设计选择"
+  },
+  "settings": {
+    "model.formulation": {
+      "value": "affine_inplane_plus_quadratic_outplane",
+      "source": "new_design",
+      "reference": "本次采用 A 风格解析小应变几何；不是历史 B 生成器"
+    },
+    "object.length_m": {
+      "value": 0.25,
+      "source": "paper_statement",
+      "reference": "TEXS/Appendix.tex:484-509"
+    },
+    "object.width_m": {
+      "value": 0.13,
+      "source": "paper_statement",
+      "reference": "TEXS/Appendix.tex:484-509"
+    },
+    "object.hand_radius_m": {
+      "value": 0.05,
+      "source": "paper_statement",
+      "reference": "TEXS/Appendix.tex:501-503"
+    },
+    "object.hand_u_half_span_fraction": {
+      "value": 0.5,
+      "source": "new_design",
+      "reference": "手部材料坐标设为 (±length/2,0)；形式参考 A，数值由新尺寸产生"
+    },
+    "object.grid_nu": {
+      "value": 81,
+      "source": "new_design",
+      "reference": "新加密候选网格，避免直接继承 A 的 40×40 网格"
+    },
+    "object.grid_nv": {
+      "value": 43,
+      "source": "new_design",
+      "reference": "新加密候选网格，保证中央区域有足够候选点"
+    },
+    "deformation.alpha_half_range": {
+      "value": 0.08,
+      "source": "paper_statement",
+      "reference": "TEXS/Appendix.tex:495-498；仅为论文声明"
+    },
+    "deformation.beta_half_range": {
+      "value": 0.05,
+      "source": "paper_statement",
+      "reference": "TEXS/Appendix.tex:495-498；仅为论文声明"
+    },
+    "deformation.theta_half_range": {
+      "value": 3.0,
+      "source": "paper_statement",
+      "reference": "TEXS/Appendix.tex:495-498；仅为论文声明"
+    },
+    "deformation.kappa_half_range": {
+      "value": 8.0,
+      "source": "paper_statement",
+      "reference": "TEXS/Appendix.tex:495-498；仅为论文声明"
+    },
+    "reference_sag.kappa0_min_per_m": {
+      "value": -3.0,
+      "source": "new_design",
+      "reference": "新设计，参考 A 的 kappa0 分布；在新毛巾端点对应最大参考下垂约 23.4 mm"
+    },
+    "reference_sag.kappa0_max_per_m": {
+      "value": 0.0,
+      "source": "new_design",
+      "reference": "kappa0 从对称区间以外的 [-3,0] 均匀采样，表示非正初始曲率"
+    },
+    "nuisance.poisson_alpha_coefficient": {
+      "value": -0.3,
+      "source": "new_design",
+      "reference": "新设计，形式参考 A；eps_v=-0.3*alpha+随机扰动"
+    },
+    "nuisance.transverse_noise_std": {
+      "value": 0.01,
+      "source": "new_design",
+      "reference": "新设计，参考 A 的 nuisance 量级"
+    },
+    "nuisance.inplane_rotation_half_range_rad": {
+      "value": 0.03,
+      "source": "new_design",
+      "reference": "新设计，参考 A 的 omega 范围"
+    },
+    "motion.reference_tilt_half_range_deg": {
+      "value": 8.0,
+      "source": "paper_statement",
+      "reference": "TEXS/Appendix.tex:500-501；论文只声明 up to 8°"
+    },
+    "motion.reference_yaw_half_range_deg": {
+      "value": 15.0,
+      "source": "new_design",
+      "reference": "论文未给参考 yaw 分布；本次明确设为 ±15°"
+    },
+    "motion.current_roll_pitch_half_range_deg": {
+      "value": 10.0,
+      "source": "paper_statement",
+      "reference": "TEXS/Appendix.tex:492-495；具体随机实现属于本次代码"
+    },
+    "motion.current_yaw_half_range_deg": {
+      "value": 25.0,
+      "source": "paper_statement",
+      "reference": "TEXS/Appendix.tex:492-495；具体随机实现属于本次代码"
+    },
+    "motion.current_translation_xy_half_range_m": {
+      "value": 0.15,
+      "source": "new_design",
+      "reference": "论文仅写 translation up to 0.15 m；本次明确解释为 x/y 各轴半宽"
+    },
+    "motion.current_translation_z_half_range_m": {
+      "value": 0.075,
+      "source": "new_design",
+      "reference": "本次设 z 轴半宽为 x/y 的一半；不是历史 B 配置"
+    },
+    "motion.reference_center_xy_half_range_m": {
+      "value": 0.05,
+      "source": "new_design",
+      "reference": "参考中心在 x/y 方向的随机半宽；形式参考 A"
+    },
+    "motion.reference_center_z_half_range_m": {
+      "value": 0.02,
+      "source": "new_design",
+      "reference": "参考中心 z 随机半宽；本次明确设置"
+    },
+    "camera.image_width_px": {
+      "value": 640,
+      "source": "paper_statement",
+      "reference": "TEXS/Appendix.tex:484-486；C 配置也有相同值"
+    },
+    "camera.image_height_px": {
+      "value": 480,
+      "source": "paper_statement",
+      "reference": "TEXS/Appendix.tex:484-486；C 配置也有相同值"
+    },
+    "camera.fx_px": {
+      "value": 605.0,
+      "source": "paper_statement",
+      "reference": "TEXS/Appendix.tex:484-486；C 配置也有相同值"
+    },
+    "camera.fy_px": {
+      "value": 605.0,
+      "source": "paper_statement",
+      "reference": "TEXS/Appendix.tex:484-486；C 配置也有相同值"
+    },
+    "camera.cx_px": {
+      "value": 320.0,
+      "source": "verified_code",
+      "reference": "e2e_validation/sim/config.py:6-10；采用 C 的明确值，不声称是 B 历史值"
+    },
+    "camera.cy_px": {
+      "value": 240.0,
+      "source": "verified_code",
+      "reference": "e2e_validation/sim/config.py:6-10；采用 C 的明确值，不声称是 B 历史值"
+    },
+    "camera.position_m": {
+      "value": [0.0, 0.0, 1.45],
+      "source": "verified_code",
+      "reference": "e2e_validation/sim/config.py:9；本次明确复用 C 外参"
+    },
+    "camera.look_at_m": {
+      "value": [0.45, 0.0, 0.92],
+      "source": "verified_code",
+      "reference": "e2e_validation/sim/config.py:10；本次明确复用 C 外参"
+    },
+    "camera.min_positive_depth_m": {
+      "value": 0.05,
+      "source": "new_design",
+      "reference": "新增有限性与正深度有效性检查"
+    },
+    "noise.depth_sigma_at_reference_m": {
+      "value": 0.002,
+      "source": "paper_statement",
+      "reference": "TEXS/Appendix.tex:503-504"
+    },
+    "noise.depth_reference_distance_m": {
+      "value": 0.6,
+      "source": "paper_statement",
+      "reference": "TEXS/Appendix.tex:503-504"
+    },
+    "noise.pixel_sigma_px": {
+      "value": 1.0,
+      "source": "paper_statement",
+      "reference": "TEXS/Appendix.tex:503-504"
+    },
+    "noise.dropout_fraction": {
+      "value": 0.05,
+      "source": "paper_statement",
+      "reference": "TEXS/Appendix.tex:503-505"
+    },
+    "noise.occlusion_fraction": {
+      "value": 0.2,
+      "source": "paper_statement",
+      "reference": "TEXS/Appendix.tex:505-506"
+    },
+    "noise.fk_position_sigma_m": {
+      "value": 0.001,
+      "source": "paper_statement",
+      "reference": "TEXS/Appendix.tex:505-506"
+    },
+    "noise.no_visibility_pixel_sigma_px": {
+      "value": 5.0,
+      "source": "new_design",
+      "reference": "仅用于 w/o visibility weights 消融的遮挡点伪观测；参考 A"
+    },
+    "noise.no_visibility_depth_shift_min_m": {
+      "value": 0.05,
+      "source": "new_design",
+      "reference": "遮挡点深度向遮挡者移近的下限；参考 A"
+    },
+    "noise.no_visibility_depth_shift_max_m": {
+      "value": 0.15,
+      "source": "new_design",
+      "reference": "遮挡点深度向遮挡者移近的上限；参考 A"
+    },
+    "noise_free.disable_occlusion": {
+      "value": true,
+      "source": "new_design",
+      "reference": "noise-free 明确定义为零像素/深度/FK 噪声、零 dropout、零遮挡"
+    },
+    "sampling.n_points": {
+      "value": 150,
+      "source": "paper_statement",
+      "reference": "TEXS/Appendix.tex:501-503；新实验采用该声明值"
+    },
+    "sampling.sample_without_replacement": {
+      "value": true,
+      "source": "new_design",
+      "reference": "候选点无放回采样；不自动补足遮挡后的有效点"
+    },
+    "sampling.resample_after_occlusion": {
+      "value": false,
+      "source": "new_design",
+      "reference": "先采样再施加遮挡和 dropout；禁止为重试而隐式换样本"
+    },
+    "validity.min_valid_points": {
+      "value": 12,
+      "source": "new_design",
+      "reference": "至少覆盖 5 项面外拟合并保留余量；M=25 等小组允许暴露失败"
+    },
+    "validity.min_inplane_rank": {
+      "value": 2,
+      "source": "new_design",
+      "reference": "加权面内设计矩阵 [u,v] 的最低秩"
+    },
+    "validity.min_outplane_rank": {
+      "value": 5,
+      "source": "new_design",
+      "reference": "加权面外设计矩阵 [1,u,v,u²/2,uv] 的最低秩"
+    },
+    "validity.min_reference_3d_rank": {
+      "value": 2,
+      "source": "new_design",
+      "reference": "加权参考点云至少为二维，避免退化刚体拟合"
+    },
+    "validity.allow_retries": {
+      "value": false,
+      "source": "new_design",
+      "reference": "失败只记录，不剔除、不重试、不换 seed"
+    },
+    "metrics.nrmse_denominator": {
+      "value": "range_half_width_over_sqrt_3",
+      "source": "new_design",
+      "reference": "新实验固定使用理论均匀真值标准差；公式参考 A，但不声称是 B 历史实现"
+    },
+    "metrics.selectivity_normalizer": {
+      "value": "response_component_positive_half_range",
+      "source": "new_design",
+      "reference": "响应均值除以响应分量自身正半宽；正负激励分开且不做符号对齐"
+    },
+    "metrics.detection_sigma_multiplier": {
+      "value": 2.0,
+      "source": "paper_statement",
+      "reference": "TEXS/tab_synth_accuracy.tex:9 的 2σ 声明；新实验使用样本标准差 ddof=1"
+    },
+    "metrics.detection_std_ddof": {
+      "value": 1,
+      "source": "new_design",
+      "reference": "零形变检测限采用成功 trial 的样本标准差，同时公开全部失败计数"
+    },
+    "runtime.seed_root": {
+      "value": 20261206,
+      "source": "new_design",
+      "reference": "新实验根 seed；每 trial 由 seed_root、seed_stream、trial_index 经 SHA-256 派生"
+    },
+    "runtime.trials_per_cell": {
+      "value": 400,
+      "source": "paper_statement",
+      "reference": "TEXS/Appendix.tex:506-507；作为新实验每单元计划数，不是历史运行证明"
+    }
+  }
+}

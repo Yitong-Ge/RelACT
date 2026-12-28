@@ -1,0 +1,104 @@
+{
+  "schema_version": "dual1216_theta_beta_preregistered_v1",
+  "frozen_at": "2026-12-16 15:40:07",
+  "status": "synthetic_sign_tests_passed_frozen_before_any_dual1216_real_data_read",
+  "scope": "第0步冻结分析与第1步只读FK/锚点候选；本条任务不计算真机描述子或任何相关性",
+  "datasets": {
+    "twist": {
+      "root": "<LOCAL_ROOT>/dual1216_twist",
+      "episode_glob": "episode_*",
+      "expected_episode_count": 2
+    },
+    "shear": {
+      "root": "<LOCAL_ROOT>/dual1216_shear",
+      "episode_glob": "episode_*",
+      "expected_episode_count": 2
+    },
+    "episode_order": "按episode目录名排序，不根据运动或统计结果重排"
+  },
+  "reference_frame_index": 0,
+  "analysis_window": "每个episode全部有效帧；不划分子段，不按参考量重新分组",
+  "references": {
+    "rotation_convention": "R为手掌局部坐标到torso_link；p_torso=R*p_local",
+    "twist": {
+      "R_rel": "R_R(t)^T R_L(t)",
+      "phi": "Log(R_rel(0)^T R_rel(t))，主值SO(3)旋转矢量",
+      "a": "normalize(p_L(t)-p_R(t))，torso系",
+      "psi_fix": "[R_L(t)phi(t)]·a(t)",
+      "theta_ref": "psi_fix/d(t)，rad/m",
+      "d": "|p_L(t)-p_R(t)|"
+    },
+    "shear": {
+      "torso_up": [0.0, 0.0, 1.0],
+      "F0": "e1=a(0)；e3=normalize(torso_up-(torso_up·e1)e1)；e2=e3×e1；F0=[e1,e2,e3]",
+      "D_hand": "D_L=R_L(t)R_L(0)^T；D_R=R_R(t)R_R(0)^T，均为torso系主动旋转",
+      "R_m": "四元数平均(D_L,D_R)；wxyz符号对齐使点积非负，求平均后归一化，再转旋转矩阵",
+      "q": "(R_m(t)F0)^T(p_L(t)-p_R(t))",
+      "s": "q(t)·[0,1,0]-q(0)·[0,1,0]",
+      "d0": "|p_L(0)-p_R(0)|",
+      "beta_ref": "s/(2*d0)",
+      "mechanics": "简单剪切G12=s/d0；论文beta=1/2(G12+G21)，本参考采用对称剪应变一半"
+    },
+    "delta_d_over_d0": "(d(t)-d0)/d0"
+  },
+  "visual": {
+    "descriptor_code": "<LOCAL_ROOT>/synthetic_validation/e2e_validation/descriptor.py",
+    "descriptor_sha256": "2a8092af6d13734b4b66640cb3000b10376c8353957ac31ad37606a11f9d5383",
+    "code_rule": "与dual1215 stage3完全相同，不修改",
+    "point_sets_in_order": ["band", "all"],
+    "all": "idx0固定100个跟踪点ID",
+    "band": "沿用dual1215 stage3：idx0参考帧，仅从垂坠侧非负垂距点按到左右锚点连线有符号垂距升序选最近33点；其余67点为droop；点ID跨帧固定",
+    "both_point_sets_reported": true,
+    "no_depth_fill": true,
+    "no_raw_depth_interpolation": true,
+    "no_smoothing": true,
+    "no_outlier_removal": true
+  },
+  "statistics": {
+    "per_episode": "twist和shear各2个episode分别报告",
+    "combined": "twist组内2个episode合并报告；shear组内2个episode合并报告；点估计为合并全部有效配对观测，不是两个r的均值",
+    "estimator": "Pearson r",
+    "resamples": 5000,
+    "seed": 20261214,
+    "generator": "numpy.random.default_rng(PCG64)",
+    "block_rule": "floor(real_source_time_s/1s)；先在每个episode内筛选有效帧，再按秒块有放回抽样；每次抽取块数等于该分析非空秒块数",
+    "combined_block_rule": "每个episode独立分块并独立有放回抽样，再合并两个episode的抽中帧；episode顺序按目录名；不按合并后的时间戳跨episode组块",
+    "ci95": "有限bootstrap统计量的2.5和97.5百分位",
+    "constant_resample": "保留NaN，不更换抽样；报告有效重采样次数",
+    "partial_correlation": "theta_all和theta_ref分别对[1,delta_d_over_d0]作OLS，报告残差Pearson r及同样块bootstrap CI",
+    "rng_family_order": ["primary", "twist_partial", "specificity", "alpha_distance"],
+    "analysis_order": "每个family内按twist/shear、episode目录名/combined、band/all的固定顺序；每个family使用相同seed的新生成器"
+  },
+  "metrics": {
+    "primary": {
+      "twist": ["theta_band_vs_theta_ref", "theta_all_vs_theta_ref"],
+      "shear": ["beta_band_vs_beta_ref", "beta_all_vs_beta_ref"]
+    },
+    "auxiliary": {
+      "twist_partial": "theta_all与theta_ref控制delta_d_over_d0后的偏相关",
+      "specificity": ["twist: beta_band/beta_all与theta_ref", "shear: theta_band/theta_all与beta_ref"],
+      "alpha_distance": ["twist: alpha_band/alpha_all与delta_d_over_d0", "shear: alpha_band/alpha_all与delta_d_over_d0"]
+    }
+  },
+  "sign_conventions_from_synthetic_test": {
+    "synthetic_sign_test_sha256": "841a091db4cf6a3107deab7a9c73249d8dbcd4bd8dcb257c9827bd2b16345335",
+    "all_passed": true,
+    "theta": "左右初始R_rel为125度、右手18度公共旋转时，正负20度纯相对扭转的theta_ref与精确三维及完整RGB-D视觉theta均同号",
+    "beta": "左手+e2平移4cm对应beta_ref=+0.08且视觉beta为正；左手-e2为负；右手平移符号相反；精确三维和RGB-D绝对误差均不超过0.002",
+    "rigid": "共同平移和共同绕竖直轴20度时theta_ref与beta_ref数值零；配置冻结后不修改符号约定"
+  },
+  "step1_motion_direction_counts": {
+    "increment": "相邻有效记录的一阶差分，使用真实记录顺序，不用idx/30替代时间",
+    "sign_zero_tolerances": {"psi_fix_rad": 1e-12, "beta_ref": 1e-12},
+    "report": ["positive_increment_count", "negative_increment_count", "zero_increment_count", "direction_reversal_count"],
+    "reversal_rule": "忽略零增量，比较相邻非零增量符号；由+到−或由−到+各计一次；不根据曲线形态调整阈值"
+  },
+  "prohibited_for_this_request": [
+    "读取合成测试前的dual1216真机数据",
+    "覆盖已有目录",
+    "修改descriptor.py",
+    "计算真机视觉描述子",
+    "计算任何真机描述子与参考量相关性",
+    "根据真机曲线或相关结果修改参考定义、点集、窗口或统计口径"
+  ]
+}
